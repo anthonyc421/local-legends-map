@@ -1790,3 +1790,5 @@ html[data-season="winter"] .seasonstrip{background:var(--hero-winter)}html[data-
 .prosepage p,.prosepage li{max-width:68ch;font-size:17px;line-height:1.6}
 .prosepage ol,.prosepage ul:not(.why){padding-left:1.3em;display:grid;gap:6px}
 footer.site .fine a{display:inline!important;color:inherit;text-decoration:underline;padding:0;margin:0}
+
+.evtag{background:#F7C548;color:#111;font-weight:700}
