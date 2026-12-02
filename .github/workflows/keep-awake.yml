@@ -1,0 +1,25 @@
+# Keeps the free Supabase database (Editor's Desk) from going to sleep.
+# Calls a harmless function that only returns the current time. Reads no data.
+# Uses the publishable key, which is designed to be public. Security rules still protect all data.
+# Remove this file once the project moves to Supabase Pro (reminder set for Jan 1, 2027).
+name: Keep database awake
+on:
+  schedule:
+    - cron: "17 14 */3 * *"   # every 3 days, about 9:17 a.m. Eastern
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/keep-awake.yml"]
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping Supabase
+        run: |
+          code=$(curl -s -o out.txt -w "%{http_code}" -X POST \
+            "https://ajpcezctsouujqdwykwa.supabase.co/rest/v1/rpc/keep_awake" \
+            -H "apikey: sb_publishable_xe8nBoa9GSgz2P5I8UuJBA_ggJHe6s3" \
+            -H "Content-Type: application/json" -d '{}')
+          echo "HTTP $code: $(cat out.txt)"
+          test "$code" = "200"
