@@ -1798,6 +1798,12 @@ html[data-season="winter"] .seasonstrip{background:var(--hero-winter)}html[data-
 footer.site .fine a{display:inline!important;color:inherit;text-decoration:underline;padding:0;margin:0}
 
 .evtag{background:#F7C548;color:#111;font-weight:700}
+
+/* === DID YOU KNOW (Dec 4, 2026) === */
+.didyou{grid-column:1/-1;background:var(--surface);border-left:6px solid var(--cta,#ED7912);border-radius:18px;padding:18px 22px}
+.didyou h2{margin:0 0 6px;font:700 18px "Oswald","Arial Narrow",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.didyou p{margin:6px 0 0;font-size:16px;line-height:1.55}
+.didyou .didsrc{font-size:13px;white-space:normal}
 </style>
 
 <div class="ticker" id="ticker" role="region" aria-label="Regional food news"></div>
@@ -1845,6 +1851,7 @@ const spotTown=(sp,r)=>{const m=sp.match(/\(([^)]+)\)/)||sp.match(/,\s*(.+)$/);r
 const REGIONS = [
  {id:"buffalo",label:"Wings",name:"Buffalo & Niagara",lat:42.83,lon:-78.9,rx:30,ry:20,
   towns:["Buffalo","Niagara Falls","Tonawanda","Amherst","Cheektowaga","Lackawanna","Hamburg","Lockport","Orchard Park","Williamsville"],
+  facts:[{t:"Buffalo filed the first corn dog patent. In 1927, Buffalo businessman Stanley S. Jenkins applied for a patent on a machine that dipped hot dogs on sticks in batter and deep-fried them. It was granted in 1929, but there's no sign he ever sold a single corn dog. Oregon, Texas and Illinois all claim they invented it for real.",src:{label:"Food Republic: The Murky Origins of the Corn Dog",url:"https://www.foodrepublic.com/1633041/origin-corn-dogs/"}}],
   dishes:[{n:"Buffalo Wings",d:"Chicken wings fried crisp and tossed in hot sauce and butter, served with blue cheese and celery. The Anchor Bar says it started here in 1964.",s:["Anchor Bar","Duff's Famous Wings"]},
           {n:"Beef on Weck",d:"Rare roast beef sliced thin and piled on a kummelweck roll crusted with kosher salt and caraway. Horseradish is not optional.",s:["Schwabl's","Charlie the Butcher"]},
           {n:"Sponge Candy",d:"Western New York's crunchy, airy honeycomb candy, dipped in chocolate. Platter's in North Tonawanda makes an orange chocolate version, and you can watch it being made through the factory windows.",s:["Platter's Chocolate Factory (North Tonawanda)","Fowler's Chocolates","Parkside Candy"]},
@@ -3404,6 +3411,9 @@ function slotPresented(key,label){const s=SPONSORS.presentedBy[key]||SPONSORS.se
   return s?`<div class="sponsorslot"><span class="featag">Sponsored</span><span>Presented by <a href="${esc(s.url)}" target="_blank" rel="noopener sponsored"><b>${esc(s.name)}</b></a>${s.line?" · "+esc(s.line):""}</span></div>`
     :`<p class="sponsorlink"><a href="#sponsors">Sponsor this ${esc(label)} →</a></p>`;}
 
+/* === DID YOU KNOW (Dec 4, 2026) === optional sourced fun facts on area pages: facts:[{t,src:{label,url}}] */
+function didYouKnow(r){const f=(r.facts||[]).filter(x=>x&&x.t);if(!f.length)return "";
+  return `<section class="didyou" aria-label="Did you know?"><h2>Did you know?</h2>${f.map(x=>`<p>${esc(x.t)}${x.src&&x.src.url?` <a class="didsrc" href="${esc(x.src.url)}" target="_blank" rel="noopener">Source${x.src.label?": "+esc(x.src.label):""}</a>`:""}</p>`).join("")}</section>`;}
 /* ---------- answer-ready blocks for region, dish, trail, road trip and event pages ---------- */
 function regionCO4(r){const nm=r.name;const trails=trailsForRegion(r.id);const evs=EVENTS.filter(e=>inRegion(e,r.id)&&!e.sample);
   const dishes=r.dishes.map(d=>d.n);const d0=r.dishes[0];
@@ -3417,7 +3427,7 @@ function regionCO4(r){const nm=r.name;const trails=trailsForRegion(r.id);const e
     trails.length?[`Are there food trails in ${nm}?`,`Yes: ${listJoin(trails.slice(0,3).map(t=>t.name))}.`]:null,
     evs.length?[`When are the food festivals in ${nm}?`,evs.slice(0,3).map(e=>`${e.name}: ${evDate(e)}.`).join(" ")]:null]);
   const ld=ldTag({"@context":"https://schema.org","@type":"ItemList",name:`Local legendary foods of ${nm}`,itemListElement:r.dishes.map((d,i)=>({"@type":"ListItem",position:i+1,name:d.n,url:`${SITE_URL}${areaPath(r.id)}${dslug(d.n)}/`}))});
-  return {answer:answerBlock(`What are the local legendary foods of ${nm}?`,a),tail:`<div class="co4tail">${facts}${qa}${ld}${shareBox({title:`Local legendary foods of ${nm}`,sub:dishes.slice(0,3).join(" · "),kind:"Region",path:`${areaPath(r.id)}`})}</div>`};}
+  return {answer:answerBlock(`What are the local legendary foods of ${nm}?`,a),tail:`<div class="co4tail">${didYouKnow(r)}${facts}${qa}${ld}${shareBox({title:`Local legendary foods of ${nm}`,sub:dishes.slice(0,3).join(" · "),kind:"Region",path:`${areaPath(r.id)}`})}</div>`};}
 function dishCO4(r,i){const d=r.dishes[+i];const sp=d.s.filter(s=>!/\(brand\)/.test(s));const brands=d.s.filter(s=>/\(brand\)/.test(s)).map(spotName);
   const evs=EVENTS.filter(e=>e.dish&&e.dish[0]===r.id&&e.dish[1]===+i);
   const origin=(d.d.match(/[^.]*\b(invented|created|born|first (made|served|sold)|originated|dates? (back )?to)\b[^.]*\./i)||[])[0];

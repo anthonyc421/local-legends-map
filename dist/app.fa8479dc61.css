@@ -1792,3 +1792,9 @@ html[data-season="winter"] .seasonstrip{background:var(--hero-winter)}html[data-
 footer.site .fine a{display:inline!important;color:inherit;text-decoration:underline;padding:0;margin:0}
 
 .evtag{background:#F7C548;color:#111;font-weight:700}
+
+/* === DID YOU KNOW (Dec 4, 2026) === */
+.didyou{grid-column:1/-1;background:var(--surface);border-left:6px solid var(--cta,#ED7912);border-radius:18px;padding:18px 22px}
+.didyou h2{margin:0 0 6px;font:700 18px "Oswald","Arial Narrow",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.didyou p{margin:6px 0 0;font-size:16px;line-height:1.55}
+.didyou .didsrc{font-size:13px;white-space:normal}
