@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Local Legends Map · Eat like you live there</title>
+<meta name="description" content="The foods places are famous for, in all 50 states: the local legends, where they were born and the spots that still do them best.">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/llm-maps.css">
+<style>
+body{margin:0;background:#F6F1E7}
+a{color:#0B5C38}a:hover{color:#084529}
+@media(max-width:1500px){.wotw{position:static!important;margin:20px 0 0!important;width:auto!important;max-width:640px;display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}}
+@media(max-width:760px){.lbl{display:none}.wotw{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+.llm-photo{display:flex;align-items:center;justify-content:center;text-align:center;font:600 13px/1.3 Inter,sans-serif;color:#8A7F6C}
+</style>
+{{SEO}}
+</head>
+<body>
+<div style="font-family: Inter, sans-serif; color: #16211B; background: #F6F1E7; min-width: 0">
+
+<!-- Header -->
+<header style="border-bottom: 1px solid #E2D7C2; background: #F6F1E7">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="/" style="text-decoration: none; color: #16211B; display: flex; align-items: baseline; gap: 6px">
+<span style="font: italic 400 18px/1 'Instrument Serif', serif; color: #6B6253">The</span>
+<span style="font: 400 30px/1 'Instrument Serif', serif; letter-spacing: -0.01em">Local Legends Map</span>
+</a>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 15px; font-weight: 500">
+<a href="/#states" style="color: #16211B; text-decoration: none">States</a>
+<a href="/ny/cravings/" style="color: #16211B; text-decoration: none">Legends</a>
+<a href="/trails/" style="color: #16211B; text-decoration: none">Trails</a>
+<a href="/up-for-a-vote/" style="color: #16211B; text-decoration: none">Food Fights</a>
+<a href="/events/" style="color: #16211B; text-decoration: none">Events</a>
+<a href="#plate" data-soon="Free membership switches on with sign-in in phase 2. Leave your email below and we'll tell you first." style="background: #0B5C38; color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 999px; font-weight: 600">Join free</a>
+</nav>
+</div>
+</header>
+
+<!-- Hero -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 999 1 560px; min-width: 0">
+<p style="margin: 0 0 20px; font: 700 15px/1 'Barlow Condensed', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #0B5C38">The foods places are famous for · All 50 states</p>
+<h1 style="margin: 0; font: 400 112px/0.95 'Instrument Serif', serif; letter-spacing: -0.025em">Eat like you <em style="color: #C9601A">live</em> there.</h1>
+</div>
+<p style="flex: 1 1 320px; margin: 0; font-size: 19px; line-height: 1.55; color: #4A453C; max-width: 400px">Every town has a dish it would fight you over. We map the legends, the places they were born, and the spots that still do them best.</p>
+</div>
+
+<form role="search" id="llmSearch" style="margin-top: 40px; background: #fff; border: 1px solid #E2D7C2; border-radius: 20px; padding: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; box-shadow: 0 12px 40px rgba(22,33,27,.07)">
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<button type="button" data-mode="place" aria-pressed="true" style="font: 600 15px/1 Inter, sans-serif; border: 0; background: #16211B; color: #fff; border-radius: 12px; padding: 14px 18px; cursor: pointer">A place</button>
+<button type="button" data-mode="craving" aria-pressed="false" style="font: 600 15px/1 Inter, sans-serif; border: 0; background: transparent; color: #16211B; border-radius: 12px; padding: 14px 18px; cursor: pointer">A craving</button>
+<button type="button" data-mode="whatson" aria-pressed="false" style="font: 600 15px/1 Inter, sans-serif; border: 0; background: transparent; color: #16211B; border-radius: 12px; padding: 14px 18px; cursor: pointer">What's on</button>
+</div>
+<label for="q" style="position: absolute; left: -9999px">Where are you headed?</label>
+<input id="q" autocomplete="off" placeholder="Where are you headed? Try Buffalo, or tomato pie" style="flex: 1 1 260px; min-width: 0; border: 0; border-left: 1px solid #E2D7C2; padding: 14px 18px; font: 400 17px/1.2 Inter, sans-serif; color: #16211B; outline: none; background: transparent">
+<button type="submit" style="font: 600 16px/1 Inter, sans-serif; border: 0; background: #E2711D; color: #1A1208; border-radius: 12px; padding: 16px 28px; cursor: pointer">Find the legend</button>
+</form>
+<p id="llmMsg" aria-live="polite" hidden style="margin: 12px 4px 0; font-size: 15px; line-height: 1.5; color: #4A453C"></p>
+</section>
+
+<!-- The Local Legends Map -->
+<section id="states" aria-label="Map of local legends" style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 0">
+<div class="llm-usmap" data-states="/assets/maps/us/us-states.json" data-pins="/assets/maps/us/us-pins.json" data-terrain="/assets/maps/us/us-terrain.webp" data-overlay="/assets/maps/us/us-overlay.svg" style="position: relative">
+<div class="llm-map-canvas"></div>
+<aside class="wotw" style="position: absolute; left: 0; top: 0; width: 240px; background: #fff; border: 1px solid #E2D7C2; border-radius: 18px; padding: 14px; box-shadow: 0 16px 40px rgba(22,33,27,.10)">
+<div data-photo-slot class="llm-photo" style="width: 100%; aspect-ratio: 4 / 3; background: #E9DFCB; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #6B6253">Photo wanted</div>
+<div>
+<p style="margin: 14px 4px 6px; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #C9601A">Legend of the week</p>
+<p style="margin: 0 4px; font: 400 28px/1.05 'Instrument Serif', serif"><a href="/ny/buffalo-niagara/buffalo-wings/" style="color: inherit; text-decoration: none">Buffalo wings</a></p>
+<p style="margin: 8px 4px 4px; font-size: 14px; line-height: 1.5; color: #4A453C">Born at the Anchor Bar in 1964. Blue cheese, never ranch.</p>
+</div>
+</aside>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 28px 0 8px; border-top: 1px solid #E2D7C2; margin-top: 24px">
+<span style="font: 700 14px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #6B6253; margin-right: 8px">Craving</span>
+<a href="/pizza/" style="text-decoration: none; color: #16211B; border: 1px solid #D9CCB2; border-radius: 999px; padding: 11px 18px; font-size: 15px; font-weight: 500; background: #fff">Pizza</a>
+<a href="/trails/wings/" style="text-decoration: none; color: #16211B; border: 1px solid #D9CCB2; border-radius: 999px; padding: 11px 18px; font-size: 15px; font-weight: 500; background: #fff">Wings</a>
+<a href="/ny/cravings/?c=bbq" style="text-decoration: none; color: #16211B; border: 1px solid #D9CCB2; border-radius: 999px; padding: 11px 18px; font-size: 15px; font-weight: 500; background: #fff">Barbecue</a>
+<a href="/features/hot-dogs-of-new-york/" style="text-decoration: none; color: #16211B; border: 1px solid #D9CCB2; border-radius: 999px; padding: 11px 18px; font-size: 15px; font-weight: 500; background: #fff">Hot dogs</a>
+<a href="/seasons/lent-fish-fry-new-york/" style="text-decoration: none; color: #16211B; border: 1px solid #D9CCB2; border-radius: 999px; padding: 11px 18px; font-size: 15px; font-weight: 500; background: #fff">Fish fry</a>
+<a href="/ny/cravings/?c=sandwiches" style="text-decoration: none; color: #16211B; border: 1px solid #D9CCB2; border-radius: 999px; padding: 11px 18px; font-size: 15px; font-weight: 500; background: #fff">Sandwiches</a>
+<a href="/trails/sweets/" style="text-decoration: none; color: #16211B; border: 1px solid #D9CCB2; border-radius: 999px; padding: 11px 18px; font-size: 15px; font-weight: 500; background: #fff">Sweets</a>
+<a href="/ny/cravings/" style="text-decoration: none; color: #0B5C38; padding: 11px 6px; font-size: 15px; font-weight: 600">All cravings →</a>
+</div>
+</section>
+
+<!-- Legends editorial -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">
+<h2 style="margin: 0; font: 400 64px/1 'Instrument Serif', serif; letter-spacing: -0.02em">Legends worth <em>the drive</em></h2>
+<a href="/ny/cravings/" style="font-weight: 600; font-size: 16px; text-decoration: none">Browse every legend →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<article style="flex: 7 1 480px; min-width: 0">
+<div data-photo-slot class="llm-photo" style="width: 100%; aspect-ratio: 4 / 3; background: #E9DFCB; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #6B6253">Photo wanted</div>
+<p style="margin: 22px 0 10px; font: 700 14px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0B5C38">Michigan · Born 1946</p>
+<h3 style="margin: 0; font: 400 44px/1.05 'Instrument Serif', serif">The square pie that came out of a parts pan</h3>
+<p style="margin: 14px 0 0; font-size: 18px; line-height: 1.6; color: #4A453C; max-width: 620px">Deep, airy, with cheese pushed to the edge until it caramelizes into a crisp frame. Credited to Buddy's Rotisserie, and Detroit has defended it ever since.</p>
+</article>
+<div style="flex: 5 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<article style="display: flex; gap: 20px; align-items: flex-start; padding-bottom: 24px; border-bottom: 1px solid #E2D7C2">
+<div data-photo-slot class="llm-photo" style="width: 132px; height: 132px; flex: none; background: #E9DFCB; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #6B6253; text-align: center">Photo wanted</div>
+<div style="min-width: 0">
+<p style="margin: 2px 0 8px; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0B5C38">Tennessee</p>
+<h3 style="margin: 0; font: 400 28px/1.1 'Instrument Serif', serif">Nashville hot chicken</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #4A453C">Local lore says it started as revenge. The city kept it as a dare.</p>
+</div>
+</article>
+<article style="display: flex; gap: 20px; align-items: flex-start; padding-bottom: 24px; border-bottom: 1px solid #E2D7C2">
+<div data-photo-slot class="llm-photo" style="width: 132px; height: 132px; flex: none; background: #E9DFCB; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #6B6253; text-align: center">Photo wanted</div>
+<div style="min-width: 0">
+<p style="margin: 2px 0 8px; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0B5C38">Rochester, NY</p>
+<h3 style="margin: 0; font: 400 28px/1.1 'Instrument Serif', serif"><a href="/ny/rochester-genesee/garbage-plate/" style="color: inherit; text-decoration: none">The Garbage Plate</a></h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #4A453C">Home fries, mac salad, meat hot sauce. Nick Tahou's late-night masterpiece.</p>
+</div>
+</article>
+<article style="display: flex; gap: 20px; align-items: flex-start">
+<div data-photo-slot class="llm-photo" style="width: 132px; height: 132px; flex: none; background: #E9DFCB; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #6B6253; text-align: center">Photo wanted</div>
+<div style="min-width: 0">
+<p style="margin: 2px 0 8px; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0B5C38">Utica &amp; Schenectady, NY</p>
+<h3 style="margin: 0; font: 400 28px/1.1 'Instrument Serif', serif"><a href="/ny/mohawk-valley/utica/tomato-pie/" style="color: inherit; text-decoration: none">Tomato pie</a></h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #4A453C">Thick, sauced, served at room temperature. Philadelphia says it's theirs.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<!-- Food Fight -->
+<section style="background: #121A16; color: #F6F1E7; margin-top: 72px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+<div>
+<p style="margin: 0 0 14px; font: 800 16px/1 'Barlow Condensed', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #F08A3C">Food Fight · Season one · Round one</p>
+<h2 style="margin: 0; font: 400 72px/1 'Instrument Serif', serif; letter-spacing: -0.02em">Who owns the <em style="color: #F08A3C">fish fry?</em></h2>
+</div>
+<p style="margin: 0; max-width: 360px; font-size: 16px; line-height: 1.55; color: #B9B3A6">Friday night is sacred in both places. One of them is about to be wrong.</p>
+</div>
+
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid #2E3A33; border-bottom: 1px solid #2E3A33">
+<div style="padding: 32px 24px 32px 0; text-align: left">
+<p style="margin: 0; font: 800 clamp(34px, 5.6vw, 76px)/0.9 'Barlow Condensed', sans-serif; overflow-wrap: anywhere; letter-spacing: .01em; text-transform: uppercase">Wisconsin</p>
+<p style="margin: 10px 0 0; font-size: 15px; color: #B9B3A6">Supper-club Fridays</p>
+</div>
+<div style="padding: 32px 0; display: flex; align-items: center; justify-content: center">
+<span style="font: italic 400 64px/1 'Instrument Serif', serif; color: #F08A3C">vs.</span>
+</div>
+<div style="padding: 32px 0 32px 24px; text-align: right">
+<p style="margin: 0; font: 800 clamp(34px, 5.6vw, 76px)/0.9 'Barlow Condensed', sans-serif; overflow-wrap: anywhere; letter-spacing: .01em; text-transform: uppercase">Buffalo</p>
+<p style="margin: 10px 0 0; font-size: 15px; color: #B9B3A6">Corner-tavern Fridays</p>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 17px; line-height: 1.4">
+<p style="margin: 0; padding: 18px 24px 18px 0; border-bottom: 1px solid #2E3A33">Lake perch, walleye or cod</p>
+<p style="margin: 0; padding: 18px 0; border-bottom: 1px solid #2E3A33; text-align: center; font: 700 14px/1.4 'Barlow Condensed', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #8C8678">The fish</p>
+<p style="margin: 0; padding: 18px 0 18px 24px; border-bottom: 1px solid #2E3A33; text-align: right">Beer-battered haddock</p>
+<p style="margin: 0; padding: 18px 24px 18px 0; border-bottom: 1px solid #2E3A33">Rye bread, coleslaw, potato pancakes</p>
+<p style="margin: 0; padding: 18px 0; border-bottom: 1px solid #2E3A33; text-align: center; font: 700 14px/1.4 'Barlow Condensed', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #8C8678">On the side</p>
+<p style="margin: 0; padding: 18px 0 18px 24px; border-bottom: 1px solid #2E3A33; text-align: right">Mac salad, coleslaw, fries</p>
+<p style="margin: 0; padding: 18px 24px 18px 0">An old-fashioned at the bar</p>
+<p style="margin: 0; padding: 18px 0; text-align: center; font: 700 14px/1.4 'Barlow Condensed', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #8C8678">To drink</p>
+<p style="margin: 0; padding: 18px 0 18px 24px; text-align: right">A local draft</p>
+</div>
+
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<button type="button" data-soon="Voting opens soon. Join the Weekly Plate and we'll tell you the day it starts." style="flex: 1 1 220px; font: 800 20px/1 'Barlow Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase; background: #F6F1E7; color: #121A16; border: 0; border-radius: 14px; padding: 20px; cursor: pointer">Vote Wisconsin</button>
+<div style="flex: 2 1 300px; min-width: 0">
+<div style="height: 12px; border-radius: 999px; background: #2E3A33; overflow: hidden; display: flex"><span style="width: 50%; background: #F6F1E7"></span><span style="width: 50%; background: #F08A3C"></span></div>
+<p style="margin: 10px 0 0; text-align: center; font-size: 14px; color: #B9B3A6">Voting opens soon · Pittsburgh and Cleveland are waiting in the wings</p>
+</div>
+<button type="button" data-soon="Voting opens soon. Join the Weekly Plate and we'll tell you the day it starts." style="flex: 1 1 220px; font: 800 20px/1 'Barlow Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase; background: #F08A3C; color: #121A16; border: 0; border-radius: 14px; padding: 20px; cursor: pointer">Vote Buffalo</button>
+</div>
+</div>
+</section>
+
+<!-- Trails -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">
+<h2 style="margin: 0; font: 400 64px/1 'Instrument Serif', serif; letter-spacing: -0.02em">Grab the crew. <em>Hit the road.</em></h2>
+<a href="/trails/" style="font-weight: 600; font-size: 16px; text-decoration: none">All trails →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<a href="/trails/wings/buffalo-niagara/buffalo-wing-crawl/" style="text-decoration: none; color: #16211B; background: #fff; border: 1px solid #E2D7C2; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<svg aria-hidden="true" viewBox="0 0 300 90" style="width: 100%; height: 90px"><path d="M10 70 C 60 10, 110 80, 150 40 S 240 20, 290 50" fill="none" stroke="#0B5C38" stroke-width="2" stroke-dasharray="5 6"/><circle cx="10" cy="70" r="7" fill="#E2711D" stroke="#fff" stroke-width="3"/><circle cx="150" cy="40" r="7" fill="#E2711D" stroke="#fff" stroke-width="3"/><circle cx="290" cy="50" r="7" fill="#E2711D" stroke="#fff" stroke-width="3"/></svg>
+<span style="align-self: flex-start; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0B5C38; border: 1px solid #0B5C38; border-radius: 999px; padding: 6px 10px">Crawl · Buffalo</span>
+<span style="font: 400 32px/1.05 'Instrument Serif', serif">The Buffalo Wing Crawl</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A453C">Same wing at every stop, small orders, one winner. Bring a crew and a vote.</span>
+</a>
+<a href="/trails/apples/capital-region/cider-doughnut-trail/" style="text-decoration: none; color: #16211B; background: #fff; border: 1px solid #E2D7C2; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<svg aria-hidden="true" viewBox="0 0 300 90" style="width: 100%; height: 90px"><path d="M10 30 C 70 80, 120 10, 170 55 S 250 80, 290 25" fill="none" stroke="#0B5C38" stroke-width="2" stroke-dasharray="5 6"/><circle cx="10" cy="30" r="7" fill="#E2711D" stroke="#fff" stroke-width="3"/><circle cx="96" cy="44" r="7" fill="#E2711D" stroke="#fff" stroke-width="3"/><circle cx="170" cy="55" r="7" fill="#E2711D" stroke="#fff" stroke-width="3"/><circle cx="290" cy="25" r="7" fill="#E2711D" stroke="#fff" stroke-width="3"/></svg>
+<span style="align-self: flex-start; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0B5C38; border: 1px solid #0B5C38; border-radius: 999px; padding: 6px 10px">{{CIDER_KICKER}}</span>
+<span style="font: 400 32px/1.05 'Instrument Serif', serif">The Cider Doughnut Trail</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A453C">Orchards, farm stands and warm sugar. A fall Saturday, done right.</span>
+</a>
+<a href="/features/hot-dogs-of-new-york/" style="text-decoration: none; color: #16211B; background: #fff; border: 1px solid #E2D7C2; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<svg aria-hidden="true" viewBox="0 0 300 90" style="width: 100%; height: 90px"><path d="M10 60 C 50 20, 90 20, 120 50 S 200 85, 230 40 S 280 20, 290 30" fill="none" stroke="#0B5C38" stroke-width="2" stroke-dasharray="5 6"/><circle cx="10" cy="60" r="7" fill="#E2711D" stroke="#fff" stroke-width="3"/><circle cx="120" cy="50" r="7" fill="#E2711D" stroke="#fff" stroke-width="3"/><circle cx="230" cy="40" r="7" fill="#E2711D" stroke="#fff" stroke-width="3"/><circle cx="290" cy="30" r="7" fill="#E2711D" stroke="#fff" stroke-width="3"/></svg>
+<span style="align-self: flex-start; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0B5C38; border: 1px solid #0B5C38; border-radius: 999px; padding: 6px 10px">Road trip · New York</span>
+<span style="font: 400 32px/1.05 'Instrument Serif', serif">Hot Dogs of New York</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A453C">White hots, red hots, Texas hots. One state, a lot of opinions.</span>
+</a>
+</div>
+</section>
+
+<!-- Newsletter + footer -->
+<section id="plate" style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 96px">
+<div style="background: #0B5C38; color: #F6F1E7; border-radius: 28px; padding: 56px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0; font: 400 52px/1 'Instrument Serif', serif">The Weekly Plate</h2>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #CFE3D6">Festivals, new legends and this week's fight, picked for your state.</p>
+</div>
+<form style="flex: 1 1 380px; min-width: 0; display: flex; gap: 10px; flex-wrap: wrap">
+<label for="em" style="position: absolute; left: -9999px">Email address</label>
+<input id="em" type="email" placeholder="you@email.com" style="flex: 1 1 220px; min-width: 0; border: 0; border-radius: 12px; padding: 17px 18px; font: 400 16px/1 Inter, sans-serif">
+<button type="submit" data-soon="The Weekly Plate starts soon. We're setting up the mailing list now." style="font: 600 16px/1 Inter, sans-serif; border: 0; background: #E2711D; color: #1A1208; border-radius: 12px; padding: 17px 26px; cursor: pointer">Sign me up</button>
+</form>
+</div>
+</section>
+<footer style="border-top: 1px solid #E2D7C2">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #6B6253">
+<span><span style="font: 400 20px/1 'Instrument Serif', serif; color: #16211B">The Local Legends Map</span> · A Jaboop, Inc. project</span>
+<span><a href="/about/" style="color: inherit; text-decoration: none">About</a> · <a href="https://form.jotform.com/263068716224054" target="_blank" rel="noopener" style="color: inherit; text-decoration: none">Suggest a legend</a> · <a href="/sponsors/" style="color: inherit; text-decoration: none">Partner with us</a> · <a href="/how-we-make-money/" style="color: inherit; text-decoration: none">How we make money</a> · <a href="/privacy/" style="color: inherit; text-decoration: none">Privacy</a> · <a href="mailto:admin@jaboop.com" style="color: inherit; text-decoration: none">admin@jaboop.com</a></span>
+</div>
+</footer>
+</div>
+<script src="/assets/js/llm-maps.js" defer></script>
+<script src="/assets/js/llm-home.js" defer></script>
+</body>
+</html>

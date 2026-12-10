@@ -1,0 +1,112 @@
+{
+ "pins": [
+  {
+   "dish": "Wings",
+   "town": "Buffalo",
+   "icon": "wing",
+   "side": "u",
+   "x": 79.94,
+   "y": 30.13,
+   "href": "/ny/buffalo-niagara/buffalo-wings/"
+  },
+  {
+   "dish": "Cheesesteak",
+   "town": "Philly",
+   "icon": "sandwich",
+   "side": "r",
+   "x": 87.62,
+   "y": 38.88,
+   "href": ""
+  },
+  {
+   "dish": "Square pie",
+   "town": "Detroit",
+   "icon": "square",
+   "side": "r",
+   "x": 73.14,
+   "y": 33.98,
+   "href": ""
+  },
+  {
+   "dish": "Fish fry",
+   "town": "Milwaukee",
+   "icon": "fish",
+   "side": "l",
+   "x": 64.75,
+   "y": 32.8,
+   "href": ""
+  },
+  {
+   "dish": "Deep dish",
+   "town": "Chicago",
+   "icon": "pizza",
+   "side": "l",
+   "x": 65.46,
+   "y": 37.06,
+   "href": ""
+  },
+  {
+   "dish": "Chili",
+   "town": "Cincinnati",
+   "icon": "bowl",
+   "side": "r",
+   "x": 71.58,
+   "y": 46.52,
+   "href": ""
+  },
+  {
+   "dish": "Burnt ends",
+   "town": "Kansas City",
+   "icon": "flame",
+   "side": "r",
+   "x": 53.62,
+   "y": 48.47,
+   "href": ""
+  },
+  {
+   "dish": "Hot chicken",
+   "town": "Nashville",
+   "icon": "wing",
+   "side": "r",
+   "x": 68.21,
+   "y": 58.22,
+   "href": ""
+  },
+  {
+   "dish": "Po' boy",
+   "town": "New Orleans",
+   "icon": "sandwich",
+   "side": "r",
+   "x": 63.02,
+   "y": 82.19,
+   "href": ""
+  },
+  {
+   "dish": "Brisket",
+   "town": "Lockhart",
+   "icon": "flame",
+   "side": "l",
+   "x": 47.71,
+   "y": 82.99,
+   "href": ""
+  },
+  {
+   "dish": "Green chile",
+   "town": "Hatch",
+   "icon": "chile",
+   "side": "r",
+   "x": 29.41,
+   "y": 70.63,
+   "href": ""
+  },
+  {
+   "dish": "Tri-tip",
+   "town": "Santa Maria",
+   "icon": "flame",
+   "side": "r",
+   "x": 5.36,
+   "y": 54.64,
+   "href": ""
+  }
+ ]
+}

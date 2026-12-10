@@ -98,6 +98,8 @@ function realLinks(root){(root||document).querySelectorAll('a[href^="#"]').forEa
 (function(){let t;const mo=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>realLinks(document),0);});
   document.addEventListener("DOMContentLoaded",()=>realLinks(document));
   mo.observe(document.documentElement,{childList:true,subtree:true});})();
+/* CO7: the home page is a static page at "/"; any in-app jump to #home loads it */
+window.addEventListener("hashchange",()=>{if(location.hash==="#home"){location.href="/";}},true);
 /* ===== end CO3 path router ===== */
 `;
 function patchJs(code, photoUrls) {
@@ -246,6 +248,15 @@ function serve(dir) {
     pages.push({ hash: h, ...snap });
     for (const l of snap.links) if (routeRe.test(l) && !seen.has(l)) { seen.add(l); queue.push(l); }
   }
+  /* CO7: data for the static home page (search index + trail facts), captured from the app itself */
+  const homeData = await page.evaluate(() => ({
+    states: STATES_LIST.map(x => [x.name, x.abbr, statePath(x.abbr)]),
+    regions: NY15.map(g => [g.name, g.short || '', rgHref(g.id)]),
+    towns: (typeof townIndex !== 'undefined' ? townIndex : []).map(([t, id]) => [t, '#r-' + id]),
+    dishes: REGIONS.flatMap(r => r.dishes.map((d, i) => [d.n, d.d, areaTitle(r.id), dishHref(r.id, i)])),
+    events: EVENTS.filter(e => !e.sample).map(e => [e.name, e.town, e.type || '', (R(e.region) || {}).name || '', e.annual || evDate(e), evHref(e)]),
+    trails: allTrails().map(t => ({ href: t.href, name: t.name, area: t.area, fmt: t.fmt || 'Trail', inSeason: !!t.inSeason })),
+  }));
   await page.evaluate(() => { location.hash = '#__missing'; });
   await page.waitForTimeout(120);
   const nf = await page.evaluate(() => ({ app: document.querySelector('#app').innerHTML, title: document.title }));
@@ -353,8 +364,51 @@ ${body.trim()}
   }
 
   for (const [p, pg] of byPath) {
-    if (p === '/404/') continue;
+    if (p === '/404/' || p === '/') continue; // CO7: "/" is the static home page, written below
     writeFile(p === '/' ? 'index.html' : path.join(p, 'index.html'), pageHtml(pg));
+  }
+  /* ---------- CO7: static home page from src/home.html (design approved Dec 9, 2026) ---------- */
+  {
+    const tpl = fs.readFileSync(path.join(ROOT, 'src/home.html'), 'utf8');
+    const p2 = h => H2P[h] || h;
+    const cider = homeData.trails.find(t => p2(t.href) === '/trails/apples/capital-region/cider-doughnut-trail/');
+    if (!cider) throw new Error('CO7 home: the Cider Doughnut Trail is missing from the trail data.');
+    const ciderKicker = `${cider.fmt === 'Trail' ? 'Trail' : cider.fmt} · ${cider.area}${cider.inSeason ? ' · In season' : ''}`;
+    const seo = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="canonical" href="${SITE}/">
+${iconLinks.replace('#0B5C38', '#F6F1E7')}
+<meta property="og:site_name" content="The Local Legends Map">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Local Legends Map">
+<meta property="og:description" content="The foods places are famous for, in all 50 states: the local legends, where they were born and the spots that still do them best.">
+<meta property="og:url" content="${SITE}/">
+<meta property="og:image" content="${SITE}/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'The Local Legends Map', url: SITE + '/' })}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'The Local Legends Map', url: SITE + '/', logo: orgLogo })}</script>`;
+    const home = tpl.replace('{{SEO}}', seo).replace('{{CIDER_KICKER}}', escAttr(ciderKicker)).replace(/<meta name="theme-color"[^>]*>\n(?=[\s\S]*<meta name="theme-color")/, '');
+    if (/\{\{[A-Z_]+\}\}/.test(home)) throw new Error('CO7 home: unfilled placeholder.');
+    writeFile('index.html', home);
+    fs.cpSync(path.join(ROOT, 'static'), DIST, { recursive: true });
+    writeFile('assets/search-index.json', JSON.stringify({
+      states: homeData.states.map(([n, a, h]) => [n, a, p2(h)]),
+      regions: homeData.regions.map(([n, sh, h]) => [n, sh, p2(h)]),
+      towns: homeData.towns.map(([t, h]) => [t, p2(h)]).filter(x => x[1].startsWith('/')),
+      dishes: homeData.dishes.map(([n, d, a, h]) => [n, d, a, p2(h)]),
+      events: homeData.events.map(e => [...e.slice(0, 5), p2(e[5])]),
+    }));
+    /* every internal link on the home page, in the map files and in the search index must be a real page */
+    const known = new Set([...byPath.keys(), '/']);
+    const bad = [];
+    const check = (h, where) => { const u = h.split('#')[0].split('?')[0]; if (u.startsWith('/') && !u.startsWith('/assets/') && !known.has(u)) bad.push(`${where}: ${h}`); };
+    for (const m of home.matchAll(/<a\b[^>]*href="([^"]+)"/g)) check(m[1], 'home');
+    for (const st of JSON.parse(fs.readFileSync(path.join(ROOT, 'static/assets/maps/us/us-states.json'), 'utf8')).states) check(st.href, 'us-states');
+    for (const pn of JSON.parse(fs.readFileSync(path.join(ROOT, 'static/assets/maps/us/us-pins.json'), 'utf8')).pins) if (pn.href) check(pn.href, 'us-pins');
+    const si = JSON.parse(fs.readFileSync(path.join(DIST, 'assets/search-index.json'), 'utf8'));
+    for (const k of ['states', 'regions', 'towns', 'dishes', 'events']) for (const row of si[k]) check(row[row.length - 1], 'search-index ' + k);
+    if (bad.length) throw new Error('CO7 home: links to pages that do not exist:\n' + bad.join('\n'));
   }
   writeFile('404.html', pageHtml({ path: '/404/', title: nf.title, desc: "That page isn't on the map.", app: nf.app, ticker: pages[0].ticker, dd: pages[0].dd }, { noindex: true }));
 

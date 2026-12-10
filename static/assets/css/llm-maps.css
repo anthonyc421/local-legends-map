@@ -1,0 +1,73 @@
+/* Local Legends Map: map component styles (national + state maps).
+   Pairs with /assets/js/llm-maps.js. Design approved Dec 9, 2026. */
+
+.llm-map { position: relative; }
+.llm-map-tilt { perspective: 1800px; }
+.llm-map-stage { position: relative; transform: rotateX(7deg); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.llm-map-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.llm-map-terrain { display: block; width: 100%; height: auto; }
+.llm-noevents { pointer-events: none; }
+
+/* National map */
+.llm-usmap .llm-map-terrain { filter: drop-shadow(0 30px 24px rgba(70,52,28,.22)); }
+.llm-us-states a path { fill: transparent; transition: transform .35s cubic-bezier(.2,.7,.2,1), fill .35s, filter .35s; transform-box: fill-box; transform-origin: 50% 50%; }
+.llm-us-states a:hover path, .llm-us-states a:focus-visible path { fill: rgba(255,246,226,.55); stroke: #0B5C38; stroke-width: 1.4; transform: translateY(-6px); filter: drop-shadow(0 9px 7px rgba(60,40,20,.35)); }
+.llm-us-states a:focus { outline: none; }
+
+/* Pins (shared) */
+.llm-pins { position: absolute; inset: 0; pointer-events: none; }
+.llm-pin { position: absolute; width: 0; height: 0; color: #16211B; text-decoration: none; }
+.llm-pin-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.llm-pin-inner::after { content: ""; position: absolute; left: -7px; top: -3px; width: 14px; height: 6px; border-radius: 50%; background: rgba(40,25,10,.35); filter: blur(1.5px); }
+.llm-mk { position: absolute; left: -15px; top: -40px; width: 30px; height: 40px; z-index: 1; pointer-events: auto; animation: llmDrop .7s cubic-bezier(.3,1.5,.5,1) both; transform-origin: 50% 100%; }
+.llm-mk svg { display: block; width: 30px; height: 40px; filter: drop-shadow(0 3px 2px rgba(40,25,10,.3)); transition: transform .25s cubic-bezier(.3,1.5,.5,1); transform-origin: 50% 100%; }
+.llm-pin:hover .llm-mk svg, .llm-pin:focus-visible .llm-mk svg { transform: translateY(-5px) scale(1.12); }
+.llm-lbl { position: absolute; left: 18px; top: -36px; background: #fff; border: 1px solid #16211B; border-radius: 999px; padding: 6px 11px; font: 500 13px/1 Inter, sans-serif; color: #16211B; white-space: nowrap; box-shadow: 0 3px 10px rgba(22,33,27,.18); animation: llmFade .4s ease-out both; pointer-events: auto; }
+.llm-lbl b { font: 700 13px/1 "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #0B5C38; margin-right: 6px; }
+.llm-pin--l .llm-lbl { left: auto; right: 18px; }
+.llm-pin--u .llm-lbl { left: 0; top: -74px; transform: translateX(-50%); }
+@keyframes llmDrop { 0% { transform: translateY(-70px); opacity: 0 } 50% { opacity: 1 } 100% { transform: none; opacity: 1 } }
+@keyframes llmFade { from { opacity: 0 } to { opacity: 1 } }
+@media (max-width: 760px) { .llm-usmap .llm-lbl { display: none; } }
+
+/* State map */
+.llm-smap-frame { position: relative; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 50px -20px rgba(70,52,28,.35); }
+.llm-smap-zoom { position: relative; transform-origin: 0 0; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.llm-regions a { cursor: pointer; }
+.llm-regions a path { fill-opacity: .10; stroke: #fff; stroke-width: 2; transition: fill-opacity .3s ease; }
+.llm-regions:hover a path { fill-opacity: .03; }
+.llm-regions a:hover path, .llm-regions a:focus-visible path { fill-opacity: .45; }
+.llm-regions a:focus { outline: none; }
+.llm-smap.is-zoomed .llm-regions a path { fill-opacity: .02; }
+.llm-smap.is-zoomed .llm-regions a.is-current path { fill-opacity: .32; }
+.llm-labels { pointer-events: none; transition: opacity .4s; }
+.llm-smap.is-zoomed .llm-labels { opacity: 0; }
+.llm-labels text { paint-order: stroke; stroke: #FFF8EC; stroke-width: 4px; stroke-linejoin: round; fill: #16211B; }
+.llm-dish { font: 800 19px "Barlow Condensed", sans-serif; letter-spacing: .04em; }
+.llm-rname { font: 600 9.5px Inter, sans-serif; letter-spacing: .14em; fill: #4A453C; }
+.llm-line-lbl { font: 800 17px "Barlow Condensed", sans-serif; letter-spacing: .08em; fill: #C9601A; }
+.llm-line-cap { font: italic 400 15px "Instrument Serif", serif; fill: #4A453C; }
+
+.llm-card { position: absolute; left: 20px; top: 20px; width: 300px; max-width: calc(100% - 40px); box-sizing: border-box; background: rgba(255,255,255,.97); border: 1px solid #E2D7C2; border-radius: 18px; padding: 12px 12px 18px; box-shadow: 0 14px 34px rgba(22,33,27,.16); font-family: Inter, sans-serif; color: #16211B; }
+.llm-card[hidden], .llm-zoomout[hidden] { display: none; }
+.llm-card-photo { width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; object-fit: cover; display: block; }
+.llm-card-photo--empty { display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font: 800 26px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; color: #fff; }
+.llm-card-credit { margin: 6px 4px 0; font-size: 11.5px; color: #6B6253; }
+.llm-card-body { padding: 12px 8px 0; }
+.llm-card-back { font: 600 14px/1 Inter, sans-serif; border: 0; background: #0B5C38; color: #fff; border-radius: 999px; padding: 11px 16px; cursor: pointer; }
+.llm-card-kicker { margin: 14px 0 4px; font: 700 12px/1 "Barlow Condensed", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #6B6253; }
+.llm-card-dish { margin: 0; font: 800 34px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; color: #C9601A; }
+.llm-card-name { margin: 6px 0 0; font: 400 30px/1.05 "Instrument Serif", serif; }
+.llm-card-counties { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: #6B6253; }
+.llm-card-link { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: #0B5C38; text-decoration: none; }
+.llm-zoomout { position: absolute; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 10px; font: 600 15px/1 Inter, sans-serif; border: 0; background: #16211B; color: #fff; border-radius: 999px; padding: 14px 20px 14px 16px; cursor: pointer; box-shadow: 0 10px 24px rgba(22,33,27,.3); }
+@media (max-width: 760px) {
+  .llm-card { position: static; width: auto; max-width: none; margin: 12px; }
+  .llm-zoomout { right: 12px; bottom: 12px; padding: 12px 16px 12px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .llm-map-stage, .llm-smap-zoom, .llm-mk svg { transition: none; }
+  .llm-mk, .llm-lbl { animation: none; }
+  .llm-us-states a:hover path { transform: none; }
+}

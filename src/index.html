@@ -2399,8 +2399,12 @@ PAGES_EXTRA.cravings=()=>{const all=[];REGIONS.forEach(r=>r.dishes.forEach((d,i)
   ${crumbs([["Home","#home"],["New York","#ny"],["Cravings",""]])}
   <div class="pagehead"><span class="eyebrow">Every regional delight in New York</span><h1>What are you craving?</h1></div>
   <input class="cravefilter" id="crave" type="search" placeholder="Wings, sponge candy, salt potatoes…" aria-label="Filter cravings">
-  <ul class="cravelist" id="cravelist">${all.map(x=>`<li data-k="${esc((x.d.n+" "+x.r.name).toLowerCase())}"><a href="${dishHref(x.r.id,x.i)}"><b>${esc(x.d.n)}</b><span>${esc(x.r.name)}</span></a></li>`).join("")}</ul>`,
-  after(){$("#crave").addEventListener("input",e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll("#cravelist li").forEach(li=>li.hidden=!!q&&!li.dataset.k.includes(q));});}};};
+  <ul class="cravelist" id="cravelist">${all.map(x=>`<li data-k="${esc((x.d.n+" "+x.r.name).toLowerCase())}" data-g="${esc((x.d.n+" "+x.d.d).toLowerCase())}"><a href="${dishHref(x.r.id,x.i)}"><b>${esc(x.d.n)}</b><span>${esc(x.r.name)}</span></a></li>`).join("")}</ul>`,
+  after(){$("#crave").addEventListener("input",e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll("#cravelist li").forEach(li=>li.hidden=!!q&&!li.dataset.k.includes(q));});
+    /* CO7: craving chips on the home page link here as ?c=bbq or ?c=sandwiches */
+    const CRAVE_GROUPS={bbq:["bbq","bar-b","barbecue","spiedie"],sandwiches:["weck","stinger","spiedie","michigan"]};
+    const c=new URLSearchParams(location.search).get("c"),g=CRAVE_GROUPS[c];
+    if(g){$("#crave").placeholder=c==="bbq"?"Barbecue":"Sandwiches";document.querySelectorAll("#cravelist li").forEach(li=>li.hidden=!g.some(t=>li.dataset.g.includes(t)));}}};};
 PAGES.home=()=>DIARY?(CO5_CONFIG.features.nationalHome?nationalHome():diaryHome()):CALM?calmHome():({path:"/",title:"HOME",html:`
   <section class="hero">
     <div class="hero-copy"><span class="eyebrow">Regional food for travelers and the curious</span>
