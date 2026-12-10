@@ -44,7 +44,11 @@ const hash = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 1
 function renderTpl(tpl, data) {
   const esc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const fill = (t, d) => t
-    .replace(/\{\{#(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (m, k, inner) => (Array.isArray(d[k]) ? d[k] : []).map(it => fill(inner, { ...d, ...it })).join(''))
+    .replace(/\{\{#(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (m, k, inner) => {
+      const v = d[k];
+      if (Array.isArray(v)) return v.map(it => fill(inner, { ...d, ...(it && typeof it === 'object' ? it : {}) })).join('');
+      return v ? fill(inner, { ...d, ...(typeof v === 'object' ? v : {}) }) : '';
+    })
     .replace(/\{\{\{(\w+)\}\}\}/g, (m, k) => (d[k] == null ? '' : String(d[k])))
     .replace(/\{\{(\w+)\}\}/g, (m, k) => esc(d[k]));
   return fill(tpl, data);
@@ -114,7 +118,7 @@ function realLinks(root){(root||document).querySelectorAll('a[href^="#"]').forEa
   document.addEventListener("DOMContentLoaded",()=>realLinks(document));
   mo.observe(document.documentElement,{childList:true,subtree:true});})();
 /* CO7: the home page is a static page at "/"; any in-app jump to #home loads it */
-const STATIC_PAGES={"#home":"/","#ny":"/ny/"};
+const STATIC_PAGES={"#home":"/","#ny":"/ny/"};Object.keys(H2P).forEach(h=>{if(/^#d-/.test(h))STATIC_PAGES[h]=H2P[h];});
 window.addEventListener("hashchange",()=>{const p=STATIC_PAGES[location.hash];if(p&&Object.keys(P2H).length)location.href=p;},true); /* only in the final build, not while prerendering */
 /* ===== end CO3 path router ===== */
 `;
@@ -275,6 +279,33 @@ function serve(dir) {
     eventsById: Object.fromEntries(EVENTS.filter(e => !e.sample).map(e => [e.id, { name: e.name, town: e.town, when: e.annual || evDate(e), href: evHref(e) }])),
     season: SEASON_NAME[heroSeason()],
     stateCounts: { ny: { regions: NY15.length, legends: REGIONS.reduce((n, r) => n + r.dishes.length, 0) } },
+    legends: (() => {
+      const inTrails = SPOTS_IN_TRAILS();
+      const dist = (a, b) => Math.hypot((a.lat || 0) - (b.lat || 0), ((a.lon || 0) - (b.lon || 0)) * 0.75);
+      return REGIONS.flatMap(r => r.dishes.map((d, i) => {
+        const rg = regionOfArea(r.id);
+        const tset = new Map();
+        d.s.forEach(sp => (inTrails[spotName(sp).toLowerCase()] || []).forEach(t => tset.set(t.id, t)));
+        const trails = allTrails().filter(t => (t.kind === 'Official trail' && tset.has(t.id)) || (t.kind === 'Road trip' && TOURS.find(x => x.id === t.id).stops.some(([x]) => x === r.id)))
+          .map(t => ({ href: t.href, name: t.name, kicker: `${t.fmt || t.kind} · ${t.area}` }));
+        const evs = EVENTS.filter(e => !e.sample && e.dish && e.dish[0] === r.id && e.dish[1] === i).map(e => ({ name: e.name, href: evHref(e) }));
+        const fight = NOMS.find(n => n.kind === 'fight' && [n.dish, ...(n.also || [])].some(x => x && x[0] === r.id && x[1] === i));
+        const style = (typeof STYLES !== 'undefined') ? STYLES.find(x => { const sd = styleDish(x); return sd && sd.r.id === r.id && sd.i === i; }) : null;
+        const same = r.dishes.map((x, j) => [x, j]).filter(([, j]) => j !== i).slice(0, 1).map(([x, j]) => ({ href: dishHref(r.id, j), name: x.n, kicker: rg && rg.areas.length > 1 ? r.name : (rg ? rg.name : r.name) }));
+        const near = REGIONS.filter(o => o.id !== r.id && o.dishes.length).sort((a, b) => dist(r, a) - dist(r, b)).slice(0, 3 - same.length)
+          .map(o => { const og = regionOfArea(o.id); return { href: dishHref(o.id, 0), name: o.dishes[0].n, kicker: og && og.areas.length > 1 ? o.name : (og ? og.name : o.name) }; });
+        return {
+          rid: r.id, i, name: d.n, story: d.d, web: d.web || null, href: dishHref(r.id, i),
+          area: r.name, region: rg ? { name: rg.name, href: rgHref(rg.id), single: rg.areas.length === 1 } : null, areaHref: '#r-' + r.id,
+          spots: d.s.map(sp => ({ name: spotName(sp), brand: /\(brand\)/.test(sp), town: /\(brand\)/.test(sp) ? '' : spotTown(sp, r), maps: /\(brand\)/.test(sp) ? '' : gmaps(spotName(sp), spotTown(sp, r)) })),
+          trails, events: evs, season: isSeasonal(`d-${r.id}-${i}`) ? months(SEASON[`d-${r.id}-${i}`].m) : '',
+          fight: fight ? { q: fight.n, a: fight.sides[0].t, b: fight.sides[1].t } : null,
+          style: style ? { href: `#${style.cat}-${style.st}`, label: `One of the ${stylesIn(style.cat, style.st).length} pizza styles of ${STATES[style.st].n}` } : null,
+          photos: (PHOTO_META[r.id + '-' + i] || []).map(ph => ({ file: ph.file, alt: ph.alt, by: ph.by })),
+          nearby: [...same, ...near],
+        };
+      }));
+    })(),
   }));
   await page.evaluate(() => { location.hash = '#__missing'; });
   await page.waitForTimeout(120);
@@ -382,9 +413,92 @@ ${body.trim()}
 `;
   }
 
+  const staticLegendPaths = new Set(homeData.legends.map(l => H2P[l.href]).filter(Boolean));
   for (const [p, pg] of byPath) {
-    if (p === '/404/' || p === '/' || STATIC_STATES.has(p)) continue; // CO7: static home and state pages are written below
+    if (p === '/404/' || p === '/' || STATIC_STATES.has(p) || staticLegendPaths.has(p)) continue; // CO7: static home, state and legend pages are written below
     writeFile(p === '/' ? 'index.html' : path.join(p, 'index.html'), pageHtml(pg));
+  }
+  /* ---------- CO7: static legend pages from src/legend.html + site data (+ data/legends/<state>.json copy) ---------- */
+  {
+    const tpl = fs.readFileSync(path.join(ROOT, 'src/legend.html'), 'utf8');
+    const p2 = h => H2P[h] || h;
+    const OV = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/legends/ny.json'), 'utf8'));
+    const known = new Set([...byPath.keys(), '/']);
+    const firstSent = t => (t.match(/^.*?[.!?](\s|$)/) || [t])[0].trim();
+    const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const splitLast = t => { const m = t.match(/^(.*\s)(\S+)$/); return m ? [m[1], m[2]] : ['', t]; };
+    let n = 0;
+    for (const L of homeData.legends) {
+      const url = p2(L.href); if (!url.startsWith('/')) throw new Error('CO7 legend without a page: ' + L.name);
+      const o = OV[url] || {};
+      const title = o.title || L.name;
+      const paren = title.match(/^(.*\s)(\([^)]+\))$/);
+      const [titleStart, titleEnd] = paren ? [paren[1], paren[2]] : splitLast(title);
+      const plural = /[^s]s$/i.test(L.name.replace(/\s*\(.*\)$/, '')) && !/(ss|us|is)$/i.test(L.name);
+      const question = o.question || `What ${plural ? 'are' : 'is'} ${L.name}?`;
+      const answer = o.answer || L.story;
+      const regionName = L.region ? L.region.name : L.area;
+      const place = o.place || `${L.region && !L.region.single ? L.area : regionName}, NY`;
+      const facts = [...(o.facts || []).map(([label, v]) => ({ label, valueHtml: esc(v) }))];
+      if (!facts.some(f => f.label === 'Best time') && L.season) facts.push({ label: 'Best time', valueHtml: esc(L.season) });
+      if (L.events.length) facts.push({ label: 'Celebrated at', valueHtml: L.events.slice(0, 2).map(e => `<a href="${p2(e.href)}" style="color: inherit">${esc(e.name)}</a>`).join(', ') });
+      facts.push({ label: 'Region', valueHtml: L.region ? `<a href="${p2(L.region.href)}" style="color: inherit; text-decoration: none">${esc(regionName)}</a>` : esc(regionName) });
+      const photos = L.photos.map(ph => ({ src: photoUrls[ph.file], alt: ph.alt, credit: ph.by })).filter(x => x.src);
+      const hero = photos[0] || null;
+      const album = photos.slice(1, 7);
+      const spots = L.spots.map((sp, k) => ({ n: k + 1, name: sp.name, maps: sp.maps, noMaps: !sp.maps, isOriginal: o.originalSpot === sp.name,
+        sub: sp.brand ? 'Brand · look for it in local stores' : [sp.town, (o.spotNotes || {})[sp.name]].filter(Boolean).join(' · ') }));
+      const settle = o.settle ? { qStart: o.settle.q[0], qAccent: o.settle.q[1], qEnd: o.settle.q[2] || '', a: o.settle.a, b: o.settle.b, status: 'Results show after you vote' }
+        : L.fight ? (() => { const [a1, a2] = splitLast(L.fight.q.replace(/\?$/, '')); return { qStart: a1, qAccent: a2, qEnd: '?', a: L.fight.a, b: L.fight.b, status: 'Voting opens soon' }; })() : null;
+      const crumbs = [{ href: '/', name: 'United States' }, { href: '/ny/', name: 'New York' }];
+      if (L.region) crumbs.push({ href: p2(L.region.href), name: L.region.name });
+      if (L.region && !L.region.single) crumbs.push({ href: p2(L.areaHref), name: L.area });
+      const faq = [{ q: question, a: answer }];
+      const real = L.spots.filter(x => !x.brand);
+      if (real.length) faq.push({ q: `Where do locals get ${L.name}?`, a: real.slice(0, 4).map(x => `${x.name} in ${x.town}`).join(', ') + '.' });
+      if (L.events.length) faq.push({ q: `Is there a festival for ${L.name}?`, a: L.events.map(e => e.name).join(', ') + '.' });
+      const pageUrl = SITE + url;
+      const ld = [
+        { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+        { '@context': 'https://schema.org', '@type': 'Article', headline: `${L.name}: a local legend of ${regionName}`, description: firstSent(L.story), mainEntityOfPage: pageUrl, about: { '@type': 'Thing', name: L.name },
+          publisher: { '@type': 'Organization', name: 'The Local Legends Map', url: SITE + '/', logo: { '@type': 'ImageObject', url: orgLogo } }, ...(hero ? { image: SITE + hero.src } : {}) },
+        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [...crumbs, { href: url, name: L.name }].map((c, k) => ({ '@type': 'ListItem', position: k + 1, name: c.name, item: SITE + c.href })) },
+      ];
+      if (real.length) ld.push({ '@context': 'https://schema.org', '@type': 'ItemList', name: `Where locals get ${L.name}`, itemListElement: real.map((x, k) => ({ '@type': 'ListItem', position: k + 1, item: { '@type': 'Restaurant', name: x.name, address: { '@type': 'PostalAddress', addressLocality: x.town, addressRegion: 'NY' } } })) });
+      const data = {
+        name: L.name, titleStart, titleEnd, place,
+        h1Size: Math.max(...title.split(/\s+/).map(w => w.length)) > 7 ? 'clamp(44px, 11vw, 104px)' : '104px', /* long single words would overflow a phone at 104px */ dek: o.dek || firstSent(L.story), question, answer,
+        seoTitle: `${L.name} in ${regionName} · The Local Legends Map`, seoDesc: firstSent(L.story).slice(0, 158),
+        crumbs, heroPhoto: hero, noHeroPhoto: !hero, creditHidden: hero ? '' : ' hidden', credit: hero ? hero.credit : '',
+        bornHere: !!o.bornHere, styleChip: L.style ? { href: p2(L.style.href), label: L.style.label + ' →' } : null,
+        source: L.web ? { url: L.web.url, label: L.web.label } : null, facts,
+        order: o.order ? { steps: o.order.map(([head, text], k) => ({ n: k + 1, head, text })) } : null,
+        origin: o.origin ? { headStart: o.origin.head[0], headEnd: o.origin.head[1], paras: o.origin.paras.map((text, k) => ({ text, m: k ? '18px 0 0' : '0' })) } : null,
+        rankNote: 'Listed by our editors until member voting opens. Money never changes the order.',
+        spots, nominateText: o.nominateText || `Know a spot for ${L.name}? Nominate it →`,
+        album, albumEmpty: Array.from({ length: Math.max(0, 6 - album.length) }, () => ({})), settle,
+        trails: L.trails.map(t => ({ ...t, href: p2(t.href) })), ideaText: o.ideaText || `Build a ${regionName} crawl →`,
+        nearby: L.nearby.map(x => ({ ...x, href: p2(x.href) })), hasNearby: L.nearby.length > 0,
+        SEO: `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="canonical" href="${pageUrl}">
+${iconLinks.replace(/<meta name="theme-color"[^>]*>/, '')}
+<meta property="og:site_name" content="The Local Legends Map">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${escAttr(L.name)} · ${escAttr(regionName)}">
+<meta property="og:description" content="${escAttr(firstSent(L.story))}">
+<meta property="og:url" content="${pageUrl}">
+<meta property="og:image" content="${hero ? SITE + hero.src : SITE + '/og/default.jpg'}">
+<meta name="twitter:card" content="summary_large_image">
+${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}`,
+      };
+      const html = renderTpl(tpl, data);
+      if (/\{\{|\[[A-Z][A-Za-z -]+\]/.test(html)) throw new Error('CO7 legend: unfilled placeholder on ' + url);
+      const bad = [];
+      for (const m of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) { const u = m[1].split('#')[0].split('?')[0]; if (u.startsWith('/') && !u.startsWith('/assets/') && !known.has(u)) bad.push(m[1]); }
+      if (bad.length) throw new Error(`CO7 legend ${url}: links to pages that do not exist: ${bad.join(', ')}`);
+      writeFile(path.join(url, 'index.html'), html); n++;
+    }
+    console.log('CO7 legend pages written:', n);
   }
   /* ---------- CO7: static state pages from src/state.html + data/states/<abbr>.json ---------- */
   {

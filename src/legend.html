@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{seoTitle}}</title>
+<meta name="description" content="{{seoDesc}}">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/llm-maps.css">
+<style>
+body{margin:0;background:#F6F1E7}
+a{color:#0B5C38}a:hover{color:#084529}
+@media(max-width:1500px){.wotw{position:static!important;margin:20px 0 0!important;width:auto!important;max-width:640px;display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}}
+@media(max-width:760px){.lbl{display:none}.wotw{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+.llm-photo{display:flex;align-items:center;justify-content:center;text-align:center;font:600 13px/1.3 Inter,sans-serif;color:#8A7F6C}
+</style>
+{{{SEO}}}
+</head>
+<body>
+<div style="font-family: Inter, sans-serif; color: #16211B; background: #F6F1E7; min-width: 0">
+
+<!-- Header -->
+<header style="border-bottom: 1px solid #E2D7C2; background: #F6F1E7">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="/" style="text-decoration: none; color: #16211B; display: flex; align-items: baseline; gap: 6px">
+<span style="font: italic 400 18px/1 'Instrument Serif', serif; color: #6B6253">The</span>
+<span style="font: 400 30px/1 'Instrument Serif', serif; letter-spacing: -0.01em">Local Legends Map</span>
+</a>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 15px; font-weight: 500">
+<a href="/#states" style="color: #16211B; text-decoration: none">States</a>
+<a href="/ny/cravings/" style="color: #16211B; text-decoration: none">Legends</a>
+<a href="/trails/" style="color: #16211B; text-decoration: none">Trails</a>
+<a href="/up-for-a-vote/" style="color: #16211B; text-decoration: none">Food Fights</a>
+<a href="/events/" style="color: #16211B; text-decoration: none">Events</a>
+<a href="#plate" data-soon="Free membership switches on with sign-in in phase 2. Leave your email below and we'll tell you first." style="background: #0B5C38; color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 999px; font-weight: 600">Join free</a>
+</nav>
+</div>
+</header>
+
+
+<!-- Legend hero -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 0">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #6B6253">{{#crumbs}}<a href="{{href}}" style="color: #6B6253; text-decoration: none">{{name}}</a> <span aria-hidden="true">›</span> {{/crumbs}}<span style="color: #16211B; font-weight: 600">{{name}}</span></nav>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 32px; align-items: stretch">
+<div style="flex: 6 1 480px; min-width: 0">
+{{#heroPhoto}}<img src="{{src}}" alt="{{alt}}" style="display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 24px; background: #E9DFCB">{{/heroPhoto}}{{#noHeroPhoto}}<div data-photo-slot class="llm-photo" style="width: 100%; aspect-ratio: 5 / 4; background: #E9DFCB; border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #6B6253">Photo wanted</div>{{/noHeroPhoto}}
+<p{{creditHidden}} data-needs="photoCredit" style="margin: 10px 0 0; font-size: 13px; color: #6B6253">Photo: {{credit}}</p>
+</div>
+<div style="flex: 5 1 380px; min-width: 0; display: flex; flex-direction: column; justify-content: center">
+<p style="margin: 0 0 16px; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; color: #0B5C38">Local legend · {{place}}</p>
+<h1 style="margin: 0; font: 400 {{h1Size}}/0.92 'Instrument Serif', serif; letter-spacing: -0.03em">{{titleStart}}<em style="color: #C9601A">{{titleEnd}}</em></h1>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px">
+{{#bornHere}}<span style="font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; color: #16211B; background: #F1C50E; border-radius: 999px; padding: 8px 12px">Born here</span>{{/bornHere}}{{#styleChip}}<a href="{{href}}" style="font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; color: #0B5C38; border: 1px solid #0B5C38; border-radius: 999px; padding: 7px 12px; text-decoration: none">{{label}}</a>{{/styleChip}}
+<span hidden data-needs="showScores" style="font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; color: #fff; background: #0B5C38; border-radius: 999px; padding: 8px 12px"></span>
+</div>
+<p style="margin: 22px 0 0; font-size: 19px; line-height: 1.6; color: #4A453C">{{dek}}</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px">
+<button type="button" data-soon="Your food passport switches on with member sign-in. You'll be able to check off every legend you've eaten." style="font: 600 16px/1 Inter, sans-serif; border: 0; background: #E2711D; color: #1A1208; border-radius: 12px; padding: 16px 22px; cursor: pointer">I've had it</button>
+<button type="button" data-soon="Saving legends to your own trail switches on with member sign-in." style="font: 600 16px/1 Inter, sans-serif; border: 1px solid #16211B; background: transparent; color: #16211B; border-radius: 12px; padding: 16px 22px; cursor: pointer">Add to a trail</button>
+<button type="button" data-share aria-label="Share this legend" style="font: 600 16px/1 Inter, sans-serif; border: 1px solid #D9CCB2; background: #fff; color: #16211B; border-radius: 12px; padding: 16px 18px; cursor: pointer">Share</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Quick answer -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 0">
+<div style="background: #fff; border: 1px solid #E2D7C2; border-radius: 22px; padding: 32px 36px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 3 1 420px; min-width: 0">
+<p style="margin: 0; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #6B6253">Quick answer</p>
+<h2 style="margin: 10px 0 0; font: 400 34px/1.1 'Instrument Serif', serif">{{question}}</h2>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #4A453C">{{answer}}</p>{{#source}}<p style="margin: 12px 0 0; font-size: 15px"><a href="{{url}}" target="_blank" rel="noopener">{{label}} ↗</a></p>{{/source}}
+</div>
+<div style="flex: 2 1 260px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-content: center">
+{{#facts}}<div><p style="margin: 0; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: #6B6253">{{label}}</p><p style="margin: 6px 0 0; font: 400 24px/1.1 'Instrument Serif', serif">{{{valueHtml}}}</p></div>{{/facts}}
+</div>
+</div>
+</section>
+
+<!-- Anatomy -->
+{{#order}}<section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 0">
+<h2 style="margin: 0 0 32px; font: 400 56px/1 'Instrument Serif', serif; letter-spacing: -0.02em">How to <em>order it</em></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border-top: 1px solid #E2D7C2">
+{{#steps}}<div style="padding: 24px 24px 24px 0; border-bottom: 1px solid #E2D7C2"><p style="margin: 0; font: 800 40px/1 'Barlow Condensed', sans-serif; color: #C9601A">{{n}}</p><p style="margin: 10px 0 0; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0B5C38">{{head}}</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.55; color: #4A453C">{{text}}</p></div>{{/steps}}
+</div>
+</section>{{/order}}
+
+<!-- Origin story -->
+{{#origin}}<section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 300px; min-width: 0">
+<p style="margin: 0; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #C9601A">The origin story</p>
+<h2 style="margin: 12px 0 0; font: 400 56px/1 'Instrument Serif', serif; letter-spacing: -0.02em">{{headStart}}<em>{{headEnd}}</em></h2>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; font-size: 18px; line-height: 1.75; color: #2E2A24">
+{{#paras}}<p style="margin: {{m}}">{{text}}</p>{{/paras}}
+<p style="margin: 18px 0 0; font-size: 15px; color: #6B6253">Know more of the story? <a href="https://form.jotform.com/262875227348063" target="_blank" rel="noopener">Suggest an edit</a>. Every legend is checked by our editors.</p>
+</div>
+</div>
+</section>{{/origin}}
+
+<!-- Where to get it -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0; font: 400 56px/1 'Instrument Serif', serif; letter-spacing: -0.02em">Where locals <em>get it</em></h2>
+<p style="margin: 0; font-size: 15px; color: #6B6253">{{rankNote}}</p>
+</div>
+<div style="margin-top: 28px; border-top: 1px solid #E2D7C2">
+<div style="display: flex; align-items: center; gap: 18px; padding: 18px 20px; margin: 14px 0 0; background: #FFF4E6; border: 1px solid #F3C99B; border-radius: 16px; flex-wrap: wrap">
+<span style="font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; color: #8A4A12; border: 1px solid #D9A06A; border-radius: 999px; padding: 5px 9px">Featured</span>
+<div style="flex: 1 1 260px; min-width: 0"><p style="margin: 0; font: 400 24px/1.1 'Instrument Serif', serif">Featured spot open</p><p style="margin: 4px 0 0; font-size: 14px; color: #6B6253">A paid placement, always labeled and shown above the ranking</p></div>
+<a href="/sponsors/" style="font-size: 14px; font-weight: 600">Feature your spot →</a>
+</div>
+{{#spots}}<div style="display: flex; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid #E2D7C2; flex-wrap: wrap">
+<span style="font: 800 34px/1 'Barlow Condensed', sans-serif; color: #C9601A; width: 34px">{{n}}</span>
+<div style="flex: 1 1 260px; min-width: 0"><p style="margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap">{{#maps}}<a href="{{maps}}" target="_blank" rel="noopener" title="Open in Google Maps" style="font: 400 26px/1.1 'Instrument Serif', serif; color: inherit; text-decoration: none">{{name}}</a>{{/maps}}{{#noMaps}}<span style="font: 400 26px/1.1 'Instrument Serif', serif">{{name}}</span>{{/noMaps}}{{#isOriginal}}<span style="font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; color: #fff; background: #0B5C38; border-radius: 999px; padding: 5px 9px">The original</span>{{/isOriginal}}</p><p style="margin: 4px 0 0; font-size: 14px; color: #6B6253">{{sub}}</p></div>
+<button hidden data-needs="showScores" type="button" style="display: flex; align-items: center; gap: 8px; font: 700 15px/1 \'Barlow Condensed\', sans-serif; letter-spacing: .06em; border: 1px solid #D9CCB2; background: #fff; color: #16211B; border-radius: 12px; padding: 12px 16px; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B5C38" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+</div>{{/spots}}
+</div>
+<a href="https://form.jotform.com/263068716224054" target="_blank" rel="noopener" style="display: inline-block; margin-top: 20px; font-weight: 600; font-size: 16px">{{nominateText}}</a>
+</section>
+
+<!-- Crowd photos -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px">
+<h2 style="margin: 0; font: 400 56px/1 'Instrument Serif', serif; letter-spacing: -0.02em">The <em>photo album</em></h2>
+<button type="button" data-soon="Photo uploads open with member sign-in. Members confirm they took the photo and grant permission to show it, with credit." style="font: 600 15px/1 Inter, sans-serif; border: 0; background: #0B5C38; color: #fff; border-radius: 12px; padding: 14px 20px; cursor: pointer">Add your photo</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+{{#album}}<figure style="margin: 0"><img src="{{src}}" alt="{{alt}}" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px"><figcaption style="margin: 6px 0 0; font-size: 12px; color: #6B6253">Photo: {{credit}}</figcaption></figure>{{/album}}{{#albumEmpty}}<div data-photo-slot class="llm-photo" style="width: 100%; aspect-ratio: 1 / 1; background: #E9DFCB; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #6B6253; text-align: center; padding: 8px; box-sizing: border-box">Photo wanted</div>{{/albumEmpty}}
+</div>
+<p style="margin: 14px 0 0; font-size: 14px; color: #6B6253">Tip: shoot close, in natural light, no flash. Every photo is credited to the member who took it.</p>
+</section>
+
+<!-- Settle it -->
+{{#settle}}<section style="background: #121A16; color: #F6F1E7; margin-top: 96px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px">
+<p style="margin: 0 0 12px; font: 800 16px/1 'Barlow Condensed', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #F08A3C">Settle it</p>
+<h2 style="margin: 0; font: 400 56px/1 'Instrument Serif', serif; letter-spacing: -0.02em">{{qStart}}<em style="color: #F08A3C">{{qAccent}}</em>{{qEnd}}</h2>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<button type="button" data-soon="Voting opens soon. Join the Weekly Plate and we'll tell you the day it starts." style="flex: 1 1 200px; font: 800 20px/1 'Barlow Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase; background: #F6F1E7; color: #121A16; border: 0; border-radius: 14px; padding: 20px; cursor: pointer">{{a}}</button>
+<div style="flex: 2 1 280px; min-width: 0"><div style="height: 12px; border-radius: 999px; background: #2E3A33; overflow: hidden; display: flex"><span style="width: 50%; background: #F6F1E7"></span><span style="width: 50%; background: #F08A3C"></span></div><p style="margin: 10px 0 0; text-align: center; font-size: 14px; color: #B9B3A6">{{status}}</p></div>
+<button type="button" data-soon="Voting opens soon. Join the Weekly Plate and we'll tell you the day it starts." style="flex: 1 1 200px; font: 800 20px/1 'Barlow Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase; background: #F08A3C; color: #121A16; border: 0; border-radius: 14px; padding: 20px; cursor: pointer">{{b}}</button>
+</div>
+</div>
+</section>{{/settle}}
+
+<!-- Take it home + trails -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 380px; min-width: 0; background: #fff; border: 1px solid #E2D7C2; border-radius: 22px; padding: 28px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><h2 style="margin: 0; font: 400 36px/1 'Instrument Serif', serif">Missing that <em>local flavor?</em></h2><span style="font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; color: #6B6253; border: 1px solid #D9CCB2; border-radius: 999px; padding: 5px 9px">Affiliate link</span></div>
+<div hidden data-needs="takeHomeProduct" style="display: flex; gap: 18px; align-items: center; margin-top: 22px">
+<div style="width: 110px; flex: none"><div data-photo-slot class="llm-photo" style="width: 100%; aspect-ratio: 1 / 1; background: #E9DFCB; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #6B6253; text-align: center; padding: 8px; box-sizing: border-box">Photo wanted</div></div>
+<div style="min-width: 0"><p style="margin: 0; font: 400 24px/1.1 'Instrument Serif', serif"></p><p style="margin: 6px 0 0; font-size: 14px; color: #6B6253"></p><a href="/how-we-make-money/" style="display: inline-block; margin-top: 10px; font-weight: 600; font-size: 15px">Get it shipped →</a></div>
+</div>
+<p style="margin: 22px 0 0; font-size: 14px; color: #6B6253">We may earn a small commission. It never changes what we recommend. <a href="https://form.jotform.com/262875227348063" target="_blank" rel="noopener">Nominate a take-home product</a></p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0 0 18px; font: 400 36px/1 'Instrument Serif', serif">On these <em>trails</em></h2>
+{{#trails}}<a href="{{href}}" style="display: block; text-decoration: none; color: #16211B; background: #fff; border: 1px solid #E2D7C2; border-radius: 18px; padding: 20px 22px; margin-bottom: 14px"><span style="font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: #0B5C38">{{kicker}}</span><span style="display: block; margin-top: 8px; font: 400 26px/1.1 'Instrument Serif', serif">{{name}}</span></a>{{/trails}}
+<a href="/guide/build-a-trail/" style="display: block; text-decoration: none; color: #16211B; border: 1px dashed #B5A88E; border-radius: 18px; padding: 20px 22px"><span style="font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: #C9601A">Your idea</span><span style="display: block; margin-top: 8px; font: 400 26px/1.1 'Instrument Serif', serif">{{ideaText}}</span></a>
+</div>
+</div>
+</section>
+
+<!-- Nearby legends -->
+{{#hasNearby}}<section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 40px">
+<h2 style="margin: 0 0 28px; font: 400 56px/1 'Instrument Serif', serif; letter-spacing: -0.02em">Legends <em>nearby</em></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+{{#nearby}}<a href="{{href}}" style="text-decoration: none; color: #16211B; display: flex; flex-direction: column; gap: 10px"><div data-photo-slot class="llm-photo" style="width: 100%; aspect-ratio: 4 / 3; background: #E9DFCB; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #6B6253; text-align: center; padding: 8px; box-sizing: border-box">Photo wanted</div><span style="font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0B5C38">{{kicker}}</span><span style="font: 400 28px/1.05 'Instrument Serif', serif">{{name}}</span></a>{{/nearby}}
+</div>
+</section>{{/hasNearby}}
+
+<!-- Newsletter + footer -->
+<section id="plate" style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 96px">
+<div style="background: #0B5C38; color: #F6F1E7; border-radius: 28px; padding: 56px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0; font: 400 52px/1 'Instrument Serif', serif">The Weekly Plate</h2>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #CFE3D6">Festivals, new legends and this week's fight, picked for your state.</p>
+</div>
+<form style="flex: 1 1 380px; min-width: 0; display: flex; gap: 10px; flex-wrap: wrap">
+<label for="em" style="position: absolute; left: -9999px">Email address</label>
+<input id="em" type="email" placeholder="you@email.com" style="flex: 1 1 220px; min-width: 0; border: 0; border-radius: 12px; padding: 17px 18px; font: 400 16px/1 Inter, sans-serif">
+<button type="submit" data-soon="The Weekly Plate starts soon. We're setting up the mailing list now." style="font: 600 16px/1 Inter, sans-serif; border: 0; background: #E2711D; color: #1A1208; border-radius: 12px; padding: 17px 26px; cursor: pointer">Sign me up</button>
+</form>
+</div>
+</section>
+<footer style="border-top: 1px solid #E2D7C2">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #6B6253">
+<span><span style="font: 400 20px/1 'Instrument Serif', serif; color: #16211B">The Local Legends Map</span> · A Jaboop, Inc. project</span>
+<span><a href="/about/" style="color: inherit; text-decoration: none">About</a> · <a href="https://form.jotform.com/263068716224054" target="_blank" rel="noopener" style="color: inherit; text-decoration: none">Suggest a legend</a> · <a href="/sponsors/" style="color: inherit; text-decoration: none">Partner with us</a> · <a href="/how-we-make-money/" style="color: inherit; text-decoration: none">How we make money</a> · <a href="/privacy/" style="color: inherit; text-decoration: none">Privacy</a> · <a href="mailto:admin@jaboop.com" style="color: inherit; text-decoration: none">admin@jaboop.com</a></span>
+</div>
+</footer>
+</div>
+<script src="/assets/js/llm-home.js" defer></script>
+</body>
+</html>

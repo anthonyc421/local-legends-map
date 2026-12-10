@@ -46,6 +46,17 @@
     }
   });
 
+  /* Share: the phone's share sheet where there is one, otherwise copy the link */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-share]');
+    if (!b) return;
+    e.preventDefault();
+    var data = { title: document.title, url: location.href.split('#')[0] };
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(function () { toast('Link copied. Paste it anywhere to share this legend.'); }, function () { toast(data.url); });
+    else toast(data.url);
+  });
+
   function init() {
     var f = document.getElementById('llmSearch');
     if (!f) return;

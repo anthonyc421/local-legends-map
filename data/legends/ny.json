@@ -1,0 +1,67 @@
+{
+ "/ny/rochester-genesee/garbage-plate/": {
+  "title": "The Garbage Plate",
+  "place": "Rochester, NY",
+  "bornHere": true,
+  "dek": "Two hots or burgers on a bed of home fries and mac salad, buried in meat hot sauce, mustard and onions. It is not pretty. It is perfect at 2 a.m.",
+  "question": "What is a Garbage Plate?",
+  "answer": "A Rochester, New York late-night dish: a base of two sides (usually home fries and macaroni salad), topped with hot dogs, hamburgers or another protein, then covered in a spiced meat hot sauce, mustard and chopped onions. Nick Tahou Hots is credited with creating it and holds the name, so other spots sell their own versions as \"plates.\"",
+  "facts": [
+   [
+    "Born",
+    "Rochester, NY"
+   ],
+   [
+    "The original",
+    "Nick Tahou Hots"
+   ],
+   [
+    "Best time",
+    "After midnight"
+   ]
+  ],
+  "order": [
+   [
+    "Pick two sides",
+    "Home fries, mac salad, french fries or baked beans."
+   ],
+   [
+    "Pick the top",
+    "Red hots, white hots, cheeseburgers, Italian sausage and more."
+   ],
+   [
+    "Say \"with everything\"",
+    "Meat hot sauce, mustard and raw onions. Not optional."
+   ],
+   [
+    "Grab the bread",
+    "Italian bread and butter on the side, for mopping up."
+   ]
+  ],
+  "origin": {
+   "head": [
+    "Born on ",
+    "West Main Street"
+   ],
+   "paras": [
+    "The Tahou family opened their Rochester lunch counter in the early 1900s, selling hots and potatoes to working folks. Over the years the \"hots plate\" grew into a pile of whatever you wanted, smothered in their meat hot sauce.",
+    "The story goes that college kids kept asking for \"the plate with all the garbage on it.\" The name stuck, the family trademarked it, and a late-night legend was born."
+   ]
+  },
+  "originalSpot": "Nick Tahou Hots",
+  "spotNotes": {
+   "Nick Tahou Hots": "Where it all started"
+  },
+  "nominateText": "Know a better plate? Nominate a spot →",
+  "settle": {
+   "q": [
+    "Hots or ",
+    "cheeseburgers",
+    " on top?"
+   ],
+   "a": "Hots, always",
+   "b": "Cheeseburgers"
+  },
+  "ideaText": "Build a Rochester plate crawl →"
+ }
+}

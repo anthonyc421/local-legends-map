@@ -10,7 +10,7 @@ function realLinks(root){(root||document).querySelectorAll('a[href^="#"]').forEa
   document.addEventListener("DOMContentLoaded",()=>realLinks(document));
   mo.observe(document.documentElement,{childList:true,subtree:true});})();
 /* CO7: the home page is a static page at "/"; any in-app jump to #home loads it */
-const STATIC_PAGES={"#home":"/","#ny":"/ny/"};
+const STATIC_PAGES={"#home":"/","#ny":"/ny/"};Object.keys(H2P).forEach(h=>{if(/^#d-/.test(h))STATIC_PAGES[h]=H2P[h];});
 window.addEventListener("hashchange",()=>{const p=STATIC_PAGES[location.hash];if(p&&Object.keys(P2H).length)location.href=p;},true); /* only in the final build, not while prerendering */
 /* ===== end CO3 path router ===== */
 
