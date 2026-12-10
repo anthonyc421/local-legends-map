@@ -39,6 +39,21 @@ const CONFIG = {
 };
 
 const hash = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 10);
+/* CO7: tiny template filler for src/state.html. {{key}} is escaped text, {{{key}}} is raw HTML,
+   {{#list}}…{{/list}} repeats for each item (an empty list removes the block). */
+function renderTpl(tpl, data) {
+  const esc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const fill = (t, d) => t
+    .replace(/\{\{#(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (m, k, inner) => (Array.isArray(d[k]) ? d[k] : []).map(it => fill(inner, { ...d, ...it })).join(''))
+    .replace(/\{\{\{(\w+)\}\}\}/g, (m, k) => (d[k] == null ? '' : String(d[k])))
+    .replace(/\{\{(\w+)\}\}/g, (m, k) => esc(d[k]));
+  return fill(tpl, data);
+}
+const readJsonDir = d => (fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'))) : []);
+const stateFiles = readJsonDir(path.join(__dirname, 'data/states')).filter(x => x.live);
+const testStateFiles = readJsonDir(path.join(__dirname, 'data/test'));
+const STATIC_STATES = new Set(stateFiles.map(x => `/${x.abbr}/`));
+const TRAIL_SVGS = JSON.parse(fs.readFileSync(path.join(__dirname, 'src/trail-svgs.json'), 'utf8'));
 const escAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 function writeFile(rel, data) {
   const p = path.join(DIST, rel);
@@ -99,7 +114,8 @@ function realLinks(root){(root||document).querySelectorAll('a[href^="#"]').forEa
   document.addEventListener("DOMContentLoaded",()=>realLinks(document));
   mo.observe(document.documentElement,{childList:true,subtree:true});})();
 /* CO7: the home page is a static page at "/"; any in-app jump to #home loads it */
-window.addEventListener("hashchange",()=>{if(location.hash==="#home"){location.href="/";}},true);
+const STATIC_PAGES={"#home":"/","#ny":"/ny/"};
+window.addEventListener("hashchange",()=>{const p=STATIC_PAGES[location.hash];if(p&&Object.keys(P2H).length)location.href=p;},true); /* only in the final build, not while prerendering */
 /* ===== end CO3 path router ===== */
 `;
 function patchJs(code, photoUrls) {
@@ -256,6 +272,9 @@ function serve(dir) {
     dishes: REGIONS.flatMap(r => r.dishes.map((d, i) => [d.n, d.d, areaTitle(r.id), dishHref(r.id, i)])),
     events: EVENTS.filter(e => !e.sample).map(e => [e.name, e.town, e.type || '', (R(e.region) || {}).name || '', e.annual || evDate(e), evHref(e)]),
     trails: allTrails().map(t => ({ href: t.href, name: t.name, area: t.area, fmt: t.fmt || 'Trail', inSeason: !!t.inSeason })),
+    eventsById: Object.fromEntries(EVENTS.filter(e => !e.sample).map(e => [e.id, { name: e.name, town: e.town, when: e.annual || evDate(e), href: evHref(e) }])),
+    season: SEASON_NAME[heroSeason()],
+    stateCounts: { ny: { regions: NY15.length, legends: REGIONS.reduce((n, r) => n + r.dishes.length, 0) } },
   }));
   await page.evaluate(() => { location.hash = '#__missing'; });
   await page.waitForTimeout(120);
@@ -364,8 +383,59 @@ ${body.trim()}
   }
 
   for (const [p, pg] of byPath) {
-    if (p === '/404/' || p === '/') continue; // CO7: "/" is the static home page, written below
+    if (p === '/404/' || p === '/' || STATIC_STATES.has(p)) continue; // CO7: static home and state pages are written below
     writeFile(p === '/' ? 'index.html' : path.join(p, 'index.html'), pageHtml(pg));
+  }
+  /* ---------- CO7: static state pages from src/state.html + data/states/<abbr>.json ---------- */
+  {
+    const tpl = fs.readFileSync(path.join(ROOT, 'src/state.html'), 'utf8');
+    const p2 = h => H2P[h] || h;
+    const svgs = TRAIL_SVGS;
+    for (const sd of [...stateFiles, ...testStateFiles]) {
+      const isTest = testStateFiles.includes(sd);
+      const counts = homeData.stateCounts[sd.abbr] || {};
+      let map = { regions: [] };
+      try { map = JSON.parse(fs.readFileSync(path.join(ROOT, 'static', sd.mapConfig), 'utf8')); } catch (e) { if (!isTest) throw e; }
+      const trails = (sd.trails || []).map((t, i) => {
+        const td = homeData.trails.find(x => p2(x.href) === t.href);
+        if (!td && !t.name) throw new Error(`CO7 state ${sd.abbr}: trail ${t.href} not found`);
+        return { href: t.href, name: t.name || td.name, blurb: t.blurb, svg: svgs[i % svgs.length],
+          kicker: t.kicker || `${td.fmt} · ${td.area}${td.inSeason ? ' · In season' : ''}` };
+      });
+      const festivals = (sd.festivals || []).map(id => {
+        const e = homeData.eventsById[id];
+        if (!e) throw new Error(`CO7 state ${sd.abbr}: festival ${id} not found`);
+        return { name: e.name, town: e.town.replace(/\s*\(.*\)/, ''), when: e.when, href: p2(e.href) };
+      });
+      const data = {
+        ...sd, kicker: `State guide · ${homeData.season} eats`,
+        regionCount: counts.regions || map.regions.length, legendCount: counts.legends || '',
+        legendHidden: counts.legends ? '' : ' hidden', partnerHidden: sd.partner ? '' : ' hidden', partnerName: sd.partner ? sd.partner.name : '',
+        regions: map.regions.map(r => ({ href: r.href, color: r.color, dish: r.dish, name: r.name })),
+        fight: sd.fight ? [sd.fight] : [], trails, festivals,
+        SEO: `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="canonical" href="${SITE}/${sd.abbr}/">
+${iconLinks.replace(/<meta name="theme-color"[^>]*>/, '')}
+<meta property="og:site_name" content="The Local Legends Map">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${escAttr(sd.name)}: local legends">
+<meta property="og:description" content="${escAttr(sd.seoDesc)}">
+<meta property="og:url" content="${SITE}/${sd.abbr}/">
+<meta property="og:image" content="${SITE}/og/default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: sd.name, item: `${SITE}/${sd.abbr}/` }] })}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: `Local legendary foods of ${sd.name}`, itemListElement: (sd.famous || []).map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.title, url: SITE + f.href })) })}</script>`,
+      };
+      const html = renderTpl(tpl, data);
+      if (/\{\{|\[[A-Z][A-Za-z ]+\]/.test(html)) throw new Error(`CO7 state ${sd.abbr}: unfilled placeholder`);
+      if (isTest) { writeFile(`../.state-test/${sd.abbr}/index.html`, html); continue; }
+      writeFile(`${sd.abbr}/index.html`, html);
+      const known = new Set([...byPath.keys(), '/']), bad = [];
+      const check = (h, where) => { const u = h.split('#')[0].split('?')[0]; if (u.startsWith('/') && !u.startsWith('/assets/') && !known.has(u)) bad.push(`${where}: ${h}`); };
+      for (const m of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) check(m[1], sd.abbr);
+      for (const r of map.regions) { check(r.href, 'map region ' + r.id); for (const pn of r.pins || []) if (pn.href) check(pn.href, 'map pin ' + pn.dish); }
+      if (bad.length) throw new Error(`CO7 state ${sd.abbr}: links to pages that do not exist:\n` + bad.join('\n'));
+    }
   }
   /* ---------- CO7: static home page from src/home.html (design approved Dec 9, 2026) ---------- */
   {

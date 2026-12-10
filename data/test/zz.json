@@ -1,0 +1,18 @@
+{
+ "abbr": "zz",
+ "name": "Testland",
+ "live": false,
+ "seoTitle": "Testland test",
+ "seoDesc": "Test state.",
+ "subline": "One test region.",
+ "intro": "A test state made from a JSON file only.",
+ "partner": {
+  "name": "Test Partner"
+ },
+ "mapConfig": "/assets/maps/ny/ny-map.json",
+ "allLegendsHref": "/ny/cravings/",
+ "famous": [],
+ "fight": null,
+ "trails": [],
+ "festivals": []
+}

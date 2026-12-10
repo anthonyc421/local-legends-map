@@ -1,0 +1,89 @@
+{
+ "abbr": "ny",
+ "name": "New York",
+ "live": true,
+ "seoTitle": "New York local legends: the foods every region is famous for · The Local Legends Map",
+ "seoDesc": "New York's 15 food regions and the legends they are famous for, from Buffalo wings to Long Island oysters.",
+ "subline": "Fifteen regions. Fifteen arguments.",
+ "intro": "From Buffalo wings to Long Island oysters, every corner of the state has a food it would defend to the end. Pick a region and eat your way across it.",
+ "partner": null,
+ "mapConfig": "/assets/maps/ny/ny-map.json",
+ "allLegendsHref": "/ny/cravings/",
+ "famous": [
+  {
+   "href": "/ny/rochester-genesee/garbage-plate/",
+   "kicker": "Rochester-Genesee",
+   "title": "The Garbage Plate",
+   "blurb": "Home fries, mac salad, hots and meat hot sauce, piled on one plate. Rochester's late-night legend."
+  },
+  {
+   "href": "/ny/buffalo-niagara/beef-on-weck/",
+   "kicker": "Buffalo-Niagara",
+   "title": "Beef on weck",
+   "blurb": "Thin-sliced roast beef on a kummelweck roll crusted with salt and caraway. Horseradish is not optional."
+  },
+  {
+   "href": "/ny/southern-tier/binghamton/spiedies/",
+   "kicker": "Southern Tier",
+   "title": "Spiedies",
+   "blurb": "Marinated cubes grilled on a skewer, pulled into a slice of Italian bread. Binghamton throws it a whole festival."
+  },
+  {
+   "href": "/ny/central-new-york/salt-potatoes/",
+   "kicker": "Central New York",
+   "title": "Salt potatoes",
+   "blurb": "Small potatoes boiled in heavy brine until a salt crust forms, then drowned in butter. Born from Syracuse's salt works."
+  },
+  {
+   "href": "/ny/mohawk-valley/utica/chicken-riggies/",
+   "kicker": "Mohawk Valley",
+   "title": "Chicken riggies",
+   "blurb": "Rigatoni, chicken and hot cherry peppers in a creamy tomato sauce. Utica will argue about whose is best."
+  },
+  {
+   "href": "/ny/champlain-valley/michigans/",
+   "kicker": "Champlain Valley",
+   "title": "Michigans",
+   "blurb": "A hot dog under a meat sauce, in Plattsburgh. Nobody agrees on why it's called a Michigan."
+  }
+ ],
+ "fight": {
+  "kicker": "New York Food Fight · Upstate division",
+  "lead": "Who owns",
+  "accent": "tomato pie?",
+  "dek": "Two cities, ninety miles apart, one stubborn pie. Philadelphia is watching.",
+  "a": "Utica",
+  "aSub": "Mohawk Valley",
+  "b": "Schenectady",
+  "bSub": "Capital Region",
+  "r1": "The crust",
+  "r1a": "Thick, bready, focaccia-style",
+  "r1b": "Thinner, cut in squares",
+  "r2": "On top",
+  "r2a": "Sauce and a dusting of Romano",
+  "r2b": "Sauce-forward, light on cheese",
+  "status": "Voting opens soon"
+ },
+ "trails": [
+  {
+   "href": "/trails/wings/buffalo-niagara/buffalo-wing-crawl/",
+   "kicker": "Crawl · Buffalo",
+   "blurb": "Same wing at every stop, small orders, one winner. Bring a crew and a vote."
+  },
+  {
+   "href": "/trails/apples/capital-region/cider-doughnut-trail/",
+   "blurb": "Orchards, farm stands and warm sugar. A fall Saturday, done right."
+  },
+  {
+   "href": "/features/hot-dogs-of-new-york/",
+   "kicker": "Road trip · New York",
+   "name": "Hot Dogs of New York",
+   "blurb": "White hots, red hots, Texas hots. One state, a lot of opinions."
+  }
+ ],
+ "festivals": [
+  "wingfest",
+  "spiedie",
+  "kraut"
+ ]
+}
