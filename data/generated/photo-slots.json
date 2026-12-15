@@ -1,0 +1,776 @@
+{
+ "note": "Written by build.cjs. Every photo slot on the site; synced into desk.photo_slots. Do not edit by hand.",
+ "slots": [
+  {
+   "slot_id": "legend:/ny/buffalo-niagara/buffalo-wings/",
+   "state_code": "ny",
+   "region_id": "buffalo",
+   "kind": "legend",
+   "label": "Buffalo Wings",
+   "page_path": "/ny/buffalo-niagara/buffalo-wings/",
+   "priority": 0
+  },
+  {
+   "slot_id": "legend:/ny/buffalo-niagara/beef-on-weck/",
+   "state_code": "ny",
+   "region_id": "buffalo",
+   "kind": "legend",
+   "label": "Beef on Weck",
+   "page_path": "/ny/buffalo-niagara/beef-on-weck/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/buffalo-niagara/sponge-candy/",
+   "state_code": "ny",
+   "region_id": "buffalo",
+   "kind": "legend",
+   "label": "Sponge Candy",
+   "page_path": "/ny/buffalo-niagara/sponge-candy/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/buffalo-niagara/sahlens-charcoal-broiled-hot-dogs/",
+   "state_code": "ny",
+   "region_id": "buffalo",
+   "kind": "legend",
+   "label": "Sahlen's Charcoal-Broiled Hot Dogs",
+   "page_path": "/ny/buffalo-niagara/sahlens-charcoal-broiled-hot-dogs/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/buffalo-niagara/buffalo-style-pizza/",
+   "state_code": "ny",
+   "region_id": "buffalo",
+   "kind": "legend",
+   "label": "Buffalo-Style Pizza",
+   "page_path": "/ny/buffalo-niagara/buffalo-style-pizza/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/buffalo-niagara/stinger-sub/",
+   "state_code": "ny",
+   "region_id": "buffalo",
+   "kind": "legend",
+   "label": "Stinger Sub",
+   "page_path": "/ny/buffalo-niagara/stinger-sub/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/buffalo-niagara/stuffed-banana-peppers/",
+   "state_code": "ny",
+   "region_id": "buffalo",
+   "kind": "legend",
+   "label": "Stuffed Banana Peppers",
+   "page_path": "/ny/buffalo-niagara/stuffed-banana-peppers/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/buffalo-niagara/loganberry/",
+   "state_code": "ny",
+   "region_id": "buffalo",
+   "kind": "legend",
+   "label": "Loganberry",
+   "page_path": "/ny/buffalo-niagara/loganberry/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/rochester-genesee/garbage-plate/",
+   "state_code": "ny",
+   "region_id": "rochester",
+   "kind": "legend",
+   "label": "Garbage Plate",
+   "page_path": "/ny/rochester-genesee/garbage-plate/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/rochester-genesee/red-hots-and-white-hots/",
+   "state_code": "ny",
+   "region_id": "rochester",
+   "kind": "legend",
+   "label": "Red Hots & White Hots",
+   "page_path": "/ny/rochester-genesee/red-hots-and-white-hots/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/rochester-genesee/lake-ontario-apples/",
+   "state_code": "ny",
+   "region_id": "rochester",
+   "kind": "legend",
+   "label": "Lake Ontario Apples",
+   "page_path": "/ny/rochester-genesee/lake-ontario-apples/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/rochester-genesee/chicken-french/",
+   "state_code": "ny",
+   "region_id": "rochester",
+   "kind": "legend",
+   "label": "Chicken French",
+   "page_path": "/ny/rochester-genesee/chicken-french/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/finger-lakes/finger-lakes-wine/",
+   "state_code": "ny",
+   "region_id": "fingerlakes",
+   "kind": "legend",
+   "label": "Finger Lakes Wine",
+   "page_path": "/ny/finger-lakes/finger-lakes-wine/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/finger-lakes/phelps-sauerkraut/",
+   "state_code": "ny",
+   "region_id": "fingerlakes",
+   "kind": "legend",
+   "label": "Phelps Sauerkraut",
+   "page_path": "/ny/finger-lakes/phelps-sauerkraut/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/finger-lakes/naples-grape-pie/",
+   "state_code": "ny",
+   "region_id": "fingerlakes",
+   "kind": "legend",
+   "label": "Naples Grape Pie",
+   "page_path": "/ny/finger-lakes/naples-grape-pie/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/chautauqua-allegheny/cheese-curds/",
+   "state_code": "ny",
+   "region_id": "chautauqua",
+   "kind": "legend",
+   "label": "Cheese Curds",
+   "page_path": "/ny/chautauqua-allegheny/cheese-curds/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/southern-tier/corning-elmira/calzone-served-open-face/",
+   "state_code": "ny",
+   "region_id": "southerntier",
+   "kind": "legend",
+   "label": "Calzone Served Open-Face",
+   "page_path": "/ny/southern-tier/corning-elmira/calzone-served-open-face/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/central-new-york/dinosaur-bar-b-que/",
+   "state_code": "ny",
+   "region_id": "syracuse",
+   "kind": "legend",
+   "label": "Dinosaur Bar-B-Que",
+   "page_path": "/ny/central-new-york/dinosaur-bar-b-que/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/central-new-york/salt-potatoes/",
+   "state_code": "ny",
+   "region_id": "syracuse",
+   "kind": "legend",
+   "label": "Salt Potatoes",
+   "page_path": "/ny/central-new-york/salt-potatoes/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/central-new-york/ribbon-candy/",
+   "state_code": "ny",
+   "region_id": "syracuse",
+   "kind": "legend",
+   "label": "Ribbon Candy",
+   "page_path": "/ny/central-new-york/ribbon-candy/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/mohawk-valley/utica/chicken-riggies/",
+   "state_code": "ny",
+   "region_id": "utica",
+   "kind": "legend",
+   "label": "Chicken Riggies",
+   "page_path": "/ny/mohawk-valley/utica/chicken-riggies/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/mohawk-valley/utica/utica-greens/",
+   "state_code": "ny",
+   "region_id": "utica",
+   "kind": "legend",
+   "label": "Utica Greens",
+   "page_path": "/ny/mohawk-valley/utica/utica-greens/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/mohawk-valley/utica/tomato-pie/",
+   "state_code": "ny",
+   "region_id": "utica",
+   "kind": "legend",
+   "label": "Tomato Pie",
+   "page_path": "/ny/mohawk-valley/utica/tomato-pie/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/mohawk-valley/utica/upside-down-pizza/",
+   "state_code": "ny",
+   "region_id": "utica",
+   "kind": "legend",
+   "label": "Upside-Down Pizza",
+   "page_path": "/ny/mohawk-valley/utica/upside-down-pizza/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/southern-tier/binghamton/spiedies/",
+   "state_code": "ny",
+   "region_id": "southerntier",
+   "kind": "legend",
+   "label": "Spiedies",
+   "page_path": "/ny/southern-tier/binghamton/spiedies/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/mohawk-valley/oneonta-otsego/brooks-chicken-bbq/",
+   "state_code": "ny",
+   "region_id": "utica",
+   "kind": "legend",
+   "label": "Brooks Chicken BBQ",
+   "page_path": "/ny/mohawk-valley/oneonta-otsego/brooks-chicken-bbq/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/mohawk-valley/oneonta-otsego/cold-cheese-slice/",
+   "state_code": "ny",
+   "region_id": "utica",
+   "kind": "legend",
+   "label": "Cold Cheese Slice",
+   "page_path": "/ny/mohawk-valley/oneonta-otsego/cold-cheese-slice/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/southern-tier/chenango-valley/greek-yogurt/",
+   "state_code": "ny",
+   "region_id": "southerntier",
+   "kind": "legend",
+   "label": "Greek Yogurt",
+   "page_path": "/ny/southern-tier/chenango-valley/greek-yogurt/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/thousand-islands-seaway/thousand-islands/thousand-island-dressing/",
+   "state_code": "ny",
+   "region_id": "seaway",
+   "kind": "legend",
+   "label": "Thousand Island Dressing",
+   "page_path": "/ny/thousand-islands-seaway/thousand-islands/thousand-island-dressing/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/thousand-islands-seaway/watertown/sharp-cheddar/",
+   "state_code": "ny",
+   "region_id": "seaway",
+   "kind": "legend",
+   "label": "Sharp Cheddar",
+   "page_path": "/ny/thousand-islands-seaway/watertown/sharp-cheddar/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/thousand-islands-seaway/lewis-county/croghan-bologna/",
+   "state_code": "ny",
+   "region_id": "seaway",
+   "kind": "legend",
+   "label": "Croghan Bologna",
+   "page_path": "/ny/thousand-islands-seaway/lewis-county/croghan-bologna/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/thousand-islands-seaway/st-lawrence-valley/pizza-rolls/",
+   "state_code": "ny",
+   "region_id": "seaway",
+   "kind": "legend",
+   "label": "Pizza Rolls",
+   "page_path": "/ny/thousand-islands-seaway/st-lawrence-valley/pizza-rolls/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/adirondacks/chocolate-bark/",
+   "state_code": "ny",
+   "region_id": "adirondacks",
+   "kind": "legend",
+   "label": "Chocolate Bark",
+   "page_path": "/ny/adirondacks/chocolate-bark/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/champlain-valley/michigans/",
+   "state_code": "ny",
+   "region_id": "champlain",
+   "kind": "legend",
+   "label": "Michigans",
+   "page_path": "/ny/champlain-valley/michigans/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/capital-region/saratoga-lake-george/saratoga-potato-chips/",
+   "state_code": "ny",
+   "region_id": "albany",
+   "kind": "legend",
+   "label": "Saratoga Potato Chips",
+   "page_path": "/ny/capital-region/saratoga-lake-george/saratoga-potato-chips/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/capital-region/saratoga-lake-george/peppermint-pig/",
+   "state_code": "ny",
+   "region_id": "albany",
+   "kind": "legend",
+   "label": "Peppermint Pig",
+   "page_path": "/ny/capital-region/saratoga-lake-george/peppermint-pig/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/capital-region/washington-county/pie-la-mode/",
+   "state_code": "ny",
+   "region_id": "albany",
+   "kind": "legend",
+   "label": "Pie à la Mode",
+   "page_path": "/ny/capital-region/washington-county/pie-la-mode/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/capital-region/albany/mozzarella-sticks-with-raspberry-sauce/",
+   "state_code": "ny",
+   "region_id": "albany",
+   "kind": "legend",
+   "label": "Mozzarella Sticks with Raspberry Sauce",
+   "page_path": "/ny/capital-region/albany/mozzarella-sticks-with-raspberry-sauce/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/capital-region/albany/lil-nippers/",
+   "state_code": "ny",
+   "region_id": "albany",
+   "kind": "legend",
+   "label": "Mini Hot Dogs (Lil Nippers)",
+   "page_path": "/ny/capital-region/albany/lil-nippers/",
+   "priority": 1,
+   "status": "live",
+   "photo_path": "site:/img/albany-1-hero.764fccf53d.webp",
+   "alt": "A plate of Capital Region lil nipper hot dogs with meat sauce, onions and mustard under a vintage \"Lil' Nipper Hot Dogs\" sign",
+   "credit": "Shared by the Local Legends Map",
+   "people_ok": true
+  },
+  {
+   "slot_id": "legend:/ny/capital-region/albany/schenectady-tomato-pie/",
+   "state_code": "ny",
+   "region_id": "albany",
+   "kind": "legend",
+   "label": "Schenectady Tomato Pie",
+   "page_path": "/ny/capital-region/albany/schenectady-tomato-pie/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/hudson-valley/culinary-institute-of-america/",
+   "state_code": "ny",
+   "region_id": "hudsonvalley",
+   "kind": "legend",
+   "label": "Culinary Institute of America",
+   "page_path": "/ny/hudson-valley/culinary-institute-of-america/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/hudson-valley/apples-and-cider/",
+   "state_code": "ny",
+   "region_id": "hudsonvalley",
+   "kind": "legend",
+   "label": "Apples & Cider",
+   "page_path": "/ny/hudson-valley/apples-and-cider/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/hudson-valley/cider-doughnuts/",
+   "state_code": "ny",
+   "region_id": "hudsonvalley",
+   "kind": "legend",
+   "label": "Cider Doughnuts",
+   "page_path": "/ny/hudson-valley/cider-doughnuts/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/catskills/borscht-belt/",
+   "state_code": "ny",
+   "region_id": "catskills",
+   "kind": "legend",
+   "label": "Borscht Belt",
+   "page_path": "/ny/catskills/borscht-belt/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/new-york-city/pizza/",
+   "state_code": "ny",
+   "region_id": "nyc",
+   "kind": "legend",
+   "label": "Pizza",
+   "page_path": "/ny/new-york-city/pizza/",
+   "priority": 0
+  },
+  {
+   "slot_id": "legend:/ny/new-york-city/bagels/",
+   "state_code": "ny",
+   "region_id": "nyc",
+   "kind": "legend",
+   "label": "Bagels",
+   "page_path": "/ny/new-york-city/bagels/",
+   "priority": 1
+  },
+  {
+   "slot_id": "legend:/ny/new-york-city/brooklyn-egg-cream/",
+   "state_code": "ny",
+   "region_id": "nyc",
+   "kind": "legend",
+   "label": "Brooklyn Egg Cream",
+   "page_path": "/ny/new-york-city/brooklyn-egg-cream/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/new-york-city/coney/",
+   "state_code": "ny",
+   "region_id": "nyc",
+   "kind": "legend",
+   "label": "The Coney, Made Famous by Nathan's",
+   "page_path": "/ny/new-york-city/coney/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/long-island/long-island-iced-tea/",
+   "state_code": "ny",
+   "region_id": "longisland",
+   "kind": "legend",
+   "label": "Long Island Iced Tea",
+   "page_path": "/ny/long-island/long-island-iced-tea/",
+   "priority": 3
+  },
+  {
+   "slot_id": "legend:/ny/long-island/long-island-oysters/",
+   "state_code": "ny",
+   "region_id": "longisland",
+   "kind": "legend",
+   "label": "Long Island Oysters",
+   "page_path": "/ny/long-island/long-island-oysters/",
+   "priority": 1
+  },
+  {
+   "slot_id": "region:ny:buffalo",
+   "state_code": "ny",
+   "region_id": "buffalo",
+   "kind": "region",
+   "label": "Buffalo-Niagara (region photo)",
+   "page_path": "/ny/buffalo-niagara/",
+   "priority": 2,
+   "status": "live",
+   "photo_path": "site:/assets/photos/buffalo-wings-wingfest-960.webp",
+   "alt": "A Bills fan in a wing-print bucket hat holds a paper boat of Buffalo wings at Wingfest in Buffalo",
+   "credit": "The Local Legends Map",
+   "people_ok": true
+  },
+  {
+   "slot_id": "region:ny:chautauqua",
+   "state_code": "ny",
+   "region_id": "chautauqua",
+   "kind": "region",
+   "label": "Chautauqua-Allegheny (region photo)",
+   "page_path": "/ny/chautauqua-allegheny/",
+   "priority": 2
+  },
+  {
+   "slot_id": "region:ny:rochester",
+   "state_code": "ny",
+   "region_id": "rochester",
+   "kind": "region",
+   "label": "Rochester-Genesee (region photo)",
+   "page_path": "/ny/rochester-genesee/",
+   "priority": 2
+  },
+  {
+   "slot_id": "region:ny:fingerlakes",
+   "state_code": "ny",
+   "region_id": "fingerlakes",
+   "kind": "region",
+   "label": "Finger Lakes (region photo)",
+   "page_path": "/ny/finger-lakes/",
+   "priority": 2
+  },
+  {
+   "slot_id": "region:ny:southerntier",
+   "state_code": "ny",
+   "region_id": "southerntier",
+   "kind": "region",
+   "label": "Southern Tier (region photo)",
+   "page_path": "/ny/southern-tier/",
+   "priority": 2
+  },
+  {
+   "slot_id": "region:ny:syracuse",
+   "state_code": "ny",
+   "region_id": "syracuse",
+   "kind": "region",
+   "label": "Central New York (region photo)",
+   "page_path": "/ny/central-new-york/",
+   "priority": 2
+  },
+  {
+   "slot_id": "region:ny:utica",
+   "state_code": "ny",
+   "region_id": "utica",
+   "kind": "region",
+   "label": "Mohawk Valley (region photo)",
+   "page_path": "/ny/mohawk-valley/",
+   "priority": 2
+  },
+  {
+   "slot_id": "region:ny:seaway",
+   "state_code": "ny",
+   "region_id": "seaway",
+   "kind": "region",
+   "label": "Thousand Islands–Seaway (region photo)",
+   "page_path": "/ny/thousand-islands-seaway/",
+   "priority": 2
+  },
+  {
+   "slot_id": "region:ny:champlain",
+   "state_code": "ny",
+   "region_id": "champlain",
+   "kind": "region",
+   "label": "Champlain Valley (region photo)",
+   "page_path": "/ny/champlain-valley/",
+   "priority": 2
+  },
+  {
+   "slot_id": "region:ny:adirondacks",
+   "state_code": "ny",
+   "region_id": "adirondacks",
+   "kind": "region",
+   "label": "Adirondacks (region photo)",
+   "page_path": "/ny/adirondacks/",
+   "priority": 2
+  },
+  {
+   "slot_id": "region:ny:albany",
+   "state_code": "ny",
+   "region_id": "albany",
+   "kind": "region",
+   "label": "Capital Region (region photo)",
+   "page_path": "/ny/capital-region/",
+   "priority": 2
+  },
+  {
+   "slot_id": "region:ny:catskills",
+   "state_code": "ny",
+   "region_id": "catskills",
+   "kind": "region",
+   "label": "Catskills (region photo)",
+   "page_path": "/ny/catskills/",
+   "priority": 2
+  },
+  {
+   "slot_id": "region:ny:hudsonvalley",
+   "state_code": "ny",
+   "region_id": "hudsonvalley",
+   "kind": "region",
+   "label": "Hudson Valley (region photo)",
+   "page_path": "/ny/hudson-valley/",
+   "priority": 2
+  },
+  {
+   "slot_id": "region:ny:nyc",
+   "state_code": "ny",
+   "region_id": "nyc",
+   "kind": "region",
+   "label": "New York City (region photo)",
+   "page_path": "/ny/new-york-city/",
+   "priority": 2
+  },
+  {
+   "slot_id": "region:ny:longisland",
+   "state_code": "ny",
+   "region_id": "longisland",
+   "kind": "region",
+   "label": "Long Island (region photo)",
+   "page_path": "/ny/long-island/",
+   "priority": 2
+  },
+  {
+   "slot_id": "state:ny",
+   "state_code": "ny",
+   "region_id": null,
+   "kind": "state",
+   "label": "New York (state photo: home map card and state page)",
+   "page_path": "/ny/",
+   "priority": 2,
+   "status": "live",
+   "photo_path": "site:/assets/photos/buffalo-wings-wingfest-960.webp",
+   "alt": "A Bills fan in a wing-print bucket hat holds a paper boat of Buffalo wings at Wingfest in Buffalo",
+   "credit": "The Local Legends Map",
+   "people_ok": true
+  },
+  {
+   "slot_id": "trail:/trails/wings/buffalo-niagara/buffalo-wing-crawl/",
+   "state_code": "ny",
+   "region_id": "buffalo",
+   "kind": "trail",
+   "label": "The Buffalo Wing Crawl",
+   "page_path": "/trails/wings/buffalo-niagara/buffalo-wing-crawl/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/hotdogs/statewide/hot-dog-trail/",
+   "state_code": "ny",
+   "region_id": null,
+   "kind": "trail",
+   "label": "The Hot Dog Trail",
+   "page_path": "/trails/hotdogs/statewide/hot-dog-trail/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/pizza/statewide/pizza-trail/",
+   "state_code": "ny",
+   "region_id": null,
+   "kind": "trail",
+   "label": "The Pizza Trail",
+   "page_path": "/trails/pizza/statewide/pizza-trail/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/roadfood/statewide/thruway-eats/",
+   "state_code": "ny",
+   "region_id": null,
+   "kind": "trail",
+   "label": "Thruway Eats",
+   "page_path": "/trails/roadfood/statewide/thruway-eats/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/roadfood/statewide/hudson-valley-to-the-city/",
+   "state_code": "ny",
+   "region_id": null,
+   "kind": "trail",
+   "label": "Hudson Valley to the City",
+   "page_path": "/trails/roadfood/statewide/hudson-valley-to-the-city/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/sweets/capital-region/sweet-tooth-weekend/",
+   "state_code": "ny",
+   "region_id": "albany",
+   "kind": "trail",
+   "label": "Sweet Tooth Weekend",
+   "page_path": "/trails/sweets/capital-region/sweet-tooth-weekend/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/roadfood/statewide/north-country-loop/",
+   "state_code": "ny",
+   "region_id": null,
+   "kind": "trail",
+   "label": "North Country Loop",
+   "page_path": "/trails/roadfood/statewide/north-country-loop/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/roadfood/statewide/southern-tier-grill-route/",
+   "state_code": "ny",
+   "region_id": null,
+   "kind": "trail",
+   "label": "Southern Tier Grill Route",
+   "page_path": "/trails/roadfood/statewide/southern-tier-grill-route/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/italian/mohawk-valley/utica-greens-and-riggies-crawl/",
+   "state_code": "ny",
+   "region_id": "utica",
+   "kind": "trail",
+   "label": "Utica Greens & Riggies Crawl",
+   "page_path": "/trails/italian/mohawk-valley/utica-greens-and-riggies-crawl/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/hotdogs/capital-region/lil-nippers-and-sweets-trail/",
+   "state_code": "ny",
+   "region_id": "albany",
+   "kind": "trail",
+   "label": "Lil Nippers & Sweets Trail",
+   "page_path": "/trails/hotdogs/capital-region/lil-nippers-and-sweets-trail/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/factory/capital-region/factory-tour-trail/",
+   "state_code": "ny",
+   "region_id": "albany",
+   "kind": "trail",
+   "label": "The Factory Tour Trail",
+   "page_path": "/trails/factory/capital-region/factory-tour-trail/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/sweets/buffalo-niagara/sponge-candy-crawl/",
+   "state_code": "ny",
+   "region_id": "buffalo",
+   "kind": "trail",
+   "label": "The Sponge Candy Crawl",
+   "page_path": "/trails/sweets/buffalo-niagara/sponge-candy-crawl/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/burgers/rochester-genesee/rochester-burger-crawl/",
+   "state_code": "ny",
+   "region_id": "rochester",
+   "kind": "trail",
+   "label": "The Rochester Burger Crawl",
+   "page_path": "/trails/burgers/rochester-genesee/rochester-burger-crawl/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/apples/rochester-genesee/apple-tasting-tour/",
+   "state_code": "ny",
+   "region_id": "rochester",
+   "kind": "trail",
+   "label": "Apple Tasting Tour",
+   "page_path": "/trails/apples/rochester-genesee/apple-tasting-tour/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/apples/hudson-valley/hudson-valley-apple-picking-trail/",
+   "state_code": "ny",
+   "region_id": "hudsonvalley",
+   "kind": "trail",
+   "label": "Hudson Valley Apple Picking Trail",
+   "page_path": "/trails/apples/hudson-valley/hudson-valley-apple-picking-trail/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/apples/central-new-york/central-new-york-apple-trail/",
+   "state_code": "ny",
+   "region_id": "syracuse",
+   "kind": "trail",
+   "label": "Central New York Apple Trail",
+   "page_path": "/trails/apples/central-new-york/central-new-york-apple-trail/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/apples/capital-region/cider-doughnut-trail/",
+   "state_code": "ny",
+   "region_id": "albany",
+   "kind": "trail",
+   "label": "The Cider Doughnut Trail",
+   "page_path": "/trails/apples/capital-region/cider-doughnut-trail/",
+   "priority": 4
+  },
+  {
+   "slot_id": "trail:/trails/sweets/capital-region/ice-cream-stand-trail/",
+   "state_code": "ny",
+   "region_id": "albany",
+   "kind": "trail",
+   "label": "The Ice Cream Stand Trail",
+   "page_path": "/trails/sweets/capital-region/ice-cream-stand-trail/",
+   "priority": 4
+  }
+ ]
+}

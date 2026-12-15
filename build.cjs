@@ -592,6 +592,40 @@ ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/<
     console.log('Region pages written:', n);
     if (process.env.DUMP_REGIONS) fs.writeFileSync('/tmp/regions-dump.json', JSON.stringify(homeData.regionPages.map(r => ({ id: r.id, name: r.name, legends: r.areas.flatMap(a => a.dishes.map(h => { const L = byHref.get(p2(h)); return [a.name, L.name, TIERS[p2(h)] || 'local', L.story, L.spots.map(x => x.name).join('; ')]; })), trails: r.trails.length, events: r.events.length })), null, 1));
   }
+  /* ---------- Photo Desk (Dec 14, 2026): every photo slot on the site, for desk.photo_slots ---------- */
+  {
+    const p2 = h => H2P[h] || h;
+    const TIERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tiers/ny.json'), 'utf8')).tiers;
+    const RD = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/regions/ny.json'), 'utf8')).regions;
+    const SD = stateFiles.find(x => x.abbr === 'ny') || {};
+    const slugToRegion = Object.fromEntries(homeData.regionPages.map(r => [r.slug, r.id]));
+    const regionOfPath = u => slugToRegion[(u.split('/')[2] || '')] || slugToRegion[(u.split('/')[3] || '')] || null;
+    const slots = [];
+    const live = (src, alt, credit) => ({ status: 'live', photo_path: 'site:' + src, alt, credit, people_ok: true });
+    for (const L of homeData.legends) {
+      const u = p2(L.href); const t = TIERS[u] || 'local';
+      const ph = (L.photos || []).map(x => ({ src: photoUrls[x.file], alt: x.alt, credit: x.by })).find(x => x.src);
+      slots.push({ slot_id: 'legend:' + u, state_code: 'ny', region_id: regionOfPath(u), kind: 'legend', label: L.name, page_path: u,
+        priority: t === 'icon' ? 0 : t === 'state' ? 1 : 3, ...(ph ? live(ph.src, ph.alt, ph.credit) : {}) });
+    }
+    for (const r of homeData.regionPages) {
+      const u = p2(r.href), ph = (RD[r.id] || {}).photo;
+      slots.push({ slot_id: `region:ny:${r.id}`, state_code: 'ny', region_id: r.id, kind: 'region', label: `${r.name} (region photo)`, page_path: u, priority: 2,
+        ...(ph ? live(ph.src, ph.alt, ph.credit) : {}) });
+    }
+    const cp = SD.card && SD.card.photo;
+    slots.push({ slot_id: 'state:ny', state_code: 'ny', region_id: null, kind: 'state', label: 'New York (state photo: home map card and state page)', page_path: '/ny/', priority: 2,
+      ...(cp ? live(cp.src2x || cp.src, cp.alt, String(cp.credit).replace(/^Photo:\s*/, '')) : {}) });
+    for (const t of homeData.trails) {
+      const u = p2(t.href); if (!u.startsWith('/')) continue;
+      slots.push({ slot_id: 'trail:' + u, state_code: 'ny', region_id: regionOfPath(u), kind: 'trail', label: t.name, page_path: u, priority: 4 });
+    }
+    const ids = new Set(); for (const x of slots) { if (ids.has(x.slot_id)) throw new Error('Photo Desk: duplicate slot ' + x.slot_id); ids.add(x.slot_id); }
+    fs.mkdirSync(path.join(ROOT, 'data/generated'), { recursive: true });
+    fs.writeFileSync(path.join(ROOT, 'data/generated/photo-slots.json'), JSON.stringify({ note: 'Written by build.cjs. Every photo slot on the site; synced into desk.photo_slots. Do not edit by hand.', slots }, null, 1));
+    const c = k => slots.filter(x => x.kind === k).length;
+    console.log(`Photo slots: ${slots.length} (legends ${c('legend')}, regions ${c('region')}, state ${c('state')}, trails ${c('trail')}; already live ${slots.filter(x => x.status === 'live').length})`);
+  }
   /* ---------- CO7: static state pages from src/state.html + data/states/<abbr>.json ---------- */
   {
     const tpl = fs.readFileSync(path.join(ROOT, 'src/state.html'), 'utf8');
