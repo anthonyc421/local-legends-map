@@ -1,0 +1,55 @@
+{
+ "_note": "Per-region copy for the region pages. intro, tip, photo and mapCaption are optional; the build fills sensible defaults. Tips are Jaboop's voice: short, true, useful.",
+ "regions": {
+  "buffalo": {
+   "photo": {
+    "src": "/assets/photos/buffalo-wings-wingfest-960.webp",
+    "alt": "A Bills fan in a wing-print bucket hat holds a paper boat of Buffalo wings at Wingfest in Buffalo",
+    "credit": "The Local Legends Map"
+   },
+   "tip": "Order your wings with blue cheese, not ranch, and wash down a Ted's hot dog with a loganberry like the locals do."
+  },
+  "chautauqua": {
+   "tip": "Eat cheese curds the day you buy them, while they still squeak. Bring a cooler if you're driving far."
+  },
+  "rochester": {
+   "tip": "A Garbage Plate tastes best after midnight. Order it with hots, Rochester's word for hot dogs, and let them pile on the meat hot sauce."
+  },
+  "fingerlakes": {
+   "tip": "Pick one lake and follow its wine trail instead of zigzagging. Grape pie season in Naples is late summer into fall."
+  },
+  "southerntier": {
+   "tip": "Spiedies come off the skewer with a slice of Italian bread. Pull, don't bite. Spiedie Fest is every August."
+  },
+  "syracuse": {
+   "tip": "Salt potatoes need plenty of melted butter. Look for salt potato kits in local grocery stores and make them at home."
+  },
+  "utica": {
+   "tip": "In Utica, tomato pie is served at room temperature and it is not pizza. Don't say it is."
+  },
+  "seaway": {
+   "tip": "Order 1000 Island dressing in Clayton, where it was named, then drive north to Potsdam for a late-night pizza roll at Sergi's."
+  },
+  "champlain": {
+   "tip": "Order your Michigan \"buried\" if you want the onions under the sauce. Everyone has an opinion on which way is right."
+  },
+  "adirondacks": {
+   "tip": "Adirondack is often translated as \"bark eaters.\" Grab a bar of chocolate bark from Barkeater Chocolates for the trail."
+  },
+  "albany": {
+   "tip": "Order lil nippers by the handful, and ask for raspberry sauce with your mozzarella sticks. That's how the Capital Region does it."
+  },
+  "catskills": {
+   "tip": "The big resorts are mostly gone, but you can still find rye bread, blintzes and borscht at delis across the Catskills."
+  },
+  "hudsonvalley": {
+   "tip": "Cider doughnuts are best eaten warm at the farm stand, with a cup of cold cider. Go in September or October."
+  },
+  "nyc": {
+   "tip": "Fold your slice lengthwise and eat it standing up. A bagel shop's line is usually a good sign."
+  },
+  "longisland": {
+   "tip": "Try a Blue Point oyster where the name comes from, on the South Shore. Order the Long Island iced tea only if you have a ride home."
+  }
+ }
+}

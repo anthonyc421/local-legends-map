@@ -73,7 +73,7 @@
       '<path d="M15 39C15 39 2 24.5 2 15a13 13 0 1 1 26 0c0 9.5-13 24-13 24z" fill="#D9560F" stroke="#fff" stroke-width="2"/>' +
       '<circle cx="15" cy="15" r="10" fill="#FFF8EC"/>' +
       '<use href="#llm-i-' + icon + '" x="8.5" y="8.5" width="13" height="13"/></svg></span>' +
-      '<span class="llm-lbl"' + (REDUCED ? '' : ' style="animation-delay:' + (delay + 0.3).toFixed(2) + 's"') + '><b>' + esc(p.dish) + '</b>' + esc(p.town) + '</span>' +
+      '<span class="llm-lbl"' + (REDUCED ? '' : ' style="animation-delay:' + (delay + 0.3).toFixed(2) + 's"') + '><b>' + esc(p.dish) + '</b><span class="llm-town">' + esc(p.town) + '</span></span>' +
       '</span></' + tag + '>';
   }
 
@@ -178,7 +178,9 @@
       root.classList.add('is-zoomed');
       regionSvg.querySelectorAll('a').forEach(function (a) { a.classList.toggle('is-current', a.dataset.id === id); });
       var z = r.zoom;
-      zoom.style.transform = 'translate(' + z.tx + '%,' + z.ty + '%) scale(' + z.scale + ')';
+      /* keep the zoomed view inside the map so no blank edge shows */
+      var lim = -(z.scale - 1) * 100, cl = function (v) { return Math.min(0, Math.max(lim, v)); };
+      zoom.style.transform = 'translate(' + cl(z.tx) + '%,' + cl(z.ty) + '%) scale(' + z.scale + ')';
       pinLayer.innerHTML = (r.pins || []).map(function (p, i) { return pinHTML(p, 0.5 + i * 0.12, z.scale); }).join('');
       var photo = r.photo
         ? '<img class="llm-card-photo" src="' + esc(r.photo) + '" alt="' + esc(r.dish + ' in the ' + r.name) + '">'
@@ -201,18 +203,34 @@
       pinLayer.innerHTML = '';
       card.hidden = true; out.hidden = true;
     }
-    function toggle(id) { if (current === id) reset(); else select(id); }
+    /* region pages: the map opens on one region; tapping a neighbor goes to its page */
+    var regionMode = root.dataset.region && byId[root.dataset.region] ? root.dataset.region : null;
+    function toggle(id) {
+      if (regionMode) { var t = byId[id]; if (id !== regionMode && t && t.href) location.href = t.href; return; }
+      if (current === id) reset(); else select(id);
+    }
 
     regionSvg.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-id]');
-      if (a) toggle(a.dataset.id); else if (current) reset();
+      if (a) toggle(a.dataset.id); else if (current && !regionMode) reset();
     });
     regionSvg.addEventListener('keydown', function (e) {
       var a = e.target.closest('a[data-id]');
       if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(a.dataset.id); }
     });
-    root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current) reset(); });
+    root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current && !regionMode) reset(); });
     out.addEventListener('click', reset);
+    if (regionMode) {
+      root.classList.add('llm-smap--region');
+      zoom.style.transition = 'none';
+      select(regionMode);
+      card.hidden = true;
+      void zoom.offsetWidth; zoom.style.transition = '';
+      var back = document.createElement('a');
+      back.className = 'llm-zoomout'; back.href = root.dataset.stateHref || '/' + cfg.abbr + '/';
+      back.innerHTML = out.innerHTML.replace('Zoom out', 'All of ' + esc(cfg.state));
+      out.replaceWith(back);
+    }
     addTilt(tilt, stage, 7);
     root.llmMap = { select: select, reset: reset };
   }

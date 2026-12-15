@@ -71,3 +71,10 @@
   .llm-mk, .llm-lbl { animation: none; }
   .llm-us-states a:hover path { transform: none; }
 }
+a.llm-zoomout { text-decoration: none; }
+a.llm-zoomout:hover { color: #fff; }
+@media (max-width: 520px) {
+  .llm-smap--region .llm-zoomout { left: 10px; right: auto; bottom: 10px; padding: 10px 14px 10px 10px; font-size: 13px; }
+  .llm-smap--region .llm-town { display: none; }
+  .llm-smap--region .llm-lbl b { margin-right: 0; }
+}

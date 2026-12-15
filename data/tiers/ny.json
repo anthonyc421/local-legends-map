@@ -1,0 +1,27 @@
+{
+ "_note": "Pin tiers from the Editor's Desk (desk.legends.tier), reviewed 2026-12-14. icon and state are pinned; anything not listed is a local favorite. Paid placement never changes a tier.",
+ "reviewed": "2026-12-14",
+ "tiers": {
+  "/ny/buffalo-niagara/buffalo-wings/": "icon",
+  "/ny/new-york-city/pizza/": "icon",
+  "/ny/adirondacks/chocolate-bark/": "state",
+  "/ny/capital-region/albany/lil-nippers/": "state",
+  "/ny/southern-tier/binghamton/spiedies/": "state",
+  "/ny/buffalo-niagara/beef-on-weck/": "state",
+  "/ny/catskills/borscht-belt/": "state",
+  "/ny/finger-lakes/finger-lakes-wine/": "state",
+  "/ny/finger-lakes/naples-grape-pie/": "state",
+  "/ny/hudson-valley/cider-doughnuts/": "state",
+  "/ny/long-island/long-island-oysters/": "state",
+  "/ny/thousand-islands-seaway/st-lawrence-valley/pizza-rolls/": "state",
+  "/ny/new-york-city/bagels/": "state",
+  "/ny/chautauqua-allegheny/cheese-curds/": "state",
+  "/ny/champlain-valley/michigans/": "state",
+  "/ny/rochester-genesee/garbage-plate/": "state",
+  "/ny/capital-region/saratoga-lake-george/saratoga-potato-chips/": "state",
+  "/ny/central-new-york/salt-potatoes/": "state",
+  "/ny/thousand-islands-seaway/thousand-islands/thousand-island-dressing/": "state",
+  "/ny/mohawk-valley/utica/chicken-riggies/": "state",
+  "/ny/mohawk-valley/utica/tomato-pie/": "state"
+ }
+}
