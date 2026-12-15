@@ -33,6 +33,26 @@ a{color:#0B5C38}a:hover{color:#084529}
 /* map pin labels near the right edge must not make the page scroll sideways on tablets and small laptops */
 #states{overflow-x:clip}
 /* === /CO8 JABOOP === */
+/* === STATE HOVER CARDS (Dec 14, 2026) === */
+.state-card{position:absolute;z-index:8;width:280px;background:#fff;border:1px solid #E2D7C2;border-radius:18px;padding:14px;box-shadow:0 16px 40px rgba(22,33,27,.14);font:400 15px/1.45 Inter,sans-serif;color:#16211B;animation:scIn .18s ease-out}
+.state-card[hidden]{display:none}
+@keyframes scIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.state-card{animation:none}}
+.state-card .sc-photo{margin:0 0 12px}
+.state-card .sc-photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#E9DFCB}
+.state-card figcaption{margin:6px 2px 0;font-size:12px;color:#6B6253}
+.state-card .sc-kick{margin:0 2px 4px;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C9601A}
+.state-card .sc-title{margin:0 2px 6px;font:400 28px/1.05 'Instrument Serif',serif}
+.state-card .sc-text{margin:0 2px 12px;color:#4A453C;font-size:14px}
+.state-card .sc-list{list-style:none;margin:0 0 12px;padding:0;border-top:1px solid #E2D7C2}
+.state-card .sc-list li{border-bottom:1px solid #E2D7C2}
+.state-card .sc-list a{display:flex;align-items:center;min-height:34px;padding:0 2px;color:#16211B;text-decoration:none;font-weight:500}
+.state-card .sc-list a:hover{color:#0B5C38}
+.state-card .sc-go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#0B5C38;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.state-card .sc-go:hover{background:#084529;color:#fff}
+.state-card .sc-more{display:block;margin:10px 2px 0;font-size:14px;font-weight:600}
+@media(max-width:760px){.state-card{position:static;width:auto;margin:16px 0 0;box-shadow:none}.state-card.is-live{display:grid;grid-template-columns:120px 1fr;gap:0 14px;align-items:start}.state-card.is-live .sc-photo{grid-row:span 4;margin:0}.state-card.is-live .sc-list a{min-height:36px}.state-card .sc-go{white-space:nowrap;padding:0 14px;font-size:14px}}
+/* === /STATE HOVER CARDS === */
 </style>
 {{SEO}}
 </head>

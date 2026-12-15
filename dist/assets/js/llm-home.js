@@ -109,3 +109,74 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* National map hover cards (Dec 14, 2026): hover, focus or tap a state to see a feature photo and its legends.
+ * Data: /assets/state-cards.json, written by build.cjs from data/states/*.json. Phones: first tap opens the card,
+ * a second tap on the same state opens the state page. */
+(function () {
+  'use strict';
+  var NOMINATE = 'https://form.jotform.com/263068716224054';
+  var cards = null, box = null, current = null, hideT = null, switchT = null;
+  var noHover = matchMedia('(hover: none)');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function abbrOf(a) { var m = (a.getAttribute('href') || '').match(/^\/([a-z]{2})\/$/); return m ? m[1] : null; }
+  function load() { if (!cards) cards = fetch('/assets/state-cards.json').then(function (r) { return r.json(); }); return cards; }
+  function html(c) {
+    if (c.live) {
+      var ph = c.photo ? '<figure class="sc-photo"><img src="' + esc(c.photo.src) + '"' + (c.photo.src2x ? ' srcset="' + esc(c.photo.src) + ' 1x, ' + esc(c.photo.src2x) + ' 2x"' : '') +
+        ' alt="' + esc(c.photo.alt) + '" width="480" height="360"><figcaption>' + esc(c.photo.credit) + '</figcaption></figure>' : '';
+      return ph + '<p class="sc-kick">' + esc(c.count) + ' local legends</p><p class="sc-title">' + esc(c.name) + '</p><ul class="sc-list">' +
+        c.legends.map(function (l) { return '<li><a href="' + esc(l.href) + '">' + esc(l.name) + '</a></li>'; }).join('') +
+        '</ul><a class="sc-go" href="' + esc(c.href) + '">Explore ' + esc(c.name) + ' →</a>';
+    }
+    return '<p class="sc-kick">Coming soon</p><p class="sc-title">' + esc(c.name) + '</p><p class="sc-text">We\'re mapping ' + esc(c.name) +
+      '\'s local legends now. Know one we can\'t miss?</p><a class="sc-go" href="' + NOMINATE + '" target="_blank" rel="noopener">Nominate a legend →</a>' +
+      '<a class="sc-more" href="' + esc(c.href) + '">See the ' + esc(c.name) + ' page</a>';
+  }
+  function place(a, map) {
+    if (matchMedia('(max-width: 760px)').matches) { box.style.left = box.style.top = ''; return; }
+    var m = map.getBoundingClientRect(), r = a.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+    var left = r.right - m.left + 16;
+    if (left + w > m.width) left = r.left - m.left - w - 16;
+    if (left < 0) left = Math.max(0, Math.min(m.width - w, r.left - m.left + r.width / 2 - w / 2));
+    var top = r.top - m.top + r.height / 2 - h / 2;
+    top = Math.max(0, Math.min(m.height - h, top));
+    box.style.left = left + 'px'; box.style.top = top + 'px';
+  }
+  function show(a) {
+    var ab = abbrOf(a), map = a.closest('.llm-usmap');
+    if (!ab || !map) return;
+    clearTimeout(hideT);
+    load().then(function (all) {
+      var c = all[ab]; if (!c) return;
+      if (!box) { box = document.createElement('div'); box.className = 'state-card'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-live', 'polite');
+        box.addEventListener('mouseenter', function () { clearTimeout(hideT); clearTimeout(switchT); }); box.addEventListener('mouseleave', hideSoon); }
+      var narrow = matchMedia('(max-width: 760px)').matches;
+      if (narrow) { if (box.previousElementSibling !== map) map.insertAdjacentElement('afterend', box); } /* phones: below the map, clear of Jaboop */
+      else if (box.parentNode !== map) map.appendChild(box);
+      if (current !== ab) { box.innerHTML = html(c); box.setAttribute('aria-label', c.name); current = ab; }
+      box.hidden = false; box.classList.toggle('is-live', !!c.live);
+      place(a, map);
+      var img = box.querySelector('img'); if (img && !img.complete) img.onload = function () { place(a, map); };
+    });
+  }
+  function hideSoon() { clearTimeout(hideT); hideT = setTimeout(function () { if (box) { box.hidden = true; current = null; } }, 450); }
+  /* hover intent: when a card is already open, switch states only after the pointer rests, so people can travel to the card */
+  document.addEventListener('mouseover', function (e) {
+    if (noHover.matches) return;
+    var a = e.target.closest && e.target.closest('.llm-us-states a'); if (!a) return;
+    clearTimeout(switchT);
+    if (!box || box.hidden) show(a); else if (current !== abbrOf(a)) switchT = setTimeout(function () { show(a); }, 260); else clearTimeout(hideT);
+  });
+  document.addEventListener('mouseout', function (e) {
+    if (noHover.matches) return;
+    var a = e.target.closest && e.target.closest('.llm-us-states a'); if (a && !(e.relatedTarget && a.contains(e.relatedTarget))) hideSoon();
+  });
+  document.addEventListener('focusin', function (e) { var a = e.target.closest && e.target.closest('.llm-us-states a'); if (a) show(a); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.llm-us-states a');
+    if (a && noHover.matches && current !== abbrOf(a)) { e.preventDefault(); show(a); return; }
+    if (box && !box.hidden && !box.contains(e.target) && !a && noHover.matches) { box.hidden = true; current = null; }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box && !box.hidden) { box.hidden = true; current = null; } });
+})();

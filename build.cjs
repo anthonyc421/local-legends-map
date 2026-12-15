@@ -576,6 +576,15 @@ ${iconLinks.replace('#0B5C38', '#F6F1E7')}
     if (/\{\{[A-Z_]+\}\}/.test(home)) throw new Error('CO7 home: unfilled placeholder.');
     writeFile('index.html', home);
     fs.cpSync(path.join(ROOT, 'static'), DIST, { recursive: true });
+    /* hover cards on the national map: live states show a photo and top legends, the rest show "coming soon" */
+    const cards = {};
+    for (const [n, a, h] of homeData.states) {
+      const sd = stateFiles.find(x => x.abbr === a);
+      const c = { name: n, href: p2(h) };
+      if (sd && sd.card) Object.assign(c, { live: true, count: (homeData.stateCounts[a] || {}).legends || sd.card.legends.length, photo: sd.card.photo, legends: sd.card.legends });
+      cards[a] = c;
+    }
+    writeFile('assets/state-cards.json', JSON.stringify(cards));
     writeFile('assets/search-index.json', JSON.stringify({
       states: homeData.states.map(([n, a, h]) => [n, a, p2(h)]),
       regions: homeData.regions.map(([n, sh, h]) => [n, sh, p2(h)]),
@@ -589,6 +598,7 @@ ${iconLinks.replace('#0B5C38', '#F6F1E7')}
     const check = (h, where) => { const u = h.split('#')[0].split('?')[0]; if (u.startsWith('/') && !u.startsWith('/assets/') && !known.has(u)) bad.push(`${where}: ${h}`); };
     for (const m of home.matchAll(/<a\b[^>]*href="([^"]+)"/g)) check(m[1], 'home');
     for (const st of JSON.parse(fs.readFileSync(path.join(ROOT, 'static/assets/maps/us/us-states.json'), 'utf8')).states) check(st.href, 'us-states');
+    for (const c of Object.values(cards)) { check(c.href, 'state card'); for (const l of c.legends || []) check(l.href, 'state card legend'); }
     for (const pn of JSON.parse(fs.readFileSync(path.join(ROOT, 'static/assets/maps/us/us-pins.json'), 'utf8')).pins) if (pn.href) check(pn.href, 'us-pins');
     const si = JSON.parse(fs.readFileSync(path.join(DIST, 'assets/search-index.json'), 'utf8'));
     for (const k of ['states', 'regions', 'towns', 'dishes', 'events']) for (const row of si[k]) check(row[row.length - 1], 'search-index ' + k);

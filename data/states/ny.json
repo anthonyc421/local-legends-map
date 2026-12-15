@@ -85,5 +85,35 @@
   "wingfest",
   "spiedie",
   "kraut"
- ]
+ ],
+ "card": {
+  "photo": {
+   "src": "/assets/photos/buffalo-wings-wingfest-480.webp",
+   "src2x": "/assets/photos/buffalo-wings-wingfest-960.webp",
+   "alt": "A Bills fan in a wing-print bucket hat holds a paper boat of Buffalo wings at Wingfest in Buffalo",
+   "credit": "Photo: The Local Legends Map"
+  },
+  "legends": [
+   {
+    "name": "Buffalo wings",
+    "href": "/ny/buffalo-niagara/buffalo-wings/"
+   },
+   {
+    "name": "The Garbage Plate",
+    "href": "/ny/rochester-genesee/garbage-plate/"
+   },
+   {
+    "name": "Spiedies",
+    "href": "/ny/southern-tier/binghamton/spiedies/"
+   },
+   {
+    "name": "Chicken riggies",
+    "href": "/ny/mohawk-valley/utica/chicken-riggies/"
+   },
+   {
+    "name": "Salt potatoes",
+    "href": "/ny/central-new-york/salt-potatoes/"
+   }
+  ]
+ }
 }
