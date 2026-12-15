@@ -1,0 +1,72 @@
+/* Photo Desk -> site. Runs in GitHub Actions (see .github/workflows/publish-media.yml).
+ * 1. Reads what the Photo Desk has approved (public.site_media_export: only things that are already public).
+ * 2. Downloads approved photos, makes 960px and 480px WebP copies in static/assets/photos/desk/.
+ * 3. Saves each approved video's still image locally, so visitors never load anything from YouTube until they press play.
+ * 4. Writes data/generated/media.json. If it changed, the workflow rebuilds and publishes the site.
+ * Uses the publishable key, which is designed to be public. */
+const fs = require('fs');
+const path = require('path');
+const sharp = require('sharp');
+
+const URL = 'https://ajpcezctsouujqdwykwa.supabase.co';
+const KEY = 'sb_publishable_xe8nBoa9GSgz2P5I8UuJBA_ggJHe6s3';
+const ROOT = path.join(__dirname, '..');
+const OUT_DIR = path.join(ROOT, 'static/assets/photos/desk');
+const MEDIA = path.join(ROOT, 'data/generated/media.json');
+const H = { apikey: KEY };
+
+async function get(url, opts) {
+  for (let i = 0; i < 3; i++) {
+    try { const r = await fetch(url, opts); if (r.ok) return r; if (r.status < 500) throw new Error(`${r.status} ${await r.text()}`); }
+    catch (e) { if (i === 2) throw e; }
+    await new Promise(res => setTimeout(res, 2000 * (i + 1)));
+  }
+  throw new Error('Failed: ' + url);
+}
+
+(async () => {
+  const rows = await (await get(`${URL}/rest/v1/rpc/site_media_export`, { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: '{}' })).json();
+  if (!Array.isArray(rows)) throw new Error('Unexpected answer from the Photo Desk');
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  const keep = new Set(), items = {};
+
+  for (const r of rows) {
+    const it = {};
+    if (r.photo_path) {
+      const base = path.basename(r.photo_path).replace(/\.[a-z0-9]+$/i, '').replace(/[^a-z0-9-]+/gi, '-').toLowerCase();
+      const f960 = `${base}-960.webp`, f480 = `${base}-480.webp`;
+      keep.add(f960); keep.add(f480);
+      if (!fs.existsSync(path.join(OUT_DIR, f960)) || !fs.existsSync(path.join(OUT_DIR, f480))) {
+        const enc = r.photo_path.split('/').map(encodeURIComponent).join('/');
+        const buf = Buffer.from(await (await get(`${URL}/storage/v1/object/authenticated/photo-desk/${enc}`, { headers: H })).arrayBuffer());
+        await sharp(buf).rotate().resize({ width: 960, withoutEnlargement: true }).webp({ quality: 80 }).toFile(path.join(OUT_DIR, f960));
+        await sharp(buf).rotate().resize({ width: 480, withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(OUT_DIR, f480));
+        console.log('Photo:', r.slot_id);
+      }
+      it.photo = { src: `/assets/photos/desk/${f960}`, src480: `/assets/photos/desk/${f480}`, alt: r.photo_alt, credit: r.photo_credit };
+    }
+    if (r.video_id) {
+      const f = `yt-${r.video_id}.webp`; keep.add(f);
+      if (!fs.existsSync(path.join(OUT_DIR, f))) {
+        let buf = null;
+        for (const q of ['maxresdefault', 'hqdefault']) {
+          try { const res = await fetch(`https://i.ytimg.com/vi/${r.video_id}/${q}.jpg`); if (res.ok) { buf = Buffer.from(await res.arrayBuffer()); if (buf.length > 2000) break; } } catch (e) {}
+        }
+        if (buf) { await sharp(buf).resize({ width: 960, withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(OUT_DIR, f)); console.log('Video still:', r.slot_id); }
+      }
+      it.video = { id: r.video_id, title: r.video_title || null, credit: r.video_credit,
+        thumb: fs.existsSync(path.join(OUT_DIR, f)) ? `/assets/photos/desk/${f}` : '/og/default.jpg' };
+    }
+    if (it.photo || it.video) items[r.slot_id] = it;
+  }
+
+  /* tidy: remove files for photos that were replaced or taken down */
+  for (const f of fs.readdirSync(OUT_DIR)) if (!keep.has(f)) { fs.unlinkSync(path.join(OUT_DIR, f)); console.log('Removed:', f); }
+
+  const next = JSON.stringify({ note: 'Written by scripts/fetch-media.cjs from the Photo Desk. Approved photos and videos only. Do not edit by hand.', items }, null, 1) + '\n';
+  const prev = fs.existsSync(MEDIA) ? fs.readFileSync(MEDIA, 'utf8') : '';
+  const changed = next !== prev;
+  if (changed) { fs.mkdirSync(path.dirname(MEDIA), { recursive: true }); fs.writeFileSync(MEDIA, next); }
+  console.log(`Approved items: ${Object.keys(items).length}. Changed: ${changed}`);
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);
+})().catch(e => { console.error(e.message || e); process.exit(1); });

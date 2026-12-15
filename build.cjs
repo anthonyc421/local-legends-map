@@ -55,6 +55,14 @@ function renderTpl(tpl, data) {
 }
 const readJsonDir = d => (fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'))) : []);
 const stateFiles = readJsonDir(path.join(__dirname, 'data/states')).filter(x => x.live);
+/* Photo Desk: approved photos and videos (data/generated/media.json, written by scripts/fetch-media.cjs in GitHub) */
+const MEDIA_FILE = path.join(__dirname, 'data/generated/media.json');
+const MEDIA = fs.existsSync(MEDIA_FILE) ? (JSON.parse(fs.readFileSync(MEDIA_FILE, 'utf8')).items || {}) : {};
+for (const sd of stateFiles) {
+  const m = MEDIA['state:' + sd.abbr];
+  if (m && m.photo && sd.card) sd.card.photo = { src: m.photo.src480 || m.photo.src, src2x: m.photo.src, alt: m.photo.alt, credit: 'Photo: ' + m.photo.credit };
+}
+const regionMedia = RD => { for (const [k, m] of Object.entries(MEDIA)) if (k.startsWith('region:ny:') && m.photo) (RD[k.slice(10)] = RD[k.slice(10)] || {}).photo = { src: m.photo.src, alt: m.photo.alt, credit: m.photo.credit }; return RD; };
 const testStateFiles = readJsonDir(path.join(__dirname, 'data/test'));
 const STATIC_STATES = new Set(stateFiles.map(x => `/${x.abbr}/`));
 const TRAIL_SVGS = JSON.parse(fs.readFileSync(path.join(__dirname, 'src/trail-svgs.json'), 'utf8'));
@@ -343,6 +351,13 @@ function serve(dir) {
   writeFile(jsFile, finalJs);
   writeFile(cssFile, css);
 
+  /* Photo Desk media onto legends: an approved photo becomes the hero; an approved video adds the Watch button */
+  for (const L of homeData.legends) {
+    const m = MEDIA['legend:' + (H2P[L.href] || L.href)]; if (!m) continue;
+    if (m.photo) { const key = 'media:' + L.href; photoUrls[key] = m.photo.src; L.photos = [{ file: key, alt: m.photo.alt, by: m.photo.credit }, ...(L.photos || [])]; }
+    if (m.video) L.video = m.video;
+  }
+
   const toReal = html => html.replace(/href="(#[a-z0-9-]+)"/g, (m, h) => (H2P[h] ? `href="${H2P[h]}"` : m));
   const clip = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[,;:·\s]+$/, '') + '…');
 
@@ -485,6 +500,7 @@ ${body.trim()}
         name: L.name, titleStart, titleEnd, place,
         h1Size: Math.max(...title.split(/\s+/).map(w => w.length)) > 7 ? 'clamp(44px, 11vw, 104px)' : '104px', /* long single words would overflow a phone at 104px */ dek: o.dek || firstSent(L.story), question, answer,
         seoTitle: `${L.name} in ${regionName} · The Local Legends Map`, seoDesc: firstSent(L.story).slice(0, 158),
+        video: L.video ? { id: L.video.id, title: L.video.title || "Watch how it's made", credit: L.video.credit, thumb: L.video.thumb } : null,
         crumbs, heroPhoto: hero, noHeroPhoto: !hero, creditHidden: hero ? '' : ' hidden', credit: hero ? hero.credit : '',
         bornHere: !!o.bornHere, styleChip: L.style ? { href: p2(L.style.href), label: L.style.label + ' →' } : null,
         source: L.web ? { url: L.web.url, label: L.web.label } : null, facts,
@@ -521,7 +537,7 @@ ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/<
     const tpl = fs.readFileSync(path.join(ROOT, 'src/region.html'), 'utf8');
     const p2 = h => H2P[h] || h;
     const TIERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tiers/ny.json'), 'utf8')).tiers;
-    const RD = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/regions/ny.json'), 'utf8')).regions;
+    const RD = regionMedia(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/regions/ny.json'), 'utf8')).regions);
     const MAP = JSON.parse(fs.readFileSync(path.join(ROOT, 'static/assets/maps/ny/ny-map.json'), 'utf8'));
     const known = new Set([...byPath.keys(), '/']);
     const firstSent = t => (String(t).match(/^.*?[.!?](\s|$)/) || [String(t)])[0].trim();
@@ -596,7 +612,7 @@ ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/<
   {
     const p2 = h => H2P[h] || h;
     const TIERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tiers/ny.json'), 'utf8')).tiers;
-    const RD = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/regions/ny.json'), 'utf8')).regions;
+    const RD = regionMedia(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/regions/ny.json'), 'utf8')).regions);
     const SD = stateFiles.find(x => x.abbr === 'ny') || {};
     const slugToRegion = Object.fromEntries(homeData.regionPages.map(r => [r.slug, r.id]));
     const regionOfPath = u => slugToRegion[(u.split('/')[2] || '')] || slugToRegion[(u.split('/')[3] || '')] || null;

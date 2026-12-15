@@ -1,0 +1,45 @@
+# Photo Desk -> live site.
+# Every few minutes, checks the Photo Desk for newly approved photos or videos.
+# If nothing changed, it stops in a few seconds. If something did, it rebuilds the site and publishes it
+# (Cloudflare deploys every push to main). Uses only the public publishable key and GitHub's own token.
+name: Publish approved photos and videos
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: publish-media
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install image tools
+        run: npm install --no-save --no-audit --no-fund sharp@0.33
+      - name: Check the Photo Desk
+        id: media
+        run: node scripts/fetch-media.cjs
+      - name: Install the page renderer
+        if: steps.media.outputs.changed == 'true'
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+      - name: Rebuild the site
+        if: steps.media.outputs.changed == 'true'
+        run: node build.cjs
+      - name: Publish
+        if: steps.media.outputs.changed == 'true'
+        run: |
+          git config user.name "Photo Desk"
+          git config user.email "photo-desk@users.noreply.github.com"
+          git add data/generated static/assets/photos/desk dist
+          git diff --cached --quiet && { echo "Nothing to publish"; exit 0; }
+          git commit -m "Photo Desk: publish approved photos and videos"
+          git push
