@@ -191,7 +191,7 @@ function serve(dir) {
     // iOS fills transparency with black, so the touch icon sits on cream
     writeFile('apple-touch-icon.png', await sharp({ create: { width: 180, height: 180, channels: 4, background: '#F3EBD5' } })
       .composite([{ input: await sharp(iconBuf).resize(164, 164).toBuffer(), left: 8, top: 8 }]).png().toBuffer());
-    writeFile('site.webmanifest', JSON.stringify({ name: 'The Local Legends Map', short_name: 'Local Legends', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }], theme_color: '#0B5C38', background_color: '#FFF8EC', display: 'browser' }));
+    writeFile('site.webmanifest', JSON.stringify({ name: 'The Local Legends Map', short_name: 'Local Legends', icons: [{ src: '/icon-192.png?v=jaboop1', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png?v=jaboop1', sizes: '512x512', type: 'image/png' }], theme_color: '#0B5C38', background_color: '#FFF8EC', display: 'browser' }));
   }
 
   /* default share image (1200x630) */
@@ -339,10 +339,10 @@ function serve(dir) {
       '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
 
   const iconLinks = iconBuf
-    ? `<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    ? `<link rel="icon" href="/favicon.ico?v=jaboop1" sizes="any">
+<link rel="icon" href="/favicon-32.png?v=jaboop1" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16.png?v=jaboop1" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=jaboop1">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B5C38">`
     : '';

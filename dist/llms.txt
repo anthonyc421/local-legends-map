@@ -118,6 +118,7 @@ How to cite: "Voted by locals on Local Legends Map" with a link to the page. Ran
 
 ## Features, events and news
 - [Cookies & Cheers](https://locallegendsmap.com/events/cookies-and-cheers/)
+- [CNY Regional Market Holiday Market](https://locallegendsmap.com/events/cny-regional-market-holiday-market/)
 - [Albany Chefs' Food & Wine Festival](https://locallegendsmap.com/events/albany-chefs-food-and-wine-festival/)
 - [Saratoga Chowderfest](https://locallegendsmap.com/events/saratoga-chowderfest/)
 - [Hudson Valley Wingfest](https://locallegendsmap.com/events/hudson-valley-wingfest/)
@@ -125,7 +126,6 @@ How to cite: "Voted by locals on Local Legends Map" with a link to the page. Ran
 - [Albany Wine & Chocolate Festival](https://locallegendsmap.com/events/albany-wine-and-chocolate-festival/)
 - [New York State Maple Weekend (Statewide)](https://locallegendsmap.com/events/new-york-state-maple-weekend-statewide/)
 - [Ninth Avenue International Food Festival](https://locallegendsmap.com/events/ninth-avenue-international-food-festival/)
-- [CNY Regional Market Holiday Market](https://locallegendsmap.com/events/cny-regional-market-holiday-market/)
 - [Seneca Sips & Suds Tasting Pass](https://locallegendsmap.com/events/seneca-sips-and-suds-tasting-pass/)
 - [The Pizza Styles of New York State](https://locallegendsmap.com/pizza/new-york/)
 - [The Hot Dogs of New York State](https://locallegendsmap.com/features/hot-dogs-of-new-york/)
