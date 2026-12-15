@@ -46,3 +46,12 @@ jobs:
           git diff --cached --quiet && { echo "Nothing to publish"; exit 0; }
           git commit -m "Photo Desk: publish approved photos and videos"
           git push
+      - name: Log the result in the Photo Desk
+        if: always()
+        env:
+          OUTCOME: ${{ job.status == 'success' && (steps.media.outputs.changed == 'true' && 'published' || 'no_change') || 'failed' }}
+          DETAIL: "run ${{ github.run_id }}"
+        run: |
+          curl -s -o /dev/null -X POST "https://ajpcezctsouujqdwykwa.supabase.co/rest/v1/rpc/publish_log_add" \
+            -H "apikey: sb_publishable_xe8nBoa9GSgz2P5I8UuJBA_ggJHe6s3" -H "Content-Type: application/json" \
+            -d "{\"p_outcome\":\"$OUTCOME\",\"p_detail\":\"$DETAIL\"}" || true

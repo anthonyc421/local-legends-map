@@ -9,11 +9,12 @@ const path = require('path');
 const sharp = require('sharp');
 
 const URL = 'https://ajpcezctsouujqdwykwa.supabase.co';
-const KEY = 'sb_publishable_xe8nBoa9GSgz2P5I8UuJBA_ggJHe6s3';
+/* The legacy anon key (public by design; same access as the publishable key). Photo storage needs it as a sign-in header. */
+const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFqcGNlemN0c291dWpxZHd5a3dhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEzMTEzNjUsImV4cCI6MjEwNjg4NzM2NX0.lW_ivOAEZ_X1hCks8w-5OB1WHUPGbH-OvpF0B68wUco';
 const ROOT = path.join(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'static/assets/photos/desk');
 const MEDIA = path.join(ROOT, 'data/generated/media.json');
-const H = { apikey: KEY };
+const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
 
 async function get(url, opts) {
   for (let i = 0; i < 3; i++) {
