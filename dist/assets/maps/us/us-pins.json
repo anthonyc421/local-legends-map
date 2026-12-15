@@ -10,6 +10,15 @@
    "href": "/ny/buffalo-niagara/buffalo-wings/"
   },
   {
+   "side": "u",
+   "dish": "Pizza",
+   "town": "New York City",
+   "icon": "pizza",
+   "x": 89.24,
+   "y": 35.84,
+   "href": "/ny/new-york-city/pizza/"
+  },
+  {
    "dish": "Cheesesteak",
    "town": "Philly",
    "icon": "sandwich",
