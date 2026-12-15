@@ -24,13 +24,14 @@ a{color:#0B5C38}a:hover{color:#084529}
 .jaboop-say span{display:block;margin-top:4px;font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C9601A}
 .jaboop-av{width:26px;height:26px;border-radius:50%;vertical-align:middle;margin:-6px 8px 0 0;border:1px solid #E2D7C2}
 .jaboop-map.jb-phone{display:none}
-/* Phones: Jaboop moves off the map and peeks over the Legend of the Week card, no speech bubble */
+/* Phones: Jaboop gets smaller at the map's lower right, no speech bubble */
+@media(max-width:1199px){.jaboop-say{display:none}.jaboop-map{width:150px}}
 @media(max-width:760px){
-  .wotw{position:relative!important;overflow:visible}
   .jaboop-say{display:none}
-  .jaboop-map.jb-desk{display:none}
-  .jaboop-map.jb-phone{display:block;right:-2px;top:-66px;bottom:auto;width:92px}
+  .jaboop-map.jb-desk{right:0;bottom:-14px;width:84px}
 }
+/* map pin labels near the right edge must not make the page scroll sideways on tablets and small laptops */
+#states{overflow-x:clip}
 /* === /CO8 JABOOP === */
 </style>
 {{SEO}}
@@ -83,15 +84,7 @@ a{color:#0B5C38}a:hover{color:#084529}
 <section id="states" aria-label="Map of local legends" style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 0">
 <div class="llm-usmap" data-states="/assets/maps/us/us-states.json" data-pins="/assets/maps/us/us-pins.json" data-terrain="/assets/maps/us/us-terrain.webp" data-overlay="/assets/maps/us/us-overlay.svg" style="position: relative">
 <div class="llm-map-canvas"></div>
-<aside class="wotw" style="position: absolute; left: 0; top: 0; width: 240px; background: #fff; border: 1px solid #E2D7C2; border-radius: 18px; padding: 14px; box-shadow: 0 16px 40px rgba(22,33,27,.10)">
-<div class="jaboop-map jb-phone" aria-hidden="true"><img src="/assets/jaboop/jaboop-184.webp" width="92" height="92" alt="" loading="lazy" decoding="async"></div>
-<figure style="margin: 0"><img src="/assets/photos/buffalo-wings-wingfest-480.webp" srcset="/assets/photos/buffalo-wings-wingfest-480.webp 480w, /assets/photos/buffalo-wings-wingfest-960.webp 960w" sizes="(max-width: 760px) 92vw, 240px" width="480" height="360" alt="A Bills fan in a wing-print bucket hat holds a paper boat of Buffalo wings at Wingfest in Buffalo" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: #E9DFCB"><figcaption style="margin: 6px 4px 0; font-size: 12px; color: #6B6253">Photo: The Local Legends Map</figcaption></figure>
-<div>
-<p style="margin: 14px 4px 6px; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #C9601A"><img class="jaboop-av" src="/assets/jaboop/jaboop-avatar-64.png" width="26" height="26" alt="">Jaboop's legend of the week</p>
-<p style="margin: 0 4px; font: 400 28px/1.05 'Instrument Serif', serif"><a href="/ny/buffalo-niagara/buffalo-wings/" style="color: inherit; text-decoration: none">Buffalo wings</a></p>
-<p style="margin: 8px 4px 4px; font-size: 14px; line-height: 1.5; color: #4A453C">Born at the Anchor Bar in 1964. Blue cheese, never ranch.</p>
-</div>
-</aside>
+<!-- Legend of the Week card removed Dec 14, 2026 (it covered part of the map). Bring back below the map later. -->
 <div class="jaboop-map jb-desk" aria-hidden="false">
   <p class="jaboop-say">Tap a pin. I'll tell you the story.<span>Jaboop</span></p>
   <img src="/assets/jaboop/jaboop-210.webp" srcset="/assets/jaboop/jaboop-210.webp 1x, /assets/jaboop/jaboop-420.webp 2x"
