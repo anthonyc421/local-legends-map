@@ -1,10 +1,10 @@
 {
   "pages": 243,
   "routesVisited": 243,
-  "srcBytes": 898043,
-  "homeHtmlBytes": 28310,
-  "jsBytes": 330901,
-  "cssBytes": 143141,
+  "srcBytes": 910843,
+  "homeHtmlBytes": 31296,
+  "jsBytes": 330864,
+  "cssBytes": 155865,
   "brand": {
     "logo": true,
     "favicon": true
@@ -32,8 +32,8 @@
     "/ny/",
     "/trails/",
     "/crawls/",
-    "/trails/wings/buffalo-niagara/buffalo-wing-crawl/",
     "/trail-programs/",
+    "/trails/wings/buffalo-niagara/buffalo-wing-crawl/",
     "/trails/italian/mohawk-valley/utica-greens-and-riggies-crawl/",
     "/trails/burgers/rochester-genesee/rochester-burger-crawl/",
     "/trails/sweets/buffalo-niagara/sponge-candy-crawl/",

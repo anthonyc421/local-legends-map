@@ -403,11 +403,13 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}${iconLinks}
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/${cssFile}">
+<link rel="stylesheet" href="/assets/css/llm-shell.css">
 ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
-<body${pg.isHome ? ' class="is-home"' : ''}>
+<body class="llm-shelled${pg.isHome ? ' is-home' : ''}">
 ${body.trim()}
 <script src="/${jsFile}"></script>
+<script src="/assets/js/llm-home.js" defer></script>
 </body>
 </html>
 `;
@@ -604,6 +606,28 @@ ${iconLinks.replace('#0B5C38', '#F6F1E7')}
     for (const k of ['states', 'regions', 'towns', 'dishes', 'events']) for (const row of si[k]) check(row[row.length - 1], 'search-index ' + k);
     if (bad.length) throw new Error('CO7 home: links to pages that do not exist:\n' + bad.join('\n'));
   }
+  /* ---------- Site shell (Dec 14, 2026): one header + footer for every page, from src/shell.html ---------- */
+  const fillShell = () => {
+    const sh = fs.readFileSync(path.join(ROOT, 'src/shell.html'), 'utf8');
+    const part = (a, b) => sh.slice(sh.indexOf(a) + a.length, sh.indexOf(b)).trim();
+    const toPath = html => html.replace(/href="(#[^"]+)"/g, (m, h) => {
+      if (h === '#llmFoot' || h === '#plate') return m;
+      const p = H2P[h]; if (!p) throw new Error('Site shell: no page for ' + h); return `href="${p}"`; });
+    const states = homeData.states.map(([n, a, h]) => `<a href="${H2P[h] || h}">${n}</a>`).join(' ');
+    const head = toPath(part('<!--HEADER-->', '<!--/HEADER-->'));
+    const signup = `<div><p class="llm-plate-t">The Weekly Plate</p><p class="llm-plate-p">Festivals, new legends and this week's fight, picked for your state.</p></div><form class="llm-plate-form" data-soon="The Weekly Plate starts soon. We're setting up the mailing list now."><label class="llm-sr" for="llmEm">Email address</label><input id="llmEm" type="email" placeholder="you@email.com" autocomplete="email"><button type="submit" data-soon="The Weekly Plate starts soon. We're setting up the mailing list now.">Sign me up</button></form>`;
+    const foot = s => toPath(part('<!--FOOTER-->', '<!--/FOOTER-->')).replace('{{STATES}}', states).replace('{{SIGNUP}}', s);
+    const footWith = foot(signup), footWithout = foot('');
+    const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+    let n = 0;
+    for (const f of walk(DIST)) {
+      let h = fs.readFileSync(f, 'utf8'); if (!h.includes('<!--LLM:')) continue;
+      const hasPlate = h.includes('id="plate"'); /* the new templates have their own Weekly Plate band */
+      h = h.replace('<!--LLM:HEADER-->', head).replace('<!--LLM:FOOTER-->', hasPlate ? footWithout : footWith);
+      fs.writeFileSync(f, h); n++;
+    }
+    console.log('Site shell added to pages:', n);
+  };
   writeFile('404.html', pageHtml({ path: '/404/', title: nf.title, desc: "That page isn't on the map.", app: nf.app, ticker: pages[0].ticker, dd: pages[0].dd }, { noindex: true }));
 
   /* ---------- 4. crawl files ---------- */
@@ -657,6 +681,7 @@ ${sec('Features, events and news', p => !p.startsWith('/ny/') && !p.startsWith('
   Referrer-Policy: strict-origin-when-cross-origin
 `);
 
+  fillShell();
   const report = {
     pages: byPath.size, routesVisited: pages.length,
     srcBytes: Buffer.byteLength(src), homeHtmlBytes: fs.statSync(path.join(DIST, 'index.html')).size,

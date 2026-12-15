@@ -36,6 +36,7 @@
     clearTimeout(toastEl._t); toastEl._t = setTimeout(function () { toastEl.hidden = true; }, 4200);
   }
   document.addEventListener('click', function (e) {
+    if (window.CALM_UI) return; /* older pages have their own 'coming soon' notes */
     var el = e.target.closest('[data-soon]');
     if (!el) return;
     e.preventDefault();
@@ -179,4 +180,57 @@
     if (box && !box.hidden && !box.contains(e.target) && !a && noHover.matches) { box.hidden = true; current = null; }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box && !box.hidden) { box.hidden = true; current = null; } });
+})();
+
+
+/* Site shell (Dec 14, 2026): phone menu and the search panel on every page.
+ * Results come from /assets/search-index.json (built from site data), shown as you type. */
+(function () {
+  'use strict';
+  var head = document.getElementById('llmHead'); if (!head) return;
+  var FEEDBACK = 'https://form.jotform.com/262875227348063';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var nav = document.getElementById('llmNav'), menuBtn = head.querySelector('.llm-menubtn');
+  if (menuBtn) menuBtn.addEventListener('click', function () { var open = nav.classList.toggle('is-open'); menuBtn.setAttribute('aria-expanded', String(open)); });
+  var panel = document.getElementById('llmSearchPanel'), openBtn = head.querySelector('[data-open-search]');
+  var input = document.getElementById('llmQ'), list = panel.querySelector('.llm-results'), mode = 'place', idx = null;
+  function load() { if (!idx) idx = fetch('/assets/search-index.json').then(function (r) { return r.json(); }); return idx; }
+  function setOpen(on) {
+    panel.hidden = !on; openBtn.setAttribute('aria-expanded', String(on));
+    if (on) { load(); setTimeout(function () { input.focus(); }, 0); } else { openBtn.focus(); }
+  }
+  openBtn.addEventListener('click', function () { setOpen(panel.hidden); });
+  panel.querySelector('[data-close-search]').addEventListener('click', function () { setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
+  panel.querySelectorAll('[data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode = b.getAttribute('data-mode');
+      panel.querySelectorAll('[data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      input.placeholder = { place: 'A state, a town or a region', craving: 'A food: wings, spiedies, sponge candy', whatson: 'A festival, an event or a town' }[mode];
+      run(); input.focus();
+    });
+  });
+  function find(I, q) {
+    var out = [], has = function (t) { return String(t).toLowerCase().indexOf(q) >= 0; };
+    if (mode === 'place') {
+      I.states.forEach(function (x) { if (has(x[0]) || x[1] === q) out.push([x[2], x[0], 'State']); });
+      I.regions.forEach(function (x) { if (has(x[0]) || has(x[1])) out.push([x[2], x[0], 'Region']); });
+      var seen = {}; I.towns.forEach(function (x) { if (has(x[0]) && !seen[x[0]]) { seen[x[0]] = 1; out.push([x[1], x[0], 'Town']); } });
+    }
+    var word = new RegExp('\\b' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (mode !== 'whatson') I.dishes.forEach(function (d) { if (has(d[0]) || (mode === 'craving' && word.test(d[1].toLowerCase()))) out.push([d[3], d[0], d[2]]); });
+    if (mode === 'whatson') I.events.forEach(function (ev) { if (has(ev[0]) || has(ev[1]) || has(ev[3])) out.push([ev[5], ev[0], ev[4]]); });
+    return out.slice(0, 8);
+  }
+  function run() {
+    var q = input.value.trim().toLowerCase();
+    if (q.length < 2) { list.innerHTML = ''; return; }
+    load().then(function (I) {
+      var r = find(I, q);
+      list.innerHTML = r.length ? r.map(function (x) { return '<li><a href="' + esc(x[0]) + '"><span>' + esc(x[1]) + '</span><small>' + esc(x[2]) + '</small></a></li>'; }).join('')
+        : '<li class="llm-none">No match for “' + esc(input.value.trim()) + '” yet. Try another tab, or <a href="' + FEEDBACK + '" target="_blank" rel="noopener">tell us what we\'re missing</a>.</li>';
+    });
+  }
+  input.addEventListener('input', run);
+  panel.querySelector('[data-search-form]').addEventListener('submit', function (e) { e.preventDefault(); var a = list.querySelector('a[href]'); if (a) location.href = a.href; });
 })();

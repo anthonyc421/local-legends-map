@@ -1,0 +1,78 @@
+/* Local Legends Map: site shell (header, search panel, footer) used on every page. Dec 14, 2026.
+   Scoped with #llmHead / #llmFoot so the older page styles can't override it. */
+#llmHead{position:relative;z-index:40;background:#F6F1E7;border-bottom:1px solid #E2D7C2;font-family:Inter,system-ui,sans-serif;color:#16211B}
+#llmHead *{box-sizing:border-box}
+#llmHead .llm-head-in{max-width:1240px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;gap:20px}
+#llmHead .llm-wordmark{display:flex;align-items:baseline;gap:6px;text-decoration:none!important;color:#16211B!important;margin-right:auto;white-space:nowrap}
+#llmHead .llm-wordmark i{font:italic 400 18px/1 'Instrument Serif',Georgia,serif!important;color:#6B6253}
+#llmHead .llm-wordmark b{font:400 30px/1 'Instrument Serif',Georgia,serif!important;letter-spacing:-.01em}
+#llmHead .llm-nav{display:flex;align-items:center;gap:28px;font:500 15px/1.2 Inter,system-ui,sans-serif}
+#llmHead .llm-nav a{color:#16211B!important;text-decoration:none!important;font:inherit!important;text-transform:none!important;letter-spacing:0!important}
+#llmHead .llm-nav a:hover{color:#0B5C38!important}
+#llmHead .llm-nav a.llm-join{background:#0B5C38;color:#fff!important;padding:11px 20px;border-radius:999px;font-weight:600!important}
+#llmHead .llm-nav a.llm-join:hover{background:#084529}
+#llmHead .llm-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #E2D7C2;border-radius:999px;background:#fff;color:#16211B;cursor:pointer;padding:0}
+#llmHead .llm-iconbtn:hover{border-color:#0B5C38;color:#0B5C38}
+#llmHead .llm-menubtn{display:none}
+#llmHead a:focus-visible,#llmHead button:focus-visible,#llmHead input:focus-visible{outline:2px solid #0B5C38;outline-offset:2px}
+/* search panel */
+#llmHead .llm-search{border-top:1px solid #E2D7C2;background:#F6F1E7;box-shadow:0 18px 40px rgba(22,33,27,.12)}
+#llmHead .llm-search[hidden]{display:none}
+#llmHead .llm-search-in{max-width:840px;margin:0 auto;padding:18px 32px 22px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+#llmHead .llm-tabs{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+#llmHead .llm-tabs button{font:500 14px/1 Inter,sans-serif;border:1px solid #E2D7C2;background:transparent;color:#16211B;border-radius:999px;padding:10px 14px;min-height:40px;cursor:pointer}
+#llmHead .llm-tabs button[aria-pressed="true"]{background:#16211B;border-color:#16211B;color:#fff}
+#llmHead #llmQ{width:100%;min-width:0;border:1px solid #E2D7C2;border-radius:14px;background:#fff;padding:15px 16px;font:400 17px/1.2 Inter,sans-serif!important;color:#16211B}
+#llmHead .llm-close{font:600 14px/1 Inter,sans-serif;border:0;background:transparent;color:#0B5C38;min-height:44px;padding:0 6px;cursor:pointer}
+#llmHead .llm-results{grid-column:1/-1;list-style:none;margin:0;padding:0}
+#llmHead .llm-results:empty{display:none}
+#llmHead .llm-results li{border-bottom:1px solid #E2D7C2;font-family:Inter,sans-serif!important}
+#llmHead .llm-results a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:46px;padding:6px 4px;color:#16211B!important;text-decoration:none!important;font:500 16px/1.3 Inter,sans-serif!important}
+#llmHead .llm-results a:hover,#llmHead .llm-results a:focus-visible{color:#0B5C38!important;background:#fff}
+#llmHead .llm-results small{font:700 12px/1 'Barlow Condensed',sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#6B6253;white-space:nowrap}
+#llmHead .llm-results .llm-none{padding:12px 4px;color:#4A453C;font:400 15px/1.5 Inter,sans-serif!important}
+#llmHead .llm-sr,.llm-sr{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+/* phones: one slim row, links move into the menu */
+@media(max-width:760px){
+  #llmHead .llm-head-in{padding:12px 16px;gap:8px;flex-wrap:wrap}
+  #llmHead .llm-wordmark i{font-size:15px!important}
+  #llmHead .llm-wordmark b{font-size:23px!important}
+  #llmHead .llm-menubtn{display:inline-flex}
+  #llmHead .llm-nav{display:none;order:5;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:6px 0 4px}
+  #llmHead .llm-nav.is-open{display:flex}
+  #llmHead .llm-nav a{display:flex;align-items:center;min-height:48px;border-top:1px solid #E2D7C2;font-size:17px!important}
+  #llmHead .llm-nav a.llm-join{justify-content:center;margin-top:10px;border-top:0}
+  #llmHead .llm-search-in{padding:14px 16px 18px}
+}
+/* footer */
+#llmFoot{background:#121A16;color:#EFE7D6;font-family:Inter,system-ui,sans-serif;margin-top:0}
+#llmFoot *{box-sizing:border-box}
+#llmFoot .llm-foot-in{max-width:1240px;margin:0 auto;padding:56px 32px 32px}
+#llmFoot h2{margin:0 0 12px;font:700 13px/1 'Barlow Condensed',sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#F08A3C}
+#llmFoot a{color:#EFE7D6!important;text-decoration:none!important;font-family:Inter,sans-serif!important}
+#llmFoot a:hover{color:#fff!important;text-decoration:underline!important}
+#llmFoot .llm-foot-plate:empty{display:none}
+#llmFoot .llm-foot-plate{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid #2C3A32}
+#llmFoot .llm-plate-t{font:400 40px/1 'Instrument Serif',Georgia,serif!important;color:#fff;margin:0}
+#llmFoot .llm-plate-p{margin:8px 0 0;color:#CFE3D6;font-size:16px;line-height:1.5}
+#llmFoot .llm-plate-form{display:flex;gap:10px;flex:1 1 360px;max-width:520px}
+#llmFoot .llm-plate-form input{flex:1;min-width:0;border:0;border-radius:12px;padding:15px 16px;font:400 16px/1 Inter,sans-serif!important}
+#llmFoot .llm-plate-form button{border:0;border-radius:12px;background:#E2711D;color:#1A1208;font:600 16px/1 Inter,sans-serif;padding:15px 22px;cursor:pointer}
+#llmFoot .llm-foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+#llmFoot .llm-foot-cols a{display:block;padding:6px 0;font-size:15px}
+#llmFoot .llm-foot-states{margin-top:36px;padding-top:28px;border-top:1px solid #2C3A32;font-size:14px;line-height:2}
+#llmFoot .llm-foot-states a{margin-right:14px;white-space:nowrap;color:#CFC6B4!important}
+#llmFoot .llm-fine{margin:32px 0 0;padding-top:20px;border-top:1px solid #2C3A32;font-size:13px;line-height:1.7;color:#A99E8B}
+#llmFoot .llm-fine b{font:400 18px/1 'Instrument Serif',serif!important;color:#fff}
+#llmFoot .llm-fine a{color:#CFC6B4!important}
+@media(max-width:760px){#llmFoot .llm-foot-in{padding:40px 16px 28px}#llmFoot .llm-foot-cols{grid-template-columns:1fr 1fr;gap:20px}#llmFoot .llm-plate-form{flex-direction:column}#llmFoot .llm-foot-cols a{padding:9px 0}}
+/* older pages: the new shell replaces the old header, address bar, beta bar, ticker and footer */
+body.llm-shelled .sitehead,body.llm-shelled .bottombar,body.llm-shelled .urlbar,body.llm-shelled .betabar,body.llm-shelled .ticker,body.llm-shelled footer.site,body.llm-shelled .feedbackbtn{display:none!important}
+body.llm-shelled #app::before{display:none!important}
+/* no vote numbers anywhere until real member voting opens */
+.tcard .score,.vbar b,.nomvote b,.toplist .score{display:none!important}
+.partnernote{display:block;margin-top:4px;font-size:12px;opacity:.85}
+@media(prefers-reduced-motion:reduce){#llmHead *{transition:none!important}}
+/* older pages pad the page body; let the shell run edge to edge */
+body.llm-shelled #llmHead,body.llm-shelled #llmFoot{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+html:has(body.llm-shelled){overflow-x:clip}

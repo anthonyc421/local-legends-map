@@ -36,25 +36,35 @@ a{color:#0B5C38}a:hover{color:#084529}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sponge Candy: a local legend of Buffalo-Niagara","description":"Western New York's crunchy, airy honeycomb candy, dipped in chocolate.","mainEntityOfPage":"https://locallegendsmap.com/ny/buffalo-niagara/sponge-candy/","about":{"@type":"Thing","name":"Sponge Candy"},"publisher":{"@type":"Organization","name":"The Local Legends Map","url":"https://locallegendsmap.com/","logo":{"@type":"ImageObject","url":"https://locallegendsmap.com/brand/logo-512.png"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"United States","item":"https://locallegendsmap.com/"},{"@type":"ListItem","position":2,"name":"New York","item":"https://locallegendsmap.com/ny/"},{"@type":"ListItem","position":3,"name":"Buffalo-Niagara","item":"https://locallegendsmap.com/ny/buffalo-niagara/"},{"@type":"ListItem","position":4,"name":"Sponge Candy","item":"https://locallegendsmap.com/ny/buffalo-niagara/sponge-candy/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Where locals get Sponge Candy","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Restaurant","name":"Platter's Chocolate Factory","address":{"@type":"PostalAddress","addressLocality":"North Tonawanda","addressRegion":"NY"}}},{"@type":"ListItem","position":2,"item":{"@type":"Restaurant","name":"Fowler's Chocolates","address":{"@type":"PostalAddress","addressLocality":"Buffalo","addressRegion":"NY"}}},{"@type":"ListItem","position":3,"item":{"@type":"Restaurant","name":"Parkside Candy","address":{"@type":"PostalAddress","addressLocality":"Buffalo","addressRegion":"NY"}}}]}</script>
+<link rel="stylesheet" href="/assets/css/llm-shell.css">
 </head>
 <body>
 <div style="font-family: Inter, sans-serif; color: #16211B; background: #F6F1E7; min-width: 0">
 
-<!-- Header -->
-<header style="border-bottom: 1px solid #E2D7C2; background: #F6F1E7">
-<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
-<a href="/" style="text-decoration: none; color: #16211B; display: flex; align-items: baseline; gap: 6px">
-<span style="font: italic 400 18px/1 'Instrument Serif', serif; color: #6B6253">The</span>
-<span style="font: 400 30px/1 'Instrument Serif', serif; letter-spacing: -0.01em">Local Legends Map</span>
-</a>
-<nav aria-label="Main" style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 15px; font-weight: 500">
-<a href="/#states" style="color: #16211B; text-decoration: none">States</a>
-<a href="/ny/cravings/" style="color: #16211B; text-decoration: none">Legends</a>
-<a href="/trails/" style="color: #16211B; text-decoration: none">Trails</a>
-<a href="/up-for-a-vote/" style="color: #16211B; text-decoration: none">Food Fights</a>
-<a href="/events/" style="color: #16211B; text-decoration: none">Events</a>
-<a href="#plate" data-soon="Free membership switches on with sign-in in phase 2. Leave your email below and we'll tell you first." style="background: #0B5C38; color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 999px; font-weight: 600">Join free</a>
+<header id="llmHead" class="llm-head">
+<div class="llm-head-in">
+<a class="llm-wordmark" href="/" aria-label="The Local Legends Map, home"><i>The</i> <b>Local Legends Map</b></a>
+<nav class="llm-nav" id="llmNav" aria-label="Main">
+<a href="/#states">States</a>
+<a href="/ny/cravings/">Legends</a>
+<a href="/trails/">Trails</a>
+<a href="/up-for-a-vote/">Food Fights</a>
+<a href="/events/">Events</a>
+<a class="llm-join" href="#llmFoot" data-soon="Free membership switches on with sign-in in phase 2. Leave your email in the Weekly Plate signup and we'll tell you first.">Join free</a>
 </nav>
+<button class="llm-iconbtn" type="button" data-open-search aria-controls="llmSearchPanel" aria-expanded="false" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button class="llm-iconbtn llm-menubtn" type="button" aria-controls="llmNav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div>
+<div class="llm-search" id="llmSearchPanel" hidden>
+<form class="llm-search-in" role="search" data-search-form>
+<div class="llm-tabs" role="group" aria-label="Search for">
+<button type="button" data-mode="place" aria-pressed="true">A place</button><button type="button" data-mode="craving" aria-pressed="false">A craving</button><button type="button" data-mode="whatson" aria-pressed="false">What's on</button>
+</div>
+<label class="llm-sr" for="llmQ">Search the Local Legends Map</label>
+<input id="llmQ" type="search" autocomplete="off" placeholder="A state, a town, a food or a festival">
+<button type="button" class="llm-close" data-close-search aria-label="Close search">Close</button>
+<ul class="llm-results" aria-live="polite"></ul>
+</form>
 </div>
 </header>
 
@@ -189,10 +199,17 @@ a{color:#0B5C38}a:hover{color:#084529}
 </form>
 </div>
 </section>
-<footer style="border-top: 1px solid #E2D7C2">
-<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #6B6253">
-<span><span style="font: 400 20px/1 'Instrument Serif', serif; color: #16211B">The Local Legends Map</span> · A Jaboop, Inc. project</span>
-<span><a href="/about/" style="color: inherit; text-decoration: none">About</a> · <a href="https://form.jotform.com/263068716224054" target="_blank" rel="noopener" style="color: inherit; text-decoration: none">Suggest a legend</a> · <a href="/sponsors/" style="color: inherit; text-decoration: none">Partner with us</a> · <a href="/how-we-make-money/" style="color: inherit; text-decoration: none">How we make money</a> · <a href="/privacy/" style="color: inherit; text-decoration: none">Privacy</a> · <a href="mailto:admin@jaboop.com" style="color: inherit; text-decoration: none">admin@jaboop.com</a></span>
+<footer id="llmFoot" class="llm-foot">
+<div class="llm-foot-in">
+<div class="llm-foot-plate"></div>
+<div class="llm-foot-cols">
+<div><h2>States</h2><a href="/ny/">New York</a><a href="/#states">All states</a><a href="/ny/capital-region/">Capital Region</a><a href="/ny/buffalo-niagara/">Buffalo-Niagara</a><a href="/ny/cravings/">New York foods</a></div>
+<div><h2>Trails</h2><a href="/trails/">All trails</a><a href="/trails/wings/buffalo-niagara/buffalo-wing-crawl/">The Buffalo Wing Crawl</a><a href="/trails/pizza/statewide/pizza-trail/">The Pizza Trail</a><a href="/trails/hotdogs/statewide/hot-dog-trail/">The Hot Dog Trail</a><a href="/guide/build-a-trail/">Trail guide</a></div>
+<div><h2>Plan</h2><a href="/plan/">Plan a trip</a><a href="/events/">Events calendar</a><a href="/features/hot-dogs-of-new-york/">Hot Dogs of New York</a><a href="/pizza/new-york/">Pizza styles of New York</a><a href="/up-for-a-vote/">Up for a vote</a></div>
+<div><h2>For businesses</h2><a href="/get-on-the-trail/">Get on the Trail</a><a href="/sponsors/">Businesses &amp; sponsors</a><a href="/organizers/">Organizer hub</a><a href="/trail-programs/">Trail programs</a><a href="https://form.jotform.com/263068716224054" target="_blank" rel="noopener">Suggest a legend</a></div>
+</div>
+<nav class="llm-foot-states" aria-label="All states"><h2>All states</h2><a href="/al/">Alabama</a> <a href="/ak/">Alaska</a> <a href="/az/">Arizona</a> <a href="/ar/">Arkansas</a> <a href="/ca/">California</a> <a href="/co/">Colorado</a> <a href="/ct/">Connecticut</a> <a href="/de/">Delaware</a> <a href="/fl/">Florida</a> <a href="/ga/">Georgia</a> <a href="/hi/">Hawaii</a> <a href="/id/">Idaho</a> <a href="/il/">Illinois</a> <a href="/in/">Indiana</a> <a href="/ia/">Iowa</a> <a href="/ks/">Kansas</a> <a href="/ky/">Kentucky</a> <a href="/la/">Louisiana</a> <a href="/me/">Maine</a> <a href="/md/">Maryland</a> <a href="/ma/">Massachusetts</a> <a href="/mi/">Michigan</a> <a href="/mn/">Minnesota</a> <a href="/ms/">Mississippi</a> <a href="/mo/">Missouri</a> <a href="/mt/">Montana</a> <a href="/ne/">Nebraska</a> <a href="/nv/">Nevada</a> <a href="/nh/">New Hampshire</a> <a href="/nj/">New Jersey</a> <a href="/nm/">New Mexico</a> <a href="/ny/">New York</a> <a href="/nc/">North Carolina</a> <a href="/nd/">North Dakota</a> <a href="/oh/">Ohio</a> <a href="/ok/">Oklahoma</a> <a href="/or/">Oregon</a> <a href="/pa/">Pennsylvania</a> <a href="/ri/">Rhode Island</a> <a href="/sc/">South Carolina</a> <a href="/sd/">South Dakota</a> <a href="/tn/">Tennessee</a> <a href="/tx/">Texas</a> <a href="/ut/">Utah</a> <a href="/vt/">Vermont</a> <a href="/va/">Virginia</a> <a href="/wa/">Washington</a> <a href="/wv/">West Virginia</a> <a href="/wi/">Wisconsin</a> <a href="/wy/">Wyoming</a></nav>
+<p class="llm-fine"><b>The Local Legends Map</b> · A Jaboop, Inc. project · <a href="/about/">About</a> · <a href="/how-we-make-money/">How we make money</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:admin@jaboop.com">admin@jaboop.com</a> · <a href="https://form.jotform.com/262875227348063" target="_blank" rel="noopener">Give feedback</a><br>© 2026 Jaboop, Inc. Featured and paid placements are always labeled. Money never changes our picks.</p>
 </div>
 </footer>
 </div>
