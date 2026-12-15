@@ -1,45 +1,56 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /desk/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /admin/
+Disallow: /desk/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin/
+Disallow: /desk/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /admin/
+Disallow: /desk/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin/
+Disallow: /desk/
 
 User-agent: Claude-User
 Allow: /
 Disallow: /admin/
+Disallow: /desk/
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /admin/
+Disallow: /desk/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin/
+Disallow: /desk/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin/
+Disallow: /desk/
 
 User-agent: CCBot
 Allow: /
 Disallow: /admin/
+Disallow: /desk/
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /admin/
+Disallow: /desk/
 
 Sitemap: https://locallegendsmap.com/sitemap.xml

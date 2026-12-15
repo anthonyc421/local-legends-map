@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Photo Desk · The Local Legends Map</title>
+<link rel="icon" href="/favicon-32.png?v=jaboop1" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16211B;--muted:#6B6253;--line:#E2D7C2;--paper:#F6F1E7;--card:#fff;--green:#0B5C38;--amber:#B7791F;--rust:#C9601A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 Inter,sans-serif}
+a{color:var(--green)}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 24px 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}
+.brand{font:400 22px/1 'Instrument Serif',serif;text-decoration:none;color:var(--ink)}.brand i{font-size:16px}
+.brand b{font-weight:400}.brand span{margin-left:10px;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.who{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.btn{min-height:44px;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--green);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.warn{background:#fff;color:#9B2C1F;border:1px solid #E7C2BB}
+.btn.small{min-height:36px;padding:7px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+h1{margin:24px 0 6px;font:400 clamp(40px,6vw,64px)/1 'Instrument Serif',serif;letter-spacing:-.02em}
+.sub{margin:0 0 22px;color:var(--muted);max-width:720px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.login{max-width:420px;margin:40px auto}
+.login label{display:block;margin:14px 0 6px;font-weight:600;font-size:14px}
+.login input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.err{margin:12px 0 0;color:#9B2C1F;font-size:14px}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}
+.count{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;text-align:left;min-height:44px}
+.count b{display:block;font:800 36px/1 'Barlow Condensed',sans-serif}
+.count span{font-size:13px;color:var(--muted)}
+.count.on{outline:2px solid var(--green)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;align-items:center}
+.filters select,.filters input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;max-width:100%}
+.filters input{flex:1 1 200px}
+.banner{margin:0 0 18px;padding:12px 16px;border-radius:12px;background:#FBF3E2;border:1px solid #EAD9B5;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:4/3;background:#EFE7D6;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;top:10px;left:10px;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:6px 9px;background:#fff;border:1px solid var(--line)}
+.chip.needed{color:#9B2C1F}.chip.in{color:var(--amber);border-color:#EAD9B5;background:#FBF3E2}.chip.live{color:#fff;background:var(--green);border-color:var(--green)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kind{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.label{font:400 23px/1.1 'Instrument Serif',serif}
+.meta{font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:#9B2C1F}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 24px));box-shadow:0 30px 80px rgba(22,33,27,.3)}
+dialog::backdrop{background:rgba(22,33,27,.45)}
+.dlg{padding:22px}
+.dlg h2{margin:0 0 4px;font:400 32px/1.1 'Instrument Serif',serif}
+.dlg label{display:block;margin:14px 0 6px;font-weight:600;font-size:14px}
+.dlg input[type=text],.dlg textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.dlg textarea{min-height:70px;resize:vertical}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer;color:var(--muted)}
+.drop.over{border-color:var(--green);background:#F1F7F3}
+.prev{margin-top:12px;border-radius:12px;max-height:260px;width:100%;object-fit:contain;background:#EFE7D6}
+.okline{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px}
+.okline input{width:22px;height:22px;margin-top:1px;flex:none}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:20;max-width:calc(100vw - 24px)}
+@media(max-width:600px){.wrap{padding:16px 14px 60px}.top{padding:12px 14px}.brand span,#whoName{display:none}.counts{grid-template-columns:repeat(3,1fr);gap:8px}.count{padding:10px}.count b{font-size:28px}.count span{font-size:12px;line-height:1.2;display:block}.thumb{aspect-ratio:16/9}.filters select{flex:1 1 45%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><i>The</i> <b>Local Legends Map</b><span>Photo Desk</span></a>
+  <div class="who" id="who" hidden><span id="whoName"></span><button class="btn ghost small" id="signOut" type="button">Sign out</button></div>
+</header>
+
+<main class="wrap">
+  <!-- sign in -->
+  <section id="loginView" hidden>
+    <div class="panel login">
+      <h1 style="margin-top:0;font-size:44px">Photo Desk</h1>
+      <p class="sub" style="margin:0">Staff only. Sign in with your Editor's Desk login.</p>
+      <form id="loginForm">
+        <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+        <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+        <button class="btn" style="width:100%;margin-top:18px" type="submit">Sign in</button>
+        <p class="err" id="loginErr" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- not staff -->
+  <section id="noRole" hidden>
+    <div class="panel login"><h1 style="margin-top:0;font-size:40px">Almost there</h1><p>This login isn't on the Editor's Desk yet. Ask Tony to add you.</p></div>
+  </section>
+
+  <!-- the desk -->
+  <section id="deskView" hidden>
+    <h1>Photo Desk</h1>
+    <p class="sub">Every place on the site that shows a photo. The site build keeps this list up to date, so new legends, regions and states appear here on their own. Icons and State legends are listed first.</p>
+    <div class="counts" id="counts"></div>
+    <div class="banner" id="publishNote">Approved photos are saved here and go on the site automatically once the auto-publish step is switched on.</div>
+    <div class="filters">
+      <select id="fState" aria-label="State"></select>
+      <select id="fRegion" aria-label="Region"></select>
+      <select id="fKind" aria-label="Type">
+        <option value="">All types</option><option value="top">Icons + State legends</option><option value="legend">All legends</option>
+        <option value="region">Region photos</option><option value="state">State photos</option><option value="trail">Trails</option>
+      </select>
+      <select id="fStatus" aria-label="Status">
+        <option value="todo">Needs photo + waiting for OK</option><option value="needed">Needs photo</option><option value="in">Waiting for OK</option><option value="live">Live</option><option value="">Everything</option>
+      </select>
+      <input id="fText" type="search" placeholder="Search a dish, trail or town" aria-label="Search">
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form class="dlg" id="upForm" method="dialog">
+    <h2 id="dlgTitle">Add a photo</h2>
+    <p class="meta" id="dlgSub" style="margin:0"></p>
+    <label>Photo</label>
+    <div class="drop" id="drop" tabindex="0" role="button">Drop a photo here, or tap to choose one<br><small>JPG, PNG or WebP. It's resized for the web before it uploads; your original stays with you.</small></div>
+    <input id="file" type="file" accept="image/*" hidden>
+    <img class="prev" id="prev" alt="" hidden>
+    <label for="alt">What's in the photo? <small style="font-weight:400;color:var(--muted)">(for screen readers and Google)</small></label>
+    <textarea id="alt" required></textarea>
+    <label for="credit">Credit</label>
+    <input id="credit" type="text" value="The Local Legends Map" required>
+    <div class="okline"><input id="ok" type="checkbox"><label for="ok" style="margin:0;font-weight:500">Anyone recognizable in this photo said it's OK to use, and we have the right to post it.</label></div>
+    <p class="err" id="upErr" hidden></p>
+    <div class="row"><button class="btn ghost" type="button" id="cancel">Cancel</button><button class="btn" type="submit" id="save">Save for approval</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  var SB_URL = 'https://ajpcezctsouujqdwykwa.supabase.co';
+  var SB_KEY = 'sb_publishable_xe8nBoa9GSgz2P5I8UuJBA_ggJHe6s3';
+  var BUCKET = 'photo-desk';
+  var sb = window.supabase.createClient(SB_URL, SB_KEY);
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var STATES = { ny: 'New York' };
+  var REGIONS = {}, ROWS = [], ROLE = null, THUMBS = {}, current = null, blob = null;
+  var KIND = function (r) { return r.kind === 'legend' ? (r.priority === 0 ? 'Icon' : r.priority === 1 ? 'State legend' : 'Local favorite') : r.kind === 'region' ? 'Region photo' : r.kind === 'state' ? 'State photo' : 'Trail'; };
+  var STATUS = { needed: 'Needs photo', in: 'Waiting for OK', live: 'Live' };
+
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 3500); }
+  function show(view) { ['loginView', 'noRole', 'deskView'].forEach(function (v) { $(v).hidden = v !== view; }); }
+
+  fetch('/desk/photos/regions.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { REGIONS = j || {}; }).catch(function () {});
+
+  async function start() {
+    var s = (await sb.auth.getSession()).data.session;
+    if (!s) { $('who').hidden = true; show('loginView'); return; }
+    $('who').hidden = false; $('whoName').textContent = s.user.email;
+    var me = await sb.rpc('photo_desk_me');
+    ROLE = me.data;
+    if (!ROLE || (ROLE !== 'owner' && ROLE !== 'helper')) { show('noRole'); return; }
+    $('whoName').textContent = s.user.email + (ROLE === 'owner' ? ' · Owner' : ' · Helper');
+    show('deskView');
+    await load();
+  }
+
+  async function load() {
+    var res = await sb.rpc('photo_desk_list', { p_state: null });
+    if (res.error) { toast(res.error.message); return; }
+    ROWS = res.data || [];
+    var states = Array.from(new Set(ROWS.map(function (r) { return r.state_code; })));
+    $('fState').innerHTML = '<option value="">All states</option>' + states.map(function (s) { return '<option value="' + s + '">' + esc(STATES[s] || s.toUpperCase()) + '</option>'; }).join('');
+    fillRegions(); render();
+  }
+  function fillRegions() {
+    var st = $('fState').value, keep = $('fRegion').value;
+    var ids = Array.from(new Set(ROWS.filter(function (r) { return !st || r.state_code === st; }).map(function (r) { return r.region_id; }).filter(Boolean)));
+    ids.sort(function (a, b) { return (REGIONS[a] || a).localeCompare(REGIONS[b] || b); });
+    $('fRegion').innerHTML = '<option value="">All regions</option><option value="_statewide">Statewide</option>' + ids.map(function (id) { return '<option value="' + id + '">' + esc(REGIONS[id] || id) + '</option>'; }).join('');
+    if (keep) $('fRegion').value = keep;
+  }
+
+  function filtered(ignoreStatus) {
+    var st = $('fState').value, rg = $('fRegion').value, k = $('fKind').value, s = $('fStatus').value, q = $('fText').value.trim().toLowerCase();
+    return ROWS.filter(function (r) {
+      if (st && r.state_code !== st) return false;
+      if (rg === '_statewide' ? r.region_id : (rg && r.region_id !== rg)) return false;
+      if (k === 'top' ? !(r.kind === 'legend' && r.priority <= 1) : (k && r.kind !== k)) return false;
+      if (!ignoreStatus) { if (s === 'todo' ? r.status === 'live' : (s && r.status !== s)) return false; }
+      if (q && (r.label + ' ' + (REGIONS[r.region_id] || '') + ' ' + r.page_path).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+
+  function render() {
+    var all = filtered(true);
+    var n = { needed: 0, in: 0, live: 0 }; all.forEach(function (r) { n[r.status]++; });
+    var s = $('fStatus').value;
+    $('counts').innerHTML = [['needed', 'Need a photo'], ['in', 'Waiting for your OK'], ['live', 'Live on the site']].map(function (c) {
+      return '<button type="button" class="count' + (s === c[0] ? ' on' : '') + '" data-status="' + c[0] + '"><b>' + n[c[0]] + '</b><span>' + c[1] + '</span></button>'; }).join('');
+    var rows = filtered(false);
+    if (!rows.length) { $('grid').innerHTML = '<div class="empty">Nothing here with these filters.</div>'; return; }
+    $('grid').innerHTML = rows.map(function (r) {
+      var acts = '';
+      if (r.status === 'needed') acts = '<button class="btn small" data-up="' + esc(r.slot_id) + '">Add photo</button>';
+      if (r.status === 'in') acts = ROLE === 'owner'
+        ? '<button class="btn small" data-ok="' + esc(r.slot_id) + '">Approve</button><button class="btn warn small" data-back="' + esc(r.slot_id) + '">Send back</button><button class="btn ghost small" data-up="' + esc(r.slot_id) + '">Swap photo</button>'
+        : '<span class="meta">Waiting for Tony</span>';
+      if (r.status === 'live' && ROLE === 'owner') acts = '<button class="btn ghost small" data-up="' + esc(r.slot_id) + '">Replace</button>';
+      var where = [REGIONS[r.region_id] || (r.region_id ? r.region_id : 'Statewide'), STATES[r.state_code] || r.state_code.toUpperCase()].join(' · ');
+      return '<article class="slot"><div class="thumb" data-thumb="' + esc(r.slot_id) + '">' + (r.photo_path ? '' : 'No photo yet') +
+        '<span class="chip ' + r.status + '">' + STATUS[r.status] + '</span></div><div class="body"><span class="kind">' + KIND(r) + '</span>' +
+        '<span class="label">' + esc(r.label) + '</span><span class="meta">' + esc(where) + ' · <a href="' + esc(r.page_path) + '" target="_blank" rel="noopener">View page ↗</a></span>' +
+        (r.credit && r.photo_path ? '<span class="meta">Photo: ' + esc(r.credit) + '</span>' : '') +
+        (r.note ? '<span class="note">Sent back: ' + esc(r.note) + '</span>' : '') + '<div class="acts">' + acts + '</div></div></article>';
+    }).join('');
+    rows.forEach(function (r) { if (r.photo_path) thumb(r); });
+  }
+
+  async function thumb(r) {
+    var el = document.querySelector('[data-thumb="' + CSS.escape(r.slot_id) + '"]'); if (!el) return;
+    var url = THUMBS[r.photo_path];
+    if (!url) {
+      if (r.photo_path.indexOf('site:') === 0) url = r.photo_path.slice(5);
+      else { var sg = await sb.storage.from(BUCKET).createSignedUrl(r.photo_path.slice(5), 3600); url = sg.data && sg.data.signedUrl; }
+      if (url) THUMBS[r.photo_path] = url;
+    }
+    if (url) el.insertAdjacentHTML('afterbegin', '<img src="' + esc(url) + '" alt="' + esc(r.alt || '') + '" loading="lazy">');
+  }
+
+  /* resize in the browser: longest side 1600px, WebP. Originals never leave the device. */
+  async function resize(file) {
+    var bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    var k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    var c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise(function (res) { c.toBlob(function (b) { res(b); }, 'image/webp', 0.82); });
+  }
+  async function pick(file) {
+    $('upErr').hidden = true;
+    if (!file || !/^image\//.test(file.type)) { $('upErr').textContent = 'That file is not a photo.'; $('upErr').hidden = false; return; }
+    try { blob = await resize(file); } catch (e) { $('upErr').textContent = "Couldn't read that photo. Try a JPG."; $('upErr').hidden = false; return; }
+    var p = $('prev'); p.src = URL.createObjectURL(blob); p.hidden = false;
+  }
+  function openUpload(id) {
+    current = ROWS.find(function (r) { return r.slot_id === id; }); if (!current) return;
+    blob = null; $('prev').hidden = true; $('upErr').hidden = true; $('ok').checked = false; $('file').value = '';
+    $('dlgTitle').textContent = current.status === 'live' ? 'Replace photo' : 'Add a photo';
+    $('dlgSub').textContent = KIND(current) + ' · ' + current.label + (current.status === 'live' ? ' · The old photo comes off the list until you approve the new one, so approve it right after.' : '');
+    $('alt').value = current.alt || ''; $('alt').placeholder = 'e.g. A plate of ' + current.label + ' at a local spot';
+    $('credit').value = current.credit || 'The Local Legends Map';
+    $('dlg').showModal();
+  }
+
+  $('drop').addEventListener('click', function () { $('file').click(); });
+  $('drop').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+  $('file').addEventListener('change', function () { pick(this.files[0]); });
+  ['dragenter', 'dragover'].forEach(function (t) { $('drop').addEventListener(t, function (e) { e.preventDefault(); this.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { $('drop').addEventListener(t, function (e) { e.preventDefault(); this.classList.remove('over'); }); });
+  $('drop').addEventListener('drop', function (e) { pick(e.dataTransfer.files[0]); });
+  $('cancel').addEventListener('click', function () { $('dlg').close(); });
+
+  $('upForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var err = function (m) { $('upErr').textContent = m; $('upErr').hidden = false; $('save').disabled = false; };
+    if (!blob) return err('Choose a photo first.');
+    if (!$('alt').value.trim()) return err('Add a short description of the photo.');
+    if (!$('credit').value.trim()) return err('Add a credit.');
+    if (!$('ok').checked) return err('Tick the box to confirm you have permission to post it.');
+    $('save').disabled = true; $('save').textContent = 'Uploading…';
+    var slug = current.slot_id.replace(/^[a-z]+:/, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase().slice(0, 80);
+    var path = current.state_code + '/' + slug + '-' + Date.now() + '.webp';
+    var up = await sb.storage.from(BUCKET).upload(path, blob, { contentType: 'image/webp', upsert: false });
+    if (up.error) { $('save').textContent = 'Save for approval'; return err('Upload failed: ' + up.error.message); }
+    var r = await sb.rpc('photo_desk_submit', { p_slot: current.slot_id, p_path: path, p_alt: $('alt').value, p_credit: $('credit').value, p_people_ok: true });
+    $('save').textContent = 'Save for approval'; $('save').disabled = false;
+    if (r.error) return err(r.error.message);
+    $('dlg').close(); toast(ROLE === 'owner' ? 'Saved. Approve it when you’re happy with it.' : 'Saved. Tony will review it.'); load();
+  });
+
+  $('grid').addEventListener('click', async function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.up) return openUpload(b.dataset.up);
+    if (b.dataset.ok) { b.disabled = true; var r = await sb.rpc('photo_desk_approve', { p_slot: b.dataset.ok }); if (r.error) { toast(r.error.message); b.disabled = false; return; } toast('Approved.'); load(); }
+    if (b.dataset.back) { var note = prompt('Why is it going back? (optional, the uploader will see this)') ; if (note === null) return;
+      var r2 = await sb.rpc('photo_desk_send_back', { p_slot: b.dataset.back, p_note: note }); if (r2.error) { toast(r2.error.message); return; } toast('Sent back.'); load(); }
+  });
+  $('counts').addEventListener('click', function (e) { var c = e.target.closest('[data-status]'); if (!c) return; $('fStatus').value = $('fStatus').value === c.dataset.status ? 'todo' : c.dataset.status; render(); });
+  $('fState').addEventListener('change', function () { fillRegions(); render(); });
+  ['fRegion', 'fKind', 'fStatus'].forEach(function (id) { $(id).addEventListener('change', render); });
+  $('fText').addEventListener('input', render);
+
+  $('loginForm').addEventListener('submit', async function (e) {
+    e.preventDefault(); $('loginErr').hidden = true;
+    var r = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+    if (r.error) { $('loginErr').textContent = r.error.message === 'Invalid login credentials' ? 'That email and password don’t match.' : r.error.message; $('loginErr').hidden = false; return; }
+    start();
+  });
+  $('signOut').addEventListener('click', async function () { await sb.auth.signOut(); start(); });
+  start();
+})();
+</script>
+</body>
+</html>

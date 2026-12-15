@@ -621,6 +621,7 @@ ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/<
       slots.push({ slot_id: 'trail:' + u, state_code: 'ny', region_id: regionOfPath(u), kind: 'trail', label: t.name, page_path: u, priority: 4 });
     }
     const ids = new Set(); for (const x of slots) { if (ids.has(x.slot_id)) throw new Error('Photo Desk: duplicate slot ' + x.slot_id); ids.add(x.slot_id); }
+    writeFile('desk/photos/regions.json', JSON.stringify(Object.fromEntries(homeData.regionPages.map(r => [r.id, r.name]))));
     fs.mkdirSync(path.join(ROOT, 'data/generated'), { recursive: true });
     fs.writeFileSync(path.join(ROOT, 'data/generated/photo-slots.json'), JSON.stringify({ note: 'Written by build.cjs. Every photo slot on the site; synced into desk.photo_slots. Do not edit by hand.', slots }, null, 1));
     const c = k => slots.filter(x => x.kind === k).length;
@@ -765,8 +766,8 @@ ${iconLinks.replace('#0B5C38', '#F6F1E7')}
 
   const aiBots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'CCBot', 'Applebot-Extended'];
   writeFile('robots.txt', [
-    'User-agent: *', 'Allow: /', 'Disallow: /admin/', '',
-    ...aiBots.flatMap(b => [`User-agent: ${b}`, CONFIG.allowAICrawlers ? 'Allow: /' : 'Disallow: /', 'Disallow: /admin/', '']),
+    'User-agent: *', 'Allow: /', 'Disallow: /admin/', 'Disallow: /desk/', '',
+    ...aiBots.flatMap(b => [`User-agent: ${b}`, CONFIG.allowAICrawlers ? 'Allow: /' : 'Disallow: /', 'Disallow: /admin/', 'Disallow: /desk/', '']),
     `Sitemap: ${SITE}/sitemap.xml`, '',
   ].join('\n'));
 
