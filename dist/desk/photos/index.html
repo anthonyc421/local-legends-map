@@ -146,7 +146,7 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     <label for="vCredit">Creator credit <small style="font-weight:400;color:var(--muted)">(their channel name)</small></label>
     <input id="vCredit" type="text" required>
     <label for="vTitle">Button text <small style="font-weight:400;color:var(--muted)">(optional)</small></label>
-    <input id="vTitle" type="text" placeholder="Watch how it's made">
+    <input id="vTitle" type="text" placeholder="Learn about this legend">
     <p class="meta" style="margin:12px 0 0">We embed the video; it stays on YouTube and the creator keeps the views. Only use videos whose owner allows embedding.</p>
     <p class="err" id="vErr" hidden></p>
     <div class="row"><button class="btn ghost" type="button" id="vCancel">Cancel</button><button class="btn" type="submit">Save for approval</button></div>
@@ -243,7 +243,7 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     var id = esc(r.slot_id), a = '';
     if (r.video_status === 'none') a = '<span class="meta">No video</span><button class="btn ghost small" data-vid="' + id + '">Add video</button>';
     else {
-      var link = '<a href="https://youtu.be/' + esc(r.video_id) + '" target="_blank" rel="noopener">' + esc(r.video_title || "Watch how it's made") + ' ↗</a>';
+      var link = '<a href="https://youtu.be/' + esc(r.video_id) + '" target="_blank" rel="noopener">' + esc(r.video_title || 'Learn about this legend') + ' ↗</a>';
       if (r.video_status === 'in') a = '<span class="meta"><b style="color:var(--amber)">Video waiting for OK:</b> ' + link + ' · ' + esc(r.video_credit) + '</span>' +
         (ROLE === 'owner' ? '<button class="btn small" data-vok="' + id + '">Approve video</button>' : '') + '<button class="btn warn small" data-vrm="' + id + '">Remove</button>';
       else a = '<span class="meta"><b style="color:var(--green)">Video live:</b> ' + link + ' · ' + esc(r.video_credit) + '</span>' + (ROLE === 'owner' ? '<button class="btn warn small" data-vrm="' + id + '">Take down</button>' : '');

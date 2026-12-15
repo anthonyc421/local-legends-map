@@ -500,7 +500,7 @@ ${body.trim()}
         name: L.name, titleStart, titleEnd, place,
         h1Size: Math.max(...title.split(/\s+/).map(w => w.length)) > 7 ? 'clamp(44px, 11vw, 104px)' : '104px', /* long single words would overflow a phone at 104px */ dek: o.dek || firstSent(L.story), question, answer,
         seoTitle: `${L.name} in ${regionName} · The Local Legends Map`, seoDesc: firstSent(L.story).slice(0, 158),
-        video: L.video ? { id: L.video.id, title: L.video.title || "Watch how it's made", credit: L.video.credit, thumb: L.video.thumb } : null,
+        video: L.video ? { id: L.video.id, title: L.video.title || 'Learn about this legend', credit: L.video.credit, thumb: L.video.thumb } : null,
         crumbs, heroPhoto: hero, noHeroPhoto: !hero, creditHidden: hero ? '' : ' hidden', credit: hero ? hero.credit : '',
         bornHere: !!o.bornHere, styleChip: L.style ? { href: p2(L.style.href), label: L.style.label + ' →' } : null,
         source: L.web ? { url: L.web.url, label: L.web.label } : null, facts,
