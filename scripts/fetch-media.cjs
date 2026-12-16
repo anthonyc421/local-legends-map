@@ -1,4 +1,4 @@
-/* Photo Desk -> site. Runs in GitHub Actions (see .github/workflows/publish-media.yml).
+/* Photo Desk -> site (the live site's photo and video publisher). Runs in GitHub Actions (see .github/workflows/publish-media.yml).
  * 1. Reads what the Photo Desk has approved (public.site_media_export: only things that are already public).
  * 2. Downloads approved photos, makes 960px and 480px WebP copies in static/assets/photos/desk/.
  * 3. Saves each approved video's still image locally, so visitors never load anything from YouTube until they press play.
