@@ -24,16 +24,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install image tools
-        run: npm install --no-save --no-audit --no-fund sharp@0.33
+      - name: Install image tools and the page renderer
+        # one install: a second "npm install --no-save" would remove the first one's packages
+        run: npm install --no-save --no-audit --no-fund sharp@0.33 playwright@1
       - name: Check the Photo Desk
         id: media
         run: node scripts/fetch-media.cjs
-      - name: Install the page renderer
+      - name: Install the browser for the page renderer
         if: steps.media.outputs.changed == 'true'
-        run: |
-          npm install --no-save --no-audit --no-fund playwright@1
-          npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium
       - name: Rebuild the site
         if: steps.media.outputs.changed == 'true'
         run: node build.cjs
