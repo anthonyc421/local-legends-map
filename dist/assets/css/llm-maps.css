@@ -51,7 +51,7 @@
 .llm-card { position: absolute; left: 20px; top: 20px; width: 300px; max-width: calc(100% - 40px); box-sizing: border-box; background: rgba(255,255,255,.97); border: 1px solid #E2D7C2; border-radius: 18px; padding: 12px 12px 18px; box-shadow: 0 14px 34px rgba(22,33,27,.16); font-family: Inter, sans-serif; color: #16211B; }
 .llm-card[hidden], .llm-zoomout[hidden] { display: none; }
 .llm-card-photo { width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; object-fit: cover; display: block; }
-.llm-card-photo--empty { display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font: 800 26px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; color: #fff; }
+.llm-card-photo--empty { display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font: 800 26px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; color: #16211B; background: color-mix(in srgb, var(--rc, #E9DFCB) 12%, #EFE7D6); border: 1px solid #E2D7C2; border-top: 6px solid var(--rc, #0B5C38); }
 .llm-card-credit { margin: 6px 4px 0; font-size: 11.5px; color: #6B6253; }
 .llm-card-body { padding: 12px 8px 0; }
 .llm-card-back { font: 600 14px/1 Inter, sans-serif; border: 0; background: #0B5C38; color: #fff; border-radius: 999px; padding: 11px 16px; cursor: pointer; }

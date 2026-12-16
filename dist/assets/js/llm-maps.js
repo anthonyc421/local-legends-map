@@ -184,7 +184,7 @@
       pinLayer.innerHTML = (r.pins || []).map(function (p, i) { return pinHTML(p, 0.5 + i * 0.12, z.scale); }).join('');
       var photo = r.photo
         ? '<img class="llm-card-photo" src="' + esc(r.photo) + '" alt="' + esc(r.dish + ' in the ' + r.name) + '">'
-        : '<div class="llm-card-photo llm-card-photo--empty" style="background:' + esc(r.color) + '">' + esc(r.dish) + '</div>';
+        : '<div class="llm-card-photo llm-card-photo--empty" style="--rc:' + esc(r.color) + '">' + esc(r.dish) + '</div>';
       card.innerHTML = photo +
         (r.photo && r.photoCredit ? '<p class="llm-card-credit">Photo: ' + esc(r.photoCredit) + '</p>' : '') +
         '<div class="llm-card-body"><button type="button" class="llm-card-back">← All of ' + esc(cfg.state) + '</button>' +

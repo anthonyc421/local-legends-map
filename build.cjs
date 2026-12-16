@@ -62,6 +62,7 @@ for (const sd of stateFiles) {
   const m = MEDIA['state:' + sd.abbr];
   if (m && m.photo && sd.card) sd.card.photo = { src: m.photo.src480 || m.photo.src, src2x: m.photo.src, alt: m.photo.alt, credit: 'Photo: ' + m.photo.credit };
 }
+const MAP_PHOTOS = {}; /* region id -> photo for the state map's region cards (filled by the region pages block) */
 const regionMedia = RD => { for (const [k, m] of Object.entries(MEDIA)) if (k.startsWith('region:ny:') && m.photo) (RD[k.slice(10)] = RD[k.slice(10)] || {}).photo = { src: m.photo.src, alt: m.photo.alt, credit: m.photo.credit }; return RD; };
 const testStateFiles = readJsonDir(path.join(__dirname, 'data/test'));
 const STATIC_STATES = new Set(stateFiles.map(x => `/${x.abbr}/`));
@@ -561,6 +562,10 @@ ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/<
       const favs = favL.map(x => ({ href: p2(x.L.href), name: x.L.name, blurb: firstSent(x.L.story), where: where(x) || 'Local favorite' }));
       /* hero photo: only the region's own photo (data/regions); otherwise a color block, so a legend photo never shows twice */
       let photo = rd.photo || null;
+      { /* state map card: the region photo, else the photo of its top legend that has one */
+        const pick = photo || [...pinnedL, ...favL].map(x => photoOf(x.L)).find(Boolean);
+        if (pick) MAP_PHOTOS[rp.id] = { src: /\/assets\/photos\/desk\/.+-960\.webp$/.test(pick.src) ? pick.src.replace(/-960\.webp$/, '-480.webp') : pick.src, credit: pick.credit || '' };
+      }
       const towns = rp.areas.flatMap(a => a.towns);
       const known4 = pinnedL.slice(0, 3).map(x => x.L.name);
       const knownFor = known4.length ? list(known4) : rp.dishLabel;
@@ -719,6 +724,12 @@ ${iconLinks.replace('#0B5C38', '#F6F1E7')}
     if (/\{\{[A-Z_]+\}\}/.test(home)) throw new Error('CO7 home: unfilled placeholder.');
     writeFile('index.html', home);
     fs.cpSync(path.join(ROOT, 'static'), DIST, { recursive: true });
+    { /* fill the state map's region-card photos from the Photo Desk and legend photos */
+      const f = path.join(DIST, 'assets/maps/ny/ny-map.json');
+      const m = JSON.parse(fs.readFileSync(f, 'utf8'));
+      for (const r of m.regions) { const ph = MAP_PHOTOS[r.id]; if (ph && !r.photo) { r.photo = ph.src; r.photoCredit = ph.credit; } }
+      fs.writeFileSync(f, JSON.stringify(m));
+    }
     /* hover cards on the national map: live states show a photo and top legends, the rest show "coming soon" */
     const cards = {};
     for (const [n, a, h] of homeData.states) {
