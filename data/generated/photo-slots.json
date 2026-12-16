@@ -54,7 +54,12 @@
    "kind": "legend",
    "label": "Buffalo-Style Pizza",
    "page_path": "/ny/buffalo-niagara/buffalo-style-pizza/",
-   "priority": 3
+   "priority": 3,
+   "status": "live",
+   "photo_path": "site:/assets/photos/desk/ny-buffalo-niagara-buffalo-style-pizza-1797369410695-960.webp",
+   "alt": "Thick Crust, cup and char pepperoni and a savory rich sauce",
+   "credit": "The Local Legends Map",
+   "people_ok": true
   },
   {
    "slot_id": "legend:/ny/buffalo-niagara/stinger-sub/",
@@ -235,7 +240,12 @@
    "kind": "legend",
    "label": "Upside-Down Pizza",
    "page_path": "/ny/mohawk-valley/utica/upside-down-pizza/",
-   "priority": 3
+   "priority": 3,
+   "status": "live",
+   "photo_path": "site:/assets/photos/desk/ny-mohawk-valley-utica-upside-down-pizza-1797369474516-960.webp",
+   "alt": "Sauce on the top",
+   "credit": "The Local Legends Map",
+   "people_ok": true
   },
   {
    "slot_id": "legend:/ny/southern-tier/binghamton/spiedies/",
@@ -366,7 +376,12 @@
    "kind": "legend",
    "label": "Mozzarella Sticks with Raspberry Sauce",
    "page_path": "/ny/capital-region/albany/mozzarella-sticks-with-raspberry-sauce/",
-   "priority": 3
+   "priority": 3,
+   "status": "live",
+   "photo_path": "site:/assets/photos/desk/ny-capital-region-albany-mozzarella-sticks-with-raspberry-sauce-1797369173268-960.webp",
+   "alt": "Mozzarella Sticks with sweet melba sauce",
+   "credit": "The Local Legends Map",
+   "people_ok": true
   },
   {
    "slot_id": "legend:/ny/capital-region/albany/lil-nippers/",

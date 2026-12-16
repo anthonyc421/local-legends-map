@@ -9,11 +9,27 @@
     "credit": "The Local Legends Map"
    }
   },
+  "legend:/ny/buffalo-niagara/buffalo-style-pizza/": {
+   "photo": {
+    "src": "/assets/photos/desk/ny-buffalo-niagara-buffalo-style-pizza-1797369410695-960.webp",
+    "src480": "/assets/photos/desk/ny-buffalo-niagara-buffalo-style-pizza-1797369410695-480.webp",
+    "alt": "Thick Crust, cup and char pepperoni and a savory rich sauce",
+    "credit": "The Local Legends Map"
+   }
+  },
   "legend:/ny/buffalo-niagara/buffalo-wings/": {
    "photo": {
     "src": "/assets/photos/desk/ny-buffalo-niagara-buffalo-wings-1797368523060-960.webp",
     "src480": "/assets/photos/desk/ny-buffalo-niagara-buffalo-wings-1797368523060-480.webp",
     "alt": "Medium Crispy Buffalo Style",
+    "credit": "The Local Legends Map"
+   }
+  },
+  "legend:/ny/capital-region/albany/mozzarella-sticks-with-raspberry-sauce/": {
+   "photo": {
+    "src": "/assets/photos/desk/ny-capital-region-albany-mozzarella-sticks-with-raspberry-sauce-1797369173268-960.webp",
+    "src480": "/assets/photos/desk/ny-capital-region-albany-mozzarella-sticks-with-raspberry-sauce-1797369173268-480.webp",
+    "alt": "Mozzarella Sticks with sweet melba sauce",
     "credit": "The Local Legends Map"
    }
   },
@@ -30,6 +46,14 @@
     "src": "/assets/photos/desk/ny-champlain-valley-michigans-1797368863882-960.webp",
     "src480": "/assets/photos/desk/ny-champlain-valley-michigans-1797368863882-480.webp",
     "alt": "Michigan's & Fries on the lake in Plattsburg",
+    "credit": "The Local Legends Map"
+   }
+  },
+  "legend:/ny/mohawk-valley/utica/upside-down-pizza/": {
+   "photo": {
+    "src": "/assets/photos/desk/ny-mohawk-valley-utica-upside-down-pizza-1797369474516-960.webp",
+    "src480": "/assets/photos/desk/ny-mohawk-valley-utica-upside-down-pizza-1797369474516-480.webp",
+    "alt": "Sauce on the top",
     "credit": "The Local Legends Map"
    }
   },
