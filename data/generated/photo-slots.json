@@ -8,7 +8,12 @@
    "kind": "legend",
    "label": "Buffalo Wings",
    "page_path": "/ny/buffalo-niagara/buffalo-wings/",
-   "priority": 0
+   "priority": 0,
+   "status": "live",
+   "photo_path": "site:/assets/photos/desk/ny-buffalo-niagara-buffalo-wings-1797368523060-960.webp",
+   "alt": "Medium Crispy Buffalo Style",
+   "credit": "The Local Legends Map",
+   "people_ok": true
   },
   {
    "slot_id": "legend:/ny/buffalo-niagara/beef-on-weck/",
@@ -17,7 +22,12 @@
    "kind": "legend",
    "label": "Beef on Weck",
    "page_path": "/ny/buffalo-niagara/beef-on-weck/",
-   "priority": 1
+   "priority": 1,
+   "status": "live",
+   "photo_path": "site:/assets/photos/desk/ny-buffalo-niagara-beef-on-weck-1797368754218-960.webp",
+   "alt": "From Charlie the butcher",
+   "credit": "The Local Legends Map",
+   "people_ok": true
   },
   {
    "slot_id": "legend:/ny/buffalo-niagara/sponge-candy/",
@@ -80,7 +90,12 @@
    "kind": "legend",
    "label": "Garbage Plate",
    "page_path": "/ny/rochester-genesee/garbage-plate/",
-   "priority": 1
+   "priority": 1,
+   "status": "live",
+   "photo_path": "site:/assets/photos/desk/ny-rochester-genesee-garbage-plate-1797370259153-960.webp",
+   "alt": "A little bit of everything on a garbage plate",
+   "credit": "The Local Legends Map",
+   "people_ok": true
   },
   {
    "slot_id": "legend:/ny/rochester-genesee/red-hots-and-white-hots/",
@@ -170,7 +185,12 @@
    "kind": "legend",
    "label": "Salt Potatoes",
    "page_path": "/ny/central-new-york/salt-potatoes/",
-   "priority": 1
+   "priority": 1,
+   "status": "live",
+   "photo_path": "site:/assets/photos/desk/ny-central-new-york-salt-potatoes-1797370598767-960.webp",
+   "alt": "Salt Potatoes",
+   "credit": "The Local Legends Map",
+   "people_ok": true
   },
   {
    "slot_id": "legend:/ny/central-new-york/ribbon-candy/",
@@ -305,7 +325,12 @@
    "kind": "legend",
    "label": "Michigans",
    "page_path": "/ny/champlain-valley/michigans/",
-   "priority": 1
+   "priority": 1,
+   "status": "live",
+   "photo_path": "site:/assets/photos/desk/ny-champlain-valley-michigans-1797368863882-960.webp",
+   "alt": "Michigan's & Fries on the lake in Plattsburg",
+   "credit": "The Local Legends Map",
+   "people_ok": true
   },
   {
    "slot_id": "legend:/ny/capital-region/saratoga-lake-george/saratoga-potato-chips/",
@@ -409,7 +434,12 @@
    "kind": "legend",
    "label": "Pizza",
    "page_path": "/ny/new-york-city/pizza/",
-   "priority": 0
+   "priority": 0,
+   "status": "live",
+   "photo_path": "site:/assets/photos/desk/ny-new-york-city-pizza-1797368679348-960.webp",
+   "alt": "NY Thun Crust Pizza",
+   "credit": "The Local Legends Map",
+   "people_ok": true
   },
   {
    "slot_id": "legend:/ny/new-york-city/bagels/",
@@ -418,7 +448,12 @@
    "kind": "legend",
    "label": "Bagels",
    "page_path": "/ny/new-york-city/bagels/",
-   "priority": 1
+   "priority": 1,
+   "status": "live",
+   "photo_path": "site:/assets/photos/desk/ny-new-york-city-bagels-1797369029319-960.webp",
+   "alt": "NY Style bagels",
+   "credit": "The Local Legends Map",
+   "people_ok": true
   },
   {
    "slot_id": "legend:/ny/new-york-city/brooklyn-egg-cream/",
