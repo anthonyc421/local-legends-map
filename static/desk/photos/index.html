@@ -172,6 +172,7 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     <div class="row"><button class="btn ghost" type="button" id="sCancel">Cancel</button><button class="btn" type="submit">Save for approval</button></div>
   </form>
 </dialog>
+<input id="coverFile" type="file" accept="image/*" hidden>
 <div class="toast" id="toast" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -278,6 +279,7 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     var rows = list.map(function (p) {
       var st = p.status === 'live' ? '<b style="color:var(--green)">Live</b>' : '<b style="color:var(--amber)">Waiting for OK</b>';
       var btns = (p.status === 'in' && ROLE === 'owner' ? '<button class="btn small" data-sok="' + p.id + '">Approve</button>' : '') +
+        '<button class="btn ghost small" data-scover="' + p.id + '">' + (p.cover_path ? 'Change cover' : 'Upload cover') + '</button>' +
         ((p.status === 'in' || ROLE === 'owner') ? '<button class="btn warn small" data-srm="' + p.id + '">' + (p.status === 'live' ? 'Take down' : 'Remove') + '</button>' : '');
       return '<div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;width:100%"><span class="meta">' + st + ' · ' + esc(PNAME[p.platform]) + ' · ' +
         '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.credit) + ' ↗</a></span>' + btns + '</div>';
@@ -318,7 +320,23 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     }
     return { error: 'We can embed Instagram, TikTok, Facebook and YouTube Shorts links.' };
   }
-  var sSlot = null, sParsed = null;
+  var sSlot = null, sParsed = null, coverFor = null;
+  /* a cover picture for a social post tile (shown before anyone taps). Resized in the browser. */
+  $('coverFile').addEventListener('change', async function () {
+    var f = this.files[0], id = coverFor; if (!f || !id) return;
+    if (!/^image\//.test(f.type)) { toast('That file is not a picture.'); return; }
+    var post = null; Object.keys(SOCIAL).some(function (k) { post = SOCIAL[k].find(function (p) { return p.id === id; }); return !!post; });
+    if (!post) return;
+    toast('Uploading cover…');
+    var blob; try { blob = await resize(f); } catch (e) { toast("Couldn't read that picture. Try a JPG."); return; }
+    var st = (post.slot_id.match(/^legend:\/([a-z]{2})\//) || [0, 'ny'])[1];
+    var path = st + '/cover-' + id + '-' + Date.now() + '.webp';
+    var up = await sb.storage.from(BUCKET).upload(path, blob, { contentType: 'image/webp', upsert: false });
+    if (up.error) { toast('Upload failed: ' + up.error.message); return; }
+    var r = await sb.rpc('photo_desk_social_set_cover', { p_id: id, p_path: path });
+    if (r.error) { toast(r.error.message); return; }
+    toast(post.status === 'live' ? 'Cover saved. The page updates in about 5 minutes.' : 'Cover saved. It shows once the post is approved.'); load();
+  });
   function openSocial(id) {
     sSlot = ROWS.find(function (r) { return r.slot_id === id; }); if (!sSlot) return;
     $('sSub').textContent = sSlot.label; $('sUrl').value = ''; $('sCredit').value = ''; $('sLink').value = ''; $('sDetect').textContent = ''; $('sErr').hidden = true; sParsed = null;
@@ -438,6 +456,7 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     if (b.dataset.up) return openUpload(b.dataset.up);
     if (b.dataset.vid) return openVideo(b.dataset.vid);
     if (b.dataset.sadd) return openSocial(b.dataset.sadd);
+    if (b.dataset.scover) { coverFor = +b.dataset.scover; $('coverFile').value = ''; return $('coverFile').click(); }
     if (b.dataset.sok) { b.disabled = true; var s1 = await sb.rpc('photo_desk_social_approve', { p_id: +b.dataset.sok }); if (s1.error) { toast(s1.error.message); b.disabled = false; return; } toast('Approved. It will be on the page in about 5 minutes.'); return load(); }
     if (b.dataset.srm) { if (!confirm('Remove this post from the legend?')) return; var s2 = await sb.rpc('photo_desk_social_remove', { p_id: +b.dataset.srm }); if (s2.error) { toast(s2.error.message); return; } toast('Removed.'); return load(); }
     if (b.dataset.vok) { b.disabled = true; var v1 = await sb.rpc('photo_desk_video_approve', { p_slot: b.dataset.vok }); if (v1.error) { toast(v1.error.message); b.disabled = false; return; } toast('Video approved.'); return load(); }

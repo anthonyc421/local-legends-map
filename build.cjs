@@ -506,7 +506,7 @@ ${body.trim()}
         h1Size: Math.max(...title.split(/\s+/).map(w => w.length)) > 7 ? 'clamp(44px, 11vw, 104px)' : '104px', /* long single words would overflow a phone at 104px */ dek: o.dek || firstSent(L.story), question, answer,
         seoTitle: `${L.name} in ${regionName} · The Local Legends Map`, seoDesc: firstSent(L.story).slice(0, 158),
         video: L.video ? { id: L.video.id, title: L.video.title || 'Learn about this legend', credit: L.video.credit, creditHtml: creditHtml(L.video.credit, L.video.creditLink), thumb: L.video.thumb } : null,
-        social: (L.social || []).length ? { posts: L.social.map(sp => ({ embed: `${sp.platform}|${sp.key}`, platformName: { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube Shorts' }[sp.platform], creditHtml: creditHtml(sp.credit, sp.creditLink), credit: sp.credit, thumb: sp.thumb || null, noThumb: !sp.thumb })) } : null,
+        social: (L.social || []).length ? { posts: L.social.map(sp => ({ embed: `${sp.platform}|${sp.key}`, platformName: { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube Shorts' }[sp.platform], creditHtml: creditHtml(sp.credit, sp.creditLink), credit: sp.credit, thumb: sp.thumb || (hero ? hero.src : null), tinted: !sp.thumb && !!hero, noThumb: !sp.thumb && !hero })) } : null,
         needsPlayer: !!(L.video || (L.social || []).length),
         crumbs, heroPhoto: hero, noHeroPhoto: !hero, creditHidden: hero ? '' : ' hidden', credit: hero ? hero.credit : '', creditHtml: hero ? hero.creditHtml : '',
         bornHere: !!o.bornHere, styleChip: L.style ? { href: p2(L.style.href), label: L.style.label + ' →' } : null,

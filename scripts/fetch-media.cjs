@@ -7,6 +7,23 @@
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
+const crypto = require('crypto');
+
+/* Where a post's preview picture lives. TikTok and YouTube give one openly; for Instagram and Facebook,
+   Meta's advice (since Nov 2025) is to read it from the post page's own metadata. May not always work. */
+const BOT_UA = 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)';
+async function previewUrl(p) {
+  if (p.platform === 'youtube') return `https://i.ytimg.com/vi/${p.embed_key}/hqdefault.jpg`;
+  if (p.platform === 'tiktok') {
+    const r = await fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(p.url));
+    if (!r.ok) return null; const j = await r.json(); return j.thumbnail_url || null;
+  }
+  const r = await fetch(p.url, { headers: { 'User-Agent': BOT_UA, 'Accept-Language': 'en-US' }, redirect: 'follow' });
+  if (!r.ok) return null;
+  const html = await r.text();
+  const m = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
+  return m ? m[1].replace(/&amp;/g, '&') : null;
+}
 
 const URL = 'https://ajpcezctsouujqdwykwa.supabase.co';
 /* The legacy anon key (public by design; same access as the publishable key). Photo storage needs it as a sign-in header. */
@@ -65,13 +82,24 @@ async function get(url, opts) {
   const posts = await (await get(`${URL}/rest/v1/rpc/site_social_export`, { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: '{}' })).json();
   for (const p of posts) {
     let thumb = null;
-    if (p.platform === 'youtube' && /^[A-Za-z0-9_-]{11}$/.test(p.embed_key)) {
-      const f = `yt-${p.embed_key}.webp`; keep.add(f);
-      if (!fs.existsSync(path.join(OUT_DIR, f))) {
-        try { const res = await fetch(`https://i.ytimg.com/vi/${p.embed_key}/hqdefault.jpg`); if (res.ok) await sharp(Buffer.from(await res.arrayBuffer())).resize({ width: 480 }).webp({ quality: 76 }).toFile(path.join(OUT_DIR, f)); } catch (e) {}
-      }
-      if (fs.existsSync(path.join(OUT_DIR, f))) thumb = `/assets/photos/desk/${f}`;
+    const tag = crypto.createHash('sha1').update(p.platform + '|' + p.embed_key + '|' + (p.cover_path || 'auto')).digest('hex').slice(0, 16);
+    const f = `soc-${tag}.webp`, out = path.join(OUT_DIR, f);
+    if (!fs.existsSync(out)) {
+      let buf = null;
+      try {
+        if (p.cover_path) {
+          /* 1. a cover uploaded in the Photo Desk */
+          const enc = p.cover_path.split('/').map(encodeURIComponent).join('/');
+          buf = Buffer.from(await (await get(`${URL}/storage/v1/object/authenticated/photo-desk/${enc}`, { headers: H })).arrayBuffer());
+        } else {
+          /* 2. the post's own preview picture */
+          const src = await previewUrl(p);
+          if (src) { const res = await fetch(src, { headers: { 'User-Agent': BOT_UA } }); if (res.ok) buf = Buffer.from(await res.arrayBuffer()); }
+        }
+        if (buf && buf.length > 2000) { await sharp(buf).rotate().resize({ width: 480, height: 746, fit: 'cover' }).webp({ quality: 76 }).toFile(out); console.log('Post picture:', p.slot_id, p.platform); }
+      } catch (e) { console.log('No post picture for', p.platform, p.embed_key, '-', e.message || e); }
     }
+    if (fs.existsSync(out)) { keep.add(f); thumb = `/assets/photos/desk/${f}`; }
     const it = items[p.slot_id] = items[p.slot_id] || {};
     (it.social = it.social || []).push({ platform: p.platform, key: p.embed_key, url: p.url, credit: p.credit, creditLink: p.credit_link || null, thumb });
   }
