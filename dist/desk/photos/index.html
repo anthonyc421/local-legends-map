@@ -103,13 +103,13 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     <h1>Photo Desk</h1>
     <p class="sub">Every place on the site that shows a photo. The site build keeps this list up to date, so new legends, regions and states appear here on their own. Icons and State legends are listed first.</p>
     <div class="counts" id="counts"></div>
-    <div class="banner" id="publishNote">When you approve a photo or video, the site picks it up and publishes it by itself, usually within 10 to 15 minutes. Refresh the page to check.</div>
+    <div class="banner" id="publishNote">When you approve a photo, video or post, the site publishes it by itself in about 5 minutes. Refresh the page to check.</div>
     <div class="filters">
       <select id="fState" aria-label="State"></select>
       <select id="fRegion" aria-label="Region"></select>
       <select id="fKind" aria-label="Type">
         <option value="">All types</option><option value="top">Icons + State legends</option><option value="legend">All legends</option>
-        <option value="video">Legends with a video</option><option value="region">Region photos</option><option value="state">State photos</option><option value="trail">Trails</option>
+        <option value="video">Legends with a video</option><option value="social">Legends with social posts</option><option value="region">Region photos</option><option value="state">State photos</option><option value="trail">Trails</option>
       </select>
       <select id="fStatus" aria-label="Status">
         <option value="todo">Needs photo + waiting for OK</option><option value="needed">Needs photo</option><option value="in">Waiting for OK</option><option value="live">Live</option><option value="">Everything</option>
@@ -132,6 +132,8 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     <textarea id="alt" required></textarea>
     <label for="credit">Credit</label>
     <input id="credit" type="text" value="The Local Legends Map" required>
+    <label for="creditLink">Link to the photographer's page <small style="font-weight:400;color:var(--muted)">(optional, e.g. their Instagram)</small></label>
+    <input id="creditLink" type="text" placeholder="https://www.instagram.com/..." autocomplete="off">
     <div class="okline"><input id="ok" type="checkbox"><label for="ok" style="margin:0;font-weight:500">Anyone recognizable in this photo said it's OK to use, and we have the right to post it.</label></div>
     <p class="err" id="upErr" hidden></p>
     <div class="row"><button class="btn ghost" type="button" id="cancel">Cancel</button><button class="btn" type="submit" id="save">Save for approval</button></div>
@@ -145,11 +147,29 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     <input id="vUrl" type="text" placeholder="https://youtu.be/..." autocomplete="off" required>
     <label for="vCredit">Creator credit <small style="font-weight:400;color:var(--muted)">(their channel name)</small></label>
     <input id="vCredit" type="text" required>
+    <label for="vLink">Link to their channel or profile <small style="font-weight:400;color:var(--muted)">(optional)</small></label>
+    <input id="vLink" type="text" placeholder="https://www.youtube.com/@..." autocomplete="off">
     <label for="vTitle">Button text <small style="font-weight:400;color:var(--muted)">(optional)</small></label>
     <input id="vTitle" type="text" placeholder="Learn about this legend">
     <p class="meta" style="margin:12px 0 0">We embed the video; it stays on YouTube and the creator keeps the views. Only use videos whose owner allows embedding.</p>
     <p class="err" id="vErr" hidden></p>
     <div class="row"><button class="btn ghost" type="button" id="vCancel">Cancel</button><button class="btn" type="submit">Save for approval</button></div>
+  </form>
+</dialog>
+<dialog id="sdlg">
+  <form class="dlg" id="sForm" method="dialog">
+    <h2>Add a social post</h2>
+    <p class="meta" id="sSub" style="margin:0"></p>
+    <label for="sUrl">Link to the post</label>
+    <input id="sUrl" type="text" placeholder="Instagram, TikTok, Facebook or YouTube Shorts link" autocomplete="off" required>
+    <p class="meta" id="sDetect" style="margin:6px 0 0"></p>
+    <label for="sCredit">Creator <small style="font-weight:400;color:var(--muted)">(their @handle or name)</small></label>
+    <input id="sCredit" type="text" placeholder="@syracusefoodie" required>
+    <label for="sLink">Link to their profile <small style="font-weight:400;color:var(--muted)">(optional; filled in for you when we can)</small></label>
+    <input id="sLink" type="text" placeholder="https://www.instagram.com/syracusefoodie/" autocomplete="off">
+    <p class="meta" style="margin:12px 0 0">The post is embedded with the platform's own player and stays on the creator's account. Up to 6 show on a legend page.</p>
+    <p class="err" id="sErr" hidden></p>
+    <div class="row"><button class="btn ghost" type="button" id="sCancel">Cancel</button><button class="btn" type="submit">Save for approval</button></div>
   </form>
 </dialog>
 <div class="toast" id="toast" hidden></div>
@@ -164,7 +184,7 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var STATES = { ny: 'New York' };
-  var REGIONS = {}, ROWS = [], ROLE = null, THUMBS = {}, current = null, blob = null;
+  var REGIONS = {}, ROWS = [], SOCIAL = {}, ROLE = null, THUMBS = {}, current = null, blob = null;
   var KIND = function (r) { return r.kind === 'legend' ? (r.priority === 0 ? 'Icon' : r.priority === 1 ? 'State legend' : 'Local favorite') : r.kind === 'region' ? 'Region photo' : r.kind === 'state' ? 'State photo' : 'Trail'; };
   var STATUS = { needed: 'Needs photo', in: 'Waiting for OK', live: 'Live' };
 
@@ -189,6 +209,7 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     var res = await sb.rpc('photo_desk_list', { p_state: null });
     if (res.error) { toast(res.error.message); return; }
     ROWS = res.data || [];
+    var sr = await sb.rpc('photo_desk_social_list'); SOCIAL = {}; (sr.data || []).forEach(function (p) { (SOCIAL[p.slot_id] = SOCIAL[p.slot_id] || []).push(p); });
     var states = Array.from(new Set(ROWS.map(function (r) { return r.state_code; })));
     $('fState').innerHTML = '<option value="">All states</option>' + states.map(function (s) { return '<option value="' + s + '">' + esc(STATES[s] || s.toUpperCase()) + '</option>'; }).join('');
     fillRegions(); render();
@@ -206,7 +227,7 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     return ROWS.filter(function (r) {
       if (st && r.state_code !== st) return false;
       if (rg === '_statewide' ? r.region_id : (rg && r.region_id !== rg)) return false;
-      if (k === 'top' ? !(r.kind === 'legend' && r.priority <= 1) : k === 'video' ? r.video_status === 'none' : (k && r.kind !== k)) return false;
+      if (k === 'top' ? !(r.kind === 'legend' && r.priority <= 1) : k === 'video' ? r.video_status === 'none' : k === 'social' ? !(SOCIAL[r.slot_id] || []).length : (k && r.kind !== k)) return false;
       if (!ignoreStatus) { if (s === 'todo' ? r.status === 'live' : (s && r.status !== s)) return false; }
       if (q && (r.label + ' ' + (REGIONS[r.region_id] || '') + ' ' + r.page_path).toLowerCase().indexOf(q) < 0) return false;
       return true;
@@ -232,8 +253,8 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
       return '<article class="slot"><div class="thumb" data-thumb="' + esc(r.slot_id) + '">' + (r.photo_path ? '' : 'No photo yet') +
         '<span class="chip ' + r.status + '">' + STATUS[r.status] + '</span></div><div class="body"><span class="kind">' + KIND(r) + '</span>' +
         '<span class="label">' + esc(r.label) + '</span><span class="meta">' + esc(where) + ' · <a href="' + esc(r.page_path) + '" target="_blank" rel="noopener">View page ↗</a></span>' +
-        (r.credit && r.photo_path ? '<span class="meta">Photo: ' + esc(r.credit) + '</span>' : '') +
-        (r.note ? '<span class="note">Sent back: ' + esc(r.note) + '</span>' : '') + '<div class="acts">' + acts + '</div>' + videoRow(r) + '</div></article>';
+        (r.credit && r.photo_path ? '<span class="meta">Photo: ' + (r.credit_link ? '<a href="' + esc(r.credit_link) + '" target="_blank" rel="noopener">' + esc(r.credit) + '</a>' : esc(r.credit)) + (r.status !== 'needed' ? ' · <a href="#" data-clink="photo" data-slot="' + esc(r.slot_id) + '">' + (r.credit_link ? 'edit link' : 'add creator link') + '</a>' : '') + '</span>' : '') +
+        (r.note ? '<span class="note">Sent back: ' + esc(r.note) + '</span>' : '') + '<div class="acts">' + acts + '</div>' + videoRow(r) + socialRow(r) + '</div></article>';
     }).join('');
     rows.forEach(function (r) { if (r.photo_path) thumb(r); });
   }
@@ -246,10 +267,87 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
       var link = '<a href="https://youtu.be/' + esc(r.video_id) + '" target="_blank" rel="noopener">' + esc(r.video_title || 'Learn about this legend') + ' ↗</a>';
       if (r.video_status === 'in') a = '<span class="meta"><b style="color:var(--amber)">Video waiting for OK:</b> ' + link + ' · ' + esc(r.video_credit) + '</span>' +
         (ROLE === 'owner' ? '<button class="btn small" data-vok="' + id + '">Approve video</button>' : '') + '<button class="btn warn small" data-vrm="' + id + '">Remove</button>';
-      else a = '<span class="meta"><b style="color:var(--green)">Video live:</b> ' + link + ' · ' + esc(r.video_credit) + '</span>' + (ROLE === 'owner' ? '<button class="btn warn small" data-vrm="' + id + '">Take down</button>' : '');
+      else a = '<span class="meta"><b style="color:var(--green)">Video live:</b> ' + link + ' · ' + esc(r.video_credit) + ' · <a href="#" data-clink="video" data-slot="' + id + '">' + (r.video_credit_link ? 'edit link' : 'add creator link') + '</a></span>' + (ROLE === 'owner' ? '<button class="btn warn small" data-vrm="' + id + '">Take down</button>' : '');
     }
     return '<div class="acts" style="border-top:1px solid var(--line);margin-top:10px;align-items:center">' + a + '</div>';
   }
+  var PNAME = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube Shorts' };
+  function socialRow(r) {
+    if (r.kind !== 'legend') return '';
+    var list = SOCIAL[r.slot_id] || [], live = list.filter(function (p) { return p.status === 'live'; }).length;
+    var rows = list.map(function (p) {
+      var st = p.status === 'live' ? '<b style="color:var(--green)">Live</b>' : '<b style="color:var(--amber)">Waiting for OK</b>';
+      var btns = (p.status === 'in' && ROLE === 'owner' ? '<button class="btn small" data-sok="' + p.id + '">Approve</button>' : '') +
+        ((p.status === 'in' || ROLE === 'owner') ? '<button class="btn warn small" data-srm="' + p.id + '">' + (p.status === 'live' ? 'Take down' : 'Remove') + '</button>' : '');
+      return '<div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;width:100%"><span class="meta">' + st + ' · ' + esc(PNAME[p.platform]) + ' · ' +
+        '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.credit) + ' ↗</a></span>' + btns + '</div>';
+    }).join('');
+    return '<div class="acts" style="border-top:1px solid var(--line);margin-top:10px;align-items:center"><span class="meta"><b>Social posts</b> · ' + live + ' of 6 showing</span>' +
+      (list.length < 12 ? '<button class="btn ghost small" data-sadd="' + esc(r.slot_id) + '">Add post</button>' : '') + rows + '</div>';
+  }
+  function cleanUrl(u) { try { var x = new URL(u); if (!/^https?:$/.test(x.protocol)) return null; x.protocol = 'https:'; x.hash = ''; return x; } catch (e) { return null; } }
+  /* turns a pasted link into { platform, key, url, profile } or { error } */
+  function parseSocial(raw) {
+    var u = cleanUrl(String(raw || '').trim()); if (!u) return { error: 'Paste the full link, starting with https://' };
+    var h = u.hostname.replace(/^(www|m|mobile)\./, ''), m;
+    if (/(^|\.)instagram\.com$/.test(h)) {
+      m = u.pathname.match(/^\/(?:[^/]+\/)?(p|reel|reels|tv)\/([A-Za-z0-9_-]{5,40})/);
+      if (!m) return { error: "That Instagram link isn't a post. Open the post and use Share → Copy link." };
+      var kind = m[1] === 'reels' ? 'reel' : m[1];
+      return { platform: 'instagram', key: kind + ':' + m[2], url: 'https://www.instagram.com/' + kind + '/' + m[2] + '/' };
+    }
+    if (h === 'vm.tiktok.com' || h === 'vt.tiktok.com' || (/tiktok\.com$/.test(h) && /^\/t\//.test(u.pathname)))
+      return { error: "That's a TikTok short link. Open it in your browser, then copy the full address (it has /video/ and a long number)." };
+    if (/(^|\.)tiktok\.com$/.test(h)) {
+      m = u.pathname.match(/^\/@([A-Za-z0-9._]+)\/(?:video|photo)\/(\d{8,25})/);
+      if (!m) return { error: "That TikTok link isn't a video. Open the video and copy its full address." };
+      return { platform: 'tiktok', key: m[2], url: 'https://www.tiktok.com/@' + m[1] + '/video/' + m[2], profile: 'https://www.tiktok.com/@' + m[1], handle: '@' + m[1] };
+    }
+    if (h === 'fb.watch') return { error: "That's a Facebook short link. Open it, then copy the full address from your browser." };
+    if (/(^|\.)facebook\.com$/.test(h)) {
+      var keep = { story_fbid: 1, id: 1, fbid: 1, v: 1 }, q = [];
+      u.searchParams.forEach(function (v, k) { if (keep[k]) q.push(k + '=' + encodeURIComponent(v)); });
+      var clean = 'https://www.facebook.com' + u.pathname.replace(/\/$/, '') + (q.length ? '?' + q.join('&') : '');
+      if (!/^[A-Za-z0-9_:./%?=&-]+$/.test(clean) || clean.length > 380) return { error: "That Facebook link has characters we can't use. Try the post's Share → Copy link." };
+      var isVideo = /\/videos?\/|\/reel\/|\/watch/.test(u.pathname);
+      return { platform: 'facebook', key: (isVideo ? 'video:' : 'post:') + clean, url: clean };
+    }
+    if (/(^|\.)youtube\.com$|^youtu\.be$/.test(h)) {
+      var id = ytId(u.href); if (!id) return { error: "That doesn't look like a YouTube link." };
+      return { platform: 'youtube', key: id, url: 'https://www.youtube.com/shorts/' + id };
+    }
+    return { error: 'We can embed Instagram, TikTok, Facebook and YouTube Shorts links.' };
+  }
+  var sSlot = null, sParsed = null;
+  function openSocial(id) {
+    sSlot = ROWS.find(function (r) { return r.slot_id === id; }); if (!sSlot) return;
+    $('sSub').textContent = sSlot.label; $('sUrl').value = ''; $('sCredit').value = ''; $('sLink').value = ''; $('sDetect').textContent = ''; $('sErr').hidden = true; sParsed = null;
+    $('sdlg').showModal();
+  }
+  $('sUrl').addEventListener('input', function () {
+    var p = parseSocial(this.value); sParsed = p.error ? null : p;
+    $('sDetect').textContent = this.value.trim() ? (p.error || ('✓ ' + PNAME[p.platform] + ' post found')) : '';
+    $('sDetect').style.color = p.error ? '#9B2C1F' : 'var(--green)';
+    if (sParsed && sParsed.handle && !$('sCredit').value) $('sCredit').value = sParsed.handle;
+    if (sParsed && sParsed.profile && !$('sLink').value) $('sLink').value = sParsed.profile;
+  });
+  $('sCredit').addEventListener('change', function () {
+    var v = this.value.trim();
+    if (!$('sLink').value && sParsed && sParsed.platform === 'instagram' && /^@[A-Za-z0-9._]{1,30}$/.test(v)) $('sLink').value = 'https://www.instagram.com/' + v.slice(1) + '/';
+  });
+  $('sCancel').addEventListener('click', function () { $('sdlg').close(); });
+  function goodLink(v) { v = String(v || '').trim(); if (!v) return ''; var u = cleanUrl(v); return u && /^https:\/\/[^\s"<>]+$/.test(u.href) ? u.href : null; }
+  $('sForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var err = function (m) { $('sErr').textContent = m; $('sErr').hidden = false; };
+    var p = parseSocial($('sUrl').value); if (p.error) return err(p.error);
+    if (!$('sCredit').value.trim()) return err("Add the creator's @handle or name.");
+    var link = goodLink($('sLink').value); if (link === null) return err("The profile link doesn't look right. It should start with https://");
+    var r = await sb.rpc('photo_desk_social_add', { p_slot: sSlot.slot_id, p_platform: p.platform, p_key: p.key, p_url: p.url, p_credit: $('sCredit').value, p_credit_link: link || '' });
+    if (r.error) return err(r.error.message);
+    $('sdlg').close(); toast(ROLE === 'owner' ? 'Saved. Approve it when you\u2019re ready.' : 'Saved. Tony will review it.'); load();
+  });
+
   function ytId(u) {
     u = String(u || '').trim();
     var m = u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/);
@@ -258,7 +356,7 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
   var vSlot = null;
   function openVideo(id) {
     vSlot = ROWS.find(function (r) { return r.slot_id === id; }); if (!vSlot) return;
-    $('vSub').textContent = vSlot.label; $('vUrl').value = ''; $('vCredit').value = ''; $('vTitle').value = ''; $('vErr').hidden = true;
+    $('vSub').textContent = vSlot.label; $('vUrl').value = ''; $('vCredit').value = ''; $('vTitle').value = ''; $('vLink').value = ''; $('vErr').hidden = true;
     $('vdlg').showModal();
   }
   $('vCancel').addEventListener('click', function () { $('vdlg').close(); });
@@ -269,6 +367,7 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     if (!$('vCredit').value.trim()) return err('Add the creator credit (their channel name).');
     var r = await sb.rpc('photo_desk_video_submit', { p_slot: vSlot.slot_id, p_video_id: id, p_title: $('vTitle').value, p_credit: $('vCredit').value });
     if (r.error) return err(r.error.message);
+    var vl = goodLink($('vLink').value); if (vl) await sb.rpc('photo_desk_set_credit_link', { p_slot: vSlot.slot_id, p_which: 'video', p_link: vl });
     $('vdlg').close(); toast(ROLE === 'owner' ? 'Saved. Approve it when you\u2019re ready.' : 'Saved. Tony will review it.'); load();
   });
 
@@ -303,7 +402,7 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     $('dlgTitle').textContent = current.status === 'live' ? 'Replace photo' : 'Add a photo';
     $('dlgSub').textContent = KIND(current) + ' · ' + current.label + (current.status === 'live' ? ' · The old photo comes off the list until you approve the new one, so approve it right after.' : '');
     $('alt').value = current.alt || ''; $('alt').placeholder = 'e.g. A plate of ' + current.label + ' at a local spot';
-    $('credit').value = current.credit || 'The Local Legends Map';
+    $('credit').value = current.credit || 'The Local Legends Map'; $('creditLink').value = current.credit_link || '';
     $('dlg').showModal();
   }
 
@@ -330,6 +429,7 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     var r = await sb.rpc('photo_desk_submit', { p_slot: current.slot_id, p_path: path, p_alt: $('alt').value, p_credit: $('credit').value, p_people_ok: true });
     $('save').textContent = 'Save for approval'; $('save').disabled = false;
     if (r.error) return err(r.error.message);
+    var cl = goodLink($('creditLink').value); if (cl) await sb.rpc('photo_desk_set_credit_link', { p_slot: current.slot_id, p_which: 'photo', p_link: cl });
     $('dlg').close(); toast(ROLE === 'owner' ? 'Saved. Approve it when you’re happy with it.' : 'Saved. Tony will review it.'); load();
   });
 
@@ -337,11 +437,23 @@ dialog::backdrop{background:rgba(22,33,27,.45)}
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.up) return openUpload(b.dataset.up);
     if (b.dataset.vid) return openVideo(b.dataset.vid);
+    if (b.dataset.sadd) return openSocial(b.dataset.sadd);
+    if (b.dataset.sok) { b.disabled = true; var s1 = await sb.rpc('photo_desk_social_approve', { p_id: +b.dataset.sok }); if (s1.error) { toast(s1.error.message); b.disabled = false; return; } toast('Approved. It will be on the page in about 5 minutes.'); return load(); }
+    if (b.dataset.srm) { if (!confirm('Remove this post from the legend?')) return; var s2 = await sb.rpc('photo_desk_social_remove', { p_id: +b.dataset.srm }); if (s2.error) { toast(s2.error.message); return; } toast('Removed.'); return load(); }
     if (b.dataset.vok) { b.disabled = true; var v1 = await sb.rpc('photo_desk_video_approve', { p_slot: b.dataset.vok }); if (v1.error) { toast(v1.error.message); b.disabled = false; return; } toast('Video approved.'); return load(); }
     if (b.dataset.vrm) { if (!confirm('Remove this video from the legend?')) return; var v2 = await sb.rpc('photo_desk_video_remove', { p_slot: b.dataset.vrm }); if (v2.error) { toast(v2.error.message); return; } toast('Video removed.'); return load(); }
     if (b.dataset.ok) { b.disabled = true; var r = await sb.rpc('photo_desk_approve', { p_slot: b.dataset.ok }); if (r.error) { toast(r.error.message); b.disabled = false; return; } toast('Approved.'); load(); }
     if (b.dataset.back) { var note = prompt('Why is it going back? (optional, the uploader will see this)') ; if (note === null) return;
       var r2 = await sb.rpc('photo_desk_send_back', { p_slot: b.dataset.back, p_note: note }); if (r2.error) { toast(r2.error.message); return; } toast('Sent back.'); load(); }
+  });
+  $('grid').addEventListener('click', async function (e) {
+    var a = e.target.closest('[data-clink]'); if (!a) return; e.preventDefault();
+    var r = ROWS.find(function (x) { return x.slot_id === a.dataset.slot; }); if (!r) return;
+    var cur = a.dataset.clink === 'photo' ? r.credit_link : r.video_credit_link;
+    var v = prompt('Link to the creator’s page (Instagram, TikTok, YouTube, website). Leave empty to remove.', cur || ''); if (v === null) return;
+    var link = goodLink(v); if (link === null) { toast('That link should start with https://'); return; }
+    var res = await sb.rpc('photo_desk_set_credit_link', { p_slot: r.slot_id, p_which: a.dataset.clink, p_link: link || '' });
+    if (res.error) { toast(res.error.message); return; } toast('Saved.'); load();
   });
   $('counts').addEventListener('click', function (e) { var c = e.target.closest('[data-status]'); if (!c) return; $('fStatus').value = $('fStatus').value === c.dataset.status ? 'todo' : c.dataset.status; render(); });
   $('fState').addEventListener('change', function () { fillRegions(); render(); });

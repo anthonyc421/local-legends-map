@@ -44,7 +44,7 @@ async function get(url, opts) {
         await sharp(buf).rotate().resize({ width: 480, withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(OUT_DIR, f480));
         console.log('Photo:', r.slot_id);
       }
-      it.photo = { src: `/assets/photos/desk/${f960}`, src480: `/assets/photos/desk/${f480}`, alt: r.photo_alt, credit: r.photo_credit };
+      it.photo = { src: `/assets/photos/desk/${f960}`, src480: `/assets/photos/desk/${f480}`, alt: r.photo_alt, credit: r.photo_credit, creditLink: r.photo_credit_link || null };
     }
     if (r.video_id) {
       const f = `yt-${r.video_id}.webp`; keep.add(f);
@@ -55,10 +55,25 @@ async function get(url, opts) {
         }
         if (buf) { await sharp(buf).resize({ width: 960, withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(OUT_DIR, f)); console.log('Video still:', r.slot_id); }
       }
-      it.video = { id: r.video_id, title: r.video_title || null, credit: r.video_credit,
+      it.video = { id: r.video_id, title: r.video_title || null, credit: r.video_credit, creditLink: r.video_credit_link || null,
         thumb: fs.existsSync(path.join(OUT_DIR, f)) ? `/assets/photos/desk/${f}` : '/og/default.jpg' };
     }
     if (it.photo || it.video) items[r.slot_id] = it;
+  }
+
+  /* approved social posts (Instagram, TikTok, Facebook, YouTube Shorts): embedded, never copied */
+  const posts = await (await get(`${URL}/rest/v1/rpc/site_social_export`, { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: '{}' })).json();
+  for (const p of posts) {
+    let thumb = null;
+    if (p.platform === 'youtube' && /^[A-Za-z0-9_-]{11}$/.test(p.embed_key)) {
+      const f = `yt-${p.embed_key}.webp`; keep.add(f);
+      if (!fs.existsSync(path.join(OUT_DIR, f))) {
+        try { const res = await fetch(`https://i.ytimg.com/vi/${p.embed_key}/hqdefault.jpg`); if (res.ok) await sharp(Buffer.from(await res.arrayBuffer())).resize({ width: 480 }).webp({ quality: 76 }).toFile(path.join(OUT_DIR, f)); } catch (e) {}
+      }
+      if (fs.existsSync(path.join(OUT_DIR, f))) thumb = `/assets/photos/desk/${f}`;
+    }
+    const it = items[p.slot_id] = items[p.slot_id] || {};
+    (it.social = it.social || []).push({ platform: p.platform, key: p.embed_key, url: p.url, credit: p.credit, creditLink: p.credit_link || null, thumb });
   }
 
   /* tidy: remove files for photos that were replaced or taken down */

@@ -62,6 +62,9 @@ for (const sd of stateFiles) {
   const m = MEDIA['state:' + sd.abbr];
   if (m && m.photo && sd.card) sd.card.photo = { src: m.photo.src480 || m.photo.src, src2x: m.photo.src, alt: m.photo.alt, credit: 'Photo: ' + m.photo.credit };
 }
+/* a credit, linked to the creator's page when the Photo Desk has a link for them */
+const creditHtml = (name, link) => { const e = String(name == null ? '' : name).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return link && /^https:\/\/[^\s"<>]+$/.test(link) ? `<a href="${link.replace(/&/g, '&amp;')}" target="_blank" rel="nofollow noopener" style="color: inherit">${e}</a>` : e; };
 const MAP_PHOTOS = {}; /* region id -> photo for the state map's region cards (filled by the region pages block) */
 const regionMedia = RD => { for (const [k, m] of Object.entries(MEDIA)) if (k.startsWith('region:ny:') && m.photo) (RD[k.slice(10)] = RD[k.slice(10)] || {}).photo = { src: m.photo.src, alt: m.photo.alt, credit: m.photo.credit }; return RD; };
 const testStateFiles = readJsonDir(path.join(__dirname, 'data/test'));
@@ -355,7 +358,8 @@ function serve(dir) {
   /* Photo Desk media onto legends: an approved photo becomes the hero; an approved video adds the Watch button */
   for (const L of homeData.legends) {
     const m = MEDIA['legend:' + (H2P[L.href] || L.href)]; if (!m) continue;
-    if (m.photo) { const key = 'media:' + L.href; photoUrls[key] = m.photo.src; L.photos = [{ file: key, alt: m.photo.alt, by: m.photo.credit }, ...(L.photos || [])]; }
+    if (m.photo) { const key = 'media:' + L.href; photoUrls[key] = m.photo.src; L.photos = [{ file: key, alt: m.photo.alt, by: m.photo.credit, byLink: m.photo.creditLink || null }, ...(L.photos || [])]; }
+    if (m.social && m.social.length) L.social = m.social.slice(0, 6);
     if (m.video) L.video = m.video;
   }
 
@@ -475,7 +479,7 @@ ${body.trim()}
       if (!facts.some(f => f.label === 'Best time') && L.season) facts.push({ label: 'Best time', valueHtml: esc(L.season) });
       if (L.events.length) facts.push({ label: 'Celebrated at', valueHtml: L.events.slice(0, 2).map(e => `<a href="${p2(e.href)}" style="color: inherit">${esc(e.name)}</a>`).join(', ') });
       facts.push({ label: 'Region', valueHtml: L.region ? `<a href="${p2(L.region.href)}" style="color: inherit; text-decoration: none">${esc(regionName)}</a>` : esc(regionName) });
-      const photos = L.photos.map(ph => ({ src: photoUrls[ph.file], alt: ph.alt, credit: ph.by })).filter(x => x.src);
+      const photos = L.photos.map(ph => ({ src: photoUrls[ph.file], alt: ph.alt, credit: ph.by, creditHtml: creditHtml(ph.by, ph.byLink) })).filter(x => x.src);
       const hero = photos[0] || null;
       const album = photos.slice(1, 7);
       const spots = L.spots.map((sp, k) => ({ n: k + 1, name: sp.name, maps: sp.maps, noMaps: !sp.maps, isOriginal: o.originalSpot === sp.name,
@@ -501,8 +505,10 @@ ${body.trim()}
         name: L.name, titleStart, titleEnd, place,
         h1Size: Math.max(...title.split(/\s+/).map(w => w.length)) > 7 ? 'clamp(44px, 11vw, 104px)' : '104px', /* long single words would overflow a phone at 104px */ dek: o.dek || firstSent(L.story), question, answer,
         seoTitle: `${L.name} in ${regionName} · The Local Legends Map`, seoDesc: firstSent(L.story).slice(0, 158),
-        video: L.video ? { id: L.video.id, title: L.video.title || 'Learn about this legend', credit: L.video.credit, thumb: L.video.thumb } : null,
-        crumbs, heroPhoto: hero, noHeroPhoto: !hero, creditHidden: hero ? '' : ' hidden', credit: hero ? hero.credit : '',
+        video: L.video ? { id: L.video.id, title: L.video.title || 'Learn about this legend', credit: L.video.credit, creditHtml: creditHtml(L.video.credit, L.video.creditLink), thumb: L.video.thumb } : null,
+        social: (L.social || []).length ? { posts: L.social.map(sp => ({ embed: `${sp.platform}|${sp.key}`, platformName: { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube Shorts' }[sp.platform], creditHtml: creditHtml(sp.credit, sp.creditLink), credit: sp.credit, thumb: sp.thumb || null, noThumb: !sp.thumb })) } : null,
+        needsPlayer: !!(L.video || (L.social || []).length),
+        crumbs, heroPhoto: hero, noHeroPhoto: !hero, creditHidden: hero ? '' : ' hidden', credit: hero ? hero.credit : '', creditHtml: hero ? hero.creditHtml : '',
         bornHere: !!o.bornHere, styleChip: L.style ? { href: p2(L.style.href), label: L.style.label + ' →' } : null,
         source: L.web ? { url: L.web.url, label: L.web.label } : null, facts,
         order: o.order ? { steps: o.order.map(([head, text], k) => ({ n: k + 1, head, text })) } : null,

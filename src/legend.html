@@ -32,7 +32,7 @@ a{color:#0B5C38}a:hover{color:#084529}
 <div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 32px; align-items: stretch">
 <div style="flex: 6 1 480px; min-width: 0">
 {{#heroPhoto}}<img src="{{src}}" alt="{{alt}}" style="display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 24px; background: #E9DFCB">{{/heroPhoto}}{{#noHeroPhoto}}<div data-photo-slot class="llm-photo" style="width: 100%; aspect-ratio: 5 / 4; background: #E9DFCB; border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #6B6253">Photo wanted</div>{{/noHeroPhoto}}
-<p{{creditHidden}} data-needs="photoCredit" style="margin: 10px 0 0; font-size: 13px; color: #6B6253">Photo: {{credit}}</p>
+<p{{creditHidden}} data-needs="photoCredit" style="margin: 10px 0 0; font-size: 13px; color: #6B6253">Photo: {{{creditHtml}}}</p>
 </div>
 <div style="flex: 5 1 380px; min-width: 0; display: flex; flex-direction: column; justify-content: center">
 <p style="margin: 0 0 16px; font: 700 13px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; color: #0B5C38">Local legend · {{place}}</p>
@@ -73,8 +73,25 @@ a{color:#0B5C38}a:hover{color:#084529}
 <img src="{{thumb}}" alt="" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; opacity: .9">
 <span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(246, 241, 231, .95); display: flex; align-items: center; justify-content: center; font-size: 30px; color: #0B5C38; padding-left: 6px; box-sizing: border-box">&#9654;&#xFE0E;</span>
 </button>
-<p style="margin: 12px 0 0; font-size: 13px; color: #6B6253">Video: {{credit}} on YouTube. YouTube loads only when you press play.</p>
+<p style="margin: 12px 0 0; font-size: 13px; color: #6B6253">Video: {{{creditHtml}}} on YouTube. YouTube loads only when you press play.</p>
 </section>{{/video}}
+
+<!-- Seen on social (approved posts from the Photo Desk; embedded, loads only when tapped) -->
+{{#social}}<section id="social" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 0">
+<h2 style="margin: 0 0 8px; font: 400 clamp(40px, 5.4vw, 56px)/1 'Instrument Serif', serif; letter-spacing: -0.02em">Seen on <em>social</em></h2>
+<p style="margin: 0 0 24px; font-size: 15px; color: #6B6253">Posts from people who went and ate it. Tap one to open it here.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px">
+{{#posts}}<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<button type="button" data-embed="{{embed}}" aria-label="Open {{platformName}} post by {{credit}}" style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 9 / 14; width: 100%; padding: 16px; border: 1px solid #E2D7C2; border-radius: 18px; overflow: hidden; cursor: pointer; text-align: left; background: color-mix(in srgb, #0B5C38 8%, #EFE7D6); color: #16211B">
+{{#thumb}}<img src="{{thumb}}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">{{/thumb}}
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 42%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(246, 241, 231, .95); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #0B5C38; padding-left: 4px; box-sizing: border-box">&#9654;&#xFE0E;</span>
+<span style="position: relative; align-self: flex-start; font: 700 12px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; background: #fff; border-radius: 999px; padding: 6px 9px">{{platformName}}</span>
+</button>
+<span style="font-size: 13px; color: #6B6253; overflow-wrap: anywhere">{{{creditHtml}}}</span>
+</div>{{/posts}}
+</div>
+<p style="margin: 14px 0 0; font-size: 12px; color: #6B6253">Posts belong to their creators and open from their platforms. Nothing loads until you tap.</p>
+</section>{{/social}}
 
 <!-- Anatomy -->
 {{#order}}<section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 0">
@@ -188,6 +205,6 @@ a{color:#0B5C38}a:hover{color:#084529}
 <!--LLM:FOOTER-->
 </div>
 <script src="/assets/js/llm-home.js" defer></script>
-{{#video}}<script src="/assets/js/llm-video.js" defer></script>{{/video}}
+{{#needsPlayer}}<script src="/assets/js/llm-video.js" defer></script>{{/needsPlayer}}
 </body>
 </html>
