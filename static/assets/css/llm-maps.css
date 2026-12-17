@@ -78,3 +78,37 @@ a.llm-zoomout:hover { color: #fff; }
   .llm-smap--region .llm-town { display: none; }
   .llm-smap--region .llm-lbl b { margin-right: 0; }
 }
+
+/* ---------- Dec 17: national map uses glowing food dots (labels on hover/focus) ---------- */
+.llm-usmap .llm-mk, .llm-usmap .llm-pin-inner::after { display: none; }
+.llm-usmap .llm-pin::before {
+  content: ""; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%;
+  background: #E2711D; border: 2px solid #fff; z-index: 2;
+  box-shadow: 0 0 0 5px rgba(226, 113, 29, .22), 0 2px 6px rgba(40, 25, 10, .35);
+  animation: llmDot 2.8s ease-in-out infinite;
+  transition: transform .2s cubic-bezier(.3, 1.5, .5, 1);
+}
+.llm-usmap a.llm-pin::after { content: ""; position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border-radius: 50%; z-index: 1; } /* tap area */
+.llm-usmap .llm-pin::before, .llm-usmap .llm-pin::after { pointer-events: auto; } /* the pins layer ignores the mouse; the dot and its tap area do not */
+.llm-usmap .llm-pin:hover::before, .llm-usmap .llm-pin:focus-visible::before { transform: scale(1.35); }
+.llm-usmap .llm-lbl { display: none; left: 14px; top: -14px; z-index: 3; animation: none; }
+.llm-usmap .llm-pin--l .llm-lbl { left: auto; right: 14px; }
+.llm-usmap .llm-pin--u .llm-lbl { left: 0; top: -44px; transform: translateX(-50%); }
+.llm-usmap .llm-pin:hover .llm-lbl, .llm-usmap .llm-pin:focus-visible .llm-lbl { display: block; }
+.llm-usmap .llm-pin:hover, .llm-usmap .llm-pin:focus-visible { z-index: 10; }
+@keyframes llmDot { 0%, 100% { box-shadow: 0 0 0 5px rgba(226, 113, 29, .22), 0 2px 6px rgba(40, 25, 10, .35) } 50% { box-shadow: 0 0 0 9px rgba(226, 113, 29, .12), 0 2px 6px rgba(40, 25, 10, .35) } }
+@media (max-width: 760px) {
+  .llm-usmap .llm-pin::before { left: -5px; top: -5px; width: 10px; height: 10px; border-width: 1.5px; box-shadow: 0 0 0 3px rgba(226, 113, 29, .22); animation: none; }
+  .llm-usmap a.llm-pin::after { left: -16px; top: -16px; width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .llm-usmap .llm-pin::before { animation: none; transition: none; } }
+
+/* ---------- Dec 17: state and region maps keep food pins, smaller on phones ---------- */
+@media (max-width: 760px) {
+  .llm-smap .llm-mk { scale: .62; }
+  .llm-smap .llm-pin-inner::after { scale: .62; }
+  .llm-smap .llm-lbl { left: 12px; top: -26px; font-size: 11px; padding: 4px 8px; }
+  .llm-smap .llm-lbl b { font-size: 11px; }
+  .llm-smap .llm-pin--l .llm-lbl { left: auto; right: 12px; }
+  .llm-smap .llm-pin--u .llm-lbl { left: 0; top: -50px; }
+}
