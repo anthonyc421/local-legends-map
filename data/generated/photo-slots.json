@@ -154,7 +154,12 @@
    "kind": "legend",
    "label": "Naples Grape Pie",
    "page_path": "/ny/finger-lakes/naples-grape-pie/",
-   "priority": 1
+   "priority": 1,
+   "status": "live",
+   "photo_path": "site:/assets/photos/desk/ny-finger-lakes-naples-grape-pie-1797470469060-960.webp",
+   "alt": "Slice of Grape Pie",
+   "credit": "The Local Legends Map",
+   "people_ok": true
   },
   {
    "slot_id": "legend:/ny/chautauqua-allegheny/cheese-curds/",

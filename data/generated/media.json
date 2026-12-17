@@ -55,6 +55,25 @@
     "creditLink": null
    }
   },
+  "legend:/ny/finger-lakes/naples-grape-pie/": {
+   "photo": {
+    "src": "/assets/photos/desk/ny-finger-lakes-naples-grape-pie-1797470469060-960.webp",
+    "src480": "/assets/photos/desk/ny-finger-lakes-naples-grape-pie-1797470469060-480.webp",
+    "alt": "Slice of Grape Pie",
+    "credit": "The Local Legends Map",
+    "creditLink": "https://www.instagram.com/reels/C0DKXwZRzPx/"
+   },
+   "social": [
+    {
+     "platform": "instagram",
+     "key": "reel:C0DKXwZRzPx",
+     "url": "https://www.instagram.com/reel/C0DKXwZRzPx/",
+     "credit": "@actuallytasty",
+     "creditLink": "https://www.instagram.com/actuallytasty/",
+     "thumb": null
+    }
+   ]
+  },
   "legend:/ny/mohawk-valley/utica/upside-down-pizza/": {
    "photo": {
     "src": "/assets/photos/desk/ny-mohawk-valley-utica-upside-down-pizza-1797369474516-960.webp",
@@ -90,18 +109,6 @@
     "credit": "The Local Legends Map",
     "creditLink": null
    }
-  },
-  "legend:/ny/finger-lakes/naples-grape-pie/": {
-   "social": [
-    {
-     "platform": "instagram",
-     "key": "reel:C0DKXwZRzPx",
-     "url": "https://www.instagram.com/reel/C0DKXwZRzPx/",
-     "credit": "@actuallytasty",
-     "creditLink": "https://www.instagram.com/actuallytasty/",
-     "thumb": null
-    }
-   ]
   }
  }
 }
