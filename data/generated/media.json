@@ -90,6 +90,18 @@
     "credit": "The Local Legends Map",
     "creditLink": null
    }
+  },
+  "legend:/ny/finger-lakes/naples-grape-pie/": {
+   "social": [
+    {
+     "platform": "instagram",
+     "key": "reel:C0DKXwZRzPx",
+     "url": "https://www.instagram.com/reel/C0DKXwZRzPx/",
+     "credit": "@actuallytasty",
+     "creditLink": "https://www.instagram.com/actuallytasty/",
+     "thumb": null
+    }
+   ]
   }
  }
 }
