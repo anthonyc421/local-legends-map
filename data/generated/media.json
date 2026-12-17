@@ -6,7 +6,8 @@
     "src": "/assets/photos/desk/ny-buffalo-niagara-beef-on-weck-1797368754218-960.webp",
     "src480": "/assets/photos/desk/ny-buffalo-niagara-beef-on-weck-1797368754218-480.webp",
     "alt": "From Charlie the butcher",
-    "credit": "The Local Legends Map"
+    "credit": "The Local Legends Map",
+    "creditLink": null
    }
   },
   "legend:/ny/buffalo-niagara/buffalo-style-pizza/": {
@@ -14,7 +15,8 @@
     "src": "/assets/photos/desk/ny-buffalo-niagara-buffalo-style-pizza-1797369410695-960.webp",
     "src480": "/assets/photos/desk/ny-buffalo-niagara-buffalo-style-pizza-1797369410695-480.webp",
     "alt": "Thick Crust, cup and char pepperoni and a savory rich sauce",
-    "credit": "The Local Legends Map"
+    "credit": "The Local Legends Map",
+    "creditLink": null
    }
   },
   "legend:/ny/buffalo-niagara/buffalo-wings/": {
@@ -22,7 +24,8 @@
     "src": "/assets/photos/desk/ny-buffalo-niagara-buffalo-wings-1797368523060-960.webp",
     "src480": "/assets/photos/desk/ny-buffalo-niagara-buffalo-wings-1797368523060-480.webp",
     "alt": "Medium Crispy Buffalo Style",
-    "credit": "The Local Legends Map"
+    "credit": "The Local Legends Map",
+    "creditLink": null
    }
   },
   "legend:/ny/capital-region/albany/mozzarella-sticks-with-raspberry-sauce/": {
@@ -30,7 +33,8 @@
     "src": "/assets/photos/desk/ny-capital-region-albany-mozzarella-sticks-with-raspberry-sauce-1797369173268-960.webp",
     "src480": "/assets/photos/desk/ny-capital-region-albany-mozzarella-sticks-with-raspberry-sauce-1797369173268-480.webp",
     "alt": "Mozzarella Sticks with sweet melba sauce",
-    "credit": "The Local Legends Map"
+    "credit": "The Local Legends Map",
+    "creditLink": null
    }
   },
   "legend:/ny/central-new-york/salt-potatoes/": {
@@ -38,7 +42,8 @@
     "src": "/assets/photos/desk/ny-central-new-york-salt-potatoes-1797370598767-960.webp",
     "src480": "/assets/photos/desk/ny-central-new-york-salt-potatoes-1797370598767-480.webp",
     "alt": "Salt Potatoes",
-    "credit": "The Local Legends Map"
+    "credit": "The Local Legends Map",
+    "creditLink": null
    }
   },
   "legend:/ny/champlain-valley/michigans/": {
@@ -46,7 +51,8 @@
     "src": "/assets/photos/desk/ny-champlain-valley-michigans-1797368863882-960.webp",
     "src480": "/assets/photos/desk/ny-champlain-valley-michigans-1797368863882-480.webp",
     "alt": "Michigan's & Fries on the lake in Plattsburg",
-    "credit": "The Local Legends Map"
+    "credit": "The Local Legends Map",
+    "creditLink": null
    }
   },
   "legend:/ny/mohawk-valley/utica/upside-down-pizza/": {
@@ -54,7 +60,8 @@
     "src": "/assets/photos/desk/ny-mohawk-valley-utica-upside-down-pizza-1797369474516-960.webp",
     "src480": "/assets/photos/desk/ny-mohawk-valley-utica-upside-down-pizza-1797369474516-480.webp",
     "alt": "Sauce on the top",
-    "credit": "The Local Legends Map"
+    "credit": "The Local Legends Map",
+    "creditLink": null
    }
   },
   "legend:/ny/new-york-city/bagels/": {
@@ -62,7 +69,8 @@
     "src": "/assets/photos/desk/ny-new-york-city-bagels-1797369029319-960.webp",
     "src480": "/assets/photos/desk/ny-new-york-city-bagels-1797369029319-480.webp",
     "alt": "NY Style bagels",
-    "credit": "The Local Legends Map"
+    "credit": "The Local Legends Map",
+    "creditLink": null
    }
   },
   "legend:/ny/new-york-city/pizza/": {
@@ -70,7 +78,8 @@
     "src": "/assets/photos/desk/ny-new-york-city-pizza-1797368679348-960.webp",
     "src480": "/assets/photos/desk/ny-new-york-city-pizza-1797368679348-480.webp",
     "alt": "NY Thun Crust Pizza",
-    "credit": "The Local Legends Map"
+    "credit": "The Local Legends Map",
+    "creditLink": null
    }
   },
   "legend:/ny/rochester-genesee/garbage-plate/": {
@@ -78,7 +87,8 @@
     "src": "/assets/photos/desk/ny-rochester-genesee-garbage-plate-1797370259153-960.webp",
     "src480": "/assets/photos/desk/ny-rochester-genesee-garbage-plate-1797370259153-480.webp",
     "alt": "A little bit of everything on a garbage plate",
-    "credit": "The Local Legends Map"
+    "credit": "The Local Legends Map",
+    "creditLink": null
    }
   }
  }
