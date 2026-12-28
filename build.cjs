@@ -298,6 +298,7 @@ function serve(dir) {
       return {
         id: rg.id, name: rg.name, slug: rg.slug, href: rgHref(rg.id), counties: rg.counties, dishLabel: rg.dishLabel, multi: rg.areas.length > 1,
         areas: areas.map(a => ({ id: a.id, name: a.name, towns: a.towns, href: '#r-' + a.id, dishes: a.dishes.map((d, i) => dishHref(a.id, i)) })),
+        facts: areas.flatMap(a => (a.facts || []).filter(f => f && f.t).map(f => ({ t: f.t, label: (f.src || {}).label || '', url: (f.src || {}).url || '' }))), /* "Did you know?" (Dec 2026) */
         trails: tr.map(t => ({ href: t.href, name: t.name, kicker: `${t.fmt || t.kind} · ${t.area}${t.inSeason ? ' · In season' : ''}`, blurb: (String(t.d || '').match(/^.*?[.!?](\s|$)/) || [String(t.d || '')])[0].trim() })),
         events: EVENTS.filter(e => !e.sample && !e.statewide && rg.areas.includes(e.region)).map(e => ({ name: e.name, town: e.town, when: e.annual || evDate(e), href: evHref(e) })),
         nearby: near.map(o => ({ name: o.name, dish: o.dishLabel, href: rgHref(o.id) })),
@@ -597,6 +598,7 @@ ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/<
         hasTrails: rp.trails.length > 0, trails: rp.trails.slice(0, 6).map(t => ({ ...t, href: p2(t.href) })),
         hasEvents: rp.events.length > 0, events: (() => { const MO = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'], now = new Date().getMonth(); const k = e => { const m = MO.indexOf(String(e.when).slice(0, 3).toLowerCase()); return m < 0 ? 99 : (m - now + 12) % 12; }; return [...rp.events].sort((a, b) => k(a) - k(b)); })().slice(0, 8).map(e => ({ ...e, href: p2(e.href) })),
         tip: rd.tip ? { text: rd.tip } : null, nearby,
+        hasFacts: (rp.facts || []).length > 0, facts: (rp.facts || []).map(f => ({ ftext: f.t, fsrc: f.label ? 'Source: ' + f.label : 'Source', furl: f.url, hasUrl: !!f.url })),
         SEO: `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="canonical" href="${pageUrl}">
 ${iconLinks.replace(/<meta name="theme-color"[^>]*>/, '')}

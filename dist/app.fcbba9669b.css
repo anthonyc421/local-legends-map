@@ -1919,3 +1919,9 @@ body .tcard p,body .tcard .stops{color:var(--muted7)!important}
 body .tcard .readbtn{background:var(--green7)!important;color:#FFFFFF!important;font-family:var(--body-font)!important;text-transform:none!important;letter-spacing:0!important}
 body .tcard:hover .readbtn{background:#084529!important}
 body .tcard .pbadge,body .tcard .fmtag,body .tcard.dark .pbadge,body .tcard.dark .fmtag{background:var(--slot7)!important;color:var(--ink7)!important;border:0!important}
+
+/* === DID YOU KNOW (Dec 4, 2026) === */
+.didyou{grid-column:1/-1;background:var(--surface);border-left:6px solid var(--cta,#ED7912);border-radius:18px;padding:18px 22px}
+.didyou h2{margin:0 0 6px;font:700 18px "Oswald","Arial Narrow",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.didyou p{margin:6px 0 0;font-size:16px;line-height:1.55}
+.didyou .didsrc{font-size:13px}
